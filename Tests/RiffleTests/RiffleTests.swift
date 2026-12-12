@@ -466,3 +466,26 @@ final class AppShortcutTests: XCTestCase {
         XCTAssertNil(list[1].keyCode)
     }
 }
+
+/// Hold ⌥, Tab to an app, then the key above Tab: that app's windows, not the active app's.
+final class DrillIntoAppTests: XCTestCase {
+    private let all = ShortcutProfile(id: 0, isEnabled: true, holdModifiers: .option, keyCode: KeyCodes.tab)
+    private var sameApp: ShortcutProfile {
+        var profile = ShortcutProfile(id: 1, isEnabled: true, holdModifiers: .option, keyCode: 50)
+        profile.apps = .activeApp
+        return profile
+    }
+
+    func testTheActiveAppsShortcutOpensOnTheSelectedApp() {
+        XCTAssertEqual(SwitcherController.drilledApp(from: all, selected: 42, pressed: sameApp), 42)
+    }
+
+    func testWithoutAnOpenSwitcherItsTheActiveApp() {
+        XCTAssertNil(SwitcherController.drilledApp(from: nil, selected: nil, pressed: sameApp))
+    }
+
+    func testOtherShortcutsAndTheSameOneDontDrill() {
+        XCTAssertNil(SwitcherController.drilledApp(from: sameApp, selected: 42, pressed: sameApp))
+        XCTAssertNil(SwitcherController.drilledApp(from: sameApp, selected: 42, pressed: all))
+    }
+}

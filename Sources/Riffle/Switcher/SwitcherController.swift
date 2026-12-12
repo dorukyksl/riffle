@@ -79,6 +79,9 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         let profile = profiles[profileIndex]
         if let session, session.profile.id == profile.id {
             step(reverse ? -1 : 1)
+        } else if let app = SwitcherController.drilledApp(from: session?.profile, selected: session?.selectedItem?.pid, pressed: profile) {
+            // Riffle open on another shortcut: one whose windows are the active app's opens on the selected app instead.
+            begin(profile, hold: hold, reverse: reverse, app: app)
         } else {
             begin(profile, hold: hold, reverse: reverse)
         }
@@ -97,7 +100,17 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         begin(profile, hold: profile.holdModifiers, reverse: false, sticky: true, searching: searching)
     }
 
-    func begin(_ profile: ShortcutProfile, hold: CarbonModifiers, reverse: Bool, sticky: Bool = false, searching: Bool = false) {
+    /// The app whose windows a shortcut pressed while Riffle is open should list: the selected row's app, when the
+    /// shortcut lists the active app's windows and the open switcher is another shortcut's. So hold ⌥, Tab to an app,
+    /// then the key above Tab: its windows, wherever they are. Nil otherwise.
+    static func drilledApp(from open: ShortcutProfile?, selected: pid_t?, pressed: ShortcutProfile) -> pid_t? {
+        guard let open, open.id != pressed.id, pressed.apps == .activeApp else { return nil }
+        return selected
+    }
+
+    /// `app`: list the windows of this app as the active one (see `drilledApp`).
+    func begin(_ profile: ShortcutProfile, hold: CarbonModifiers, reverse: Bool, sticky: Bool = false, searching: Bool = false,
+               app: pid_t? = nil) {
         // No display at all for a moment (lid closing, a display waking up): nothing to show the switcher on.
         guard WindowStore.shared.isStarted, !NSScreen.screens.isEmpty else {
             if session != nil { endSession(keepPanel: false) }
@@ -113,7 +126,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         let screen = targetScreen()
         WindowStore.shared.pruneVanishedWindows()
         WindowStore.shared.adoptPendingWindows()
-        let anchor = WindowStore.shared.anchor(for: profile)
+        var anchor = WindowStore.shared.anchor(for: profile)
+        if let app { anchor.frontPID = app }
         let items = WindowStore.shared.items(for: profile, screen: screen, anchor: anchor)
         let session = SwitcherSession(profile: profile, hold: hold, items: items, screen: screen,
                                       searching: searching || profile.startInSearch, sticky: sticky)
