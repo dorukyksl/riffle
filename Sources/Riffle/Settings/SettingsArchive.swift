@@ -126,6 +126,7 @@ extension SettingsSnapshot {
         if new.panelKeys != panelKeys { changes.append(.panelKeys) }
         if new.style != style || new.size != size || new.theme != theme || new.glass != glass || new.showBadges != showBadges
             || new.showSpaceNumbers != showSpaceNumbers || new.previewSelectedWindow != previewSelectedWindow
+            || new.previewOnly != previewOnly
             || new.titleContent != titleContent || new.titleTruncation != titleTruncation || new.panelAnimations != panelAnimations
             || new.pointerFollowsSwitch != pointerFollowsSwitch {
             changes.append(.appearance)

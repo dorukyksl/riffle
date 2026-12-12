@@ -315,5 +315,7 @@
   "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Safari, Chrome, Edge, Brave, Vivaldi의 백그라운드 탭이 검색에 나타나며, 하나를 선택하면 그 탭이 앞으로 옵니다. 이 Mac에서 탭의 제목과 주소만 읽습니다. macOS는 브라우저마다 한 번씩 허용을 묻습니다.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "%1$@에 대한 허용이 없습니다. 시스템 설정 → 개인정보 보호 및 보안 → 자동화에서 Riffle 아래의 항목을 켜세요.",
   "Open Automation Settings": "자동화 설정 열기",
-  "Browser tab: press ↩ to bring it forward": "브라우저 탭: ↩ 키로 앞으로 가져오기"
+  "Browser tab: press ↩ to bring it forward": "브라우저 탭: ↩ 키로 앞으로 가져오기",
+  "Only the preview, no panel": "미리보기만, 패널 없이",
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "전환하는 동안 선택한 윈도우만 제자리에 보이고, 이름은 화면 아래쪽에 표시됩니다. 검색하면 패널이 열립니다."
 }

@@ -315,5 +315,7 @@
   "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Les onglets en arrière-plan de Safari, Chrome, Edge, Brave et Vivaldi apparaissent dans la recherche ; en choisir un l’amène au premier plan. Seuls les titres et les adresses des onglets sont lus, sur ce Mac. macOS demande une fois par navigateur.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Non autorisé pour %1$@. Active-le sous Riffle dans Réglages Système → Confidentialité et sécurité → Automatisation.",
   "Open Automation Settings": "Ouvrir les réglages d’automatisation",
-  "Browser tab: press ↩ to bring it forward": "Onglet du navigateur : appuie sur ↩ pour l’amener au premier plan"
+  "Browser tab: press ↩ to bring it forward": "Onglet du navigateur : appuie sur ↩ pour l’amener au premier plan",
+  "Only the preview, no panel": "Seulement l’aperçu, sans panneau",
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Pendant que tu parcours, seule la fenêtre sélectionnée apparaît, à sa place, avec son nom en bas de l’écran. La recherche ouvre toujours le panneau."
 }

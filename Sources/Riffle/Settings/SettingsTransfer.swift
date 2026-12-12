@@ -222,6 +222,7 @@ enum SettingsTransfer {
         case "appShortcuts": return AppShortcutText.title
         case "swipeFingers": return SwipeText.title
         case "searchBrowserTabs": return BrowserTabText.title
+        case "previewOnly": return PreviewOnlyText.title
         case "shortcutsPaused": return L.t("Kısayolları Duraklat", "Pause Shortcuts")
         default: return key
         }

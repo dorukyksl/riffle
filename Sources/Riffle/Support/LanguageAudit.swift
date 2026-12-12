@@ -41,6 +41,17 @@ enum LanguageAudit {
                     if let image = ui.captureOffscreen() { MockRender.write(image, folder.appendingPathComponent("switcher-\(name).png")) }
                 }
             }
+            // "Only the preview": the chip that stands in for the panel, on a minimized window on another desktop.
+            let chip = SelectionChip()
+            steps.append {
+                let (items, _) = MockRender.items(MockRender.samples, language: language)
+                let item = items.first { $0.isMinimized } ?? items[0]
+                chip.show(item, position: items.firstIndex { $0.id == item.id } ?? 0, count: items.count, on: screen, offscreen: true)
+            }
+            steps.append {
+                capture(chip.panel, to: folder.appendingPathComponent("switcher-preview-only-chip.png"))
+                chip.hide()
+            }
             // Search with browser tabs among the windows, in the three layouts that draw a row differently.
             for (name, style) in [("tabs-deck", SwitcherStyle.deck), ("tabs-stage", .stage), ("tabs-list", .list)] {
                 steps.append {

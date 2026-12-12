@@ -315,5 +315,7 @@
   "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Các tab nền của Safari, Chrome, Edge, Brave và Vivaldi sẽ hiện trong kết quả tìm kiếm; chọn một tab sẽ đưa tab đó lên trước. Chỉ tiêu đề và địa chỉ của tab được đọc, trên máy Mac này. macOS sẽ hỏi một lần cho mỗi trình duyệt.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Chưa được phép với %1$@. Bật trong mục Riffle ở Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Tự động hóa.",
   "Open Automation Settings": "Mở cài đặt Tự động hóa",
-  "Browser tab: press ↩ to bring it forward": "Tab trình duyệt: nhấn ↩ để đưa lên trước"
+  "Browser tab: press ↩ to bring it forward": "Tab trình duyệt: nhấn ↩ để đưa lên trước",
+  "Only the preview, no panel": "Chỉ xem trước, không hiện bảng",
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Khi chuyển qua lại, chỉ cửa sổ được chọn hiện ra tại chỗ, kèm tên ở cuối màn hình. Tìm kiếm vẫn mở bảng."
 }

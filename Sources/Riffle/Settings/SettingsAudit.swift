@@ -38,6 +38,22 @@ enum SettingsAudit {
         steps.append {}
         steps.append {}
         steps.append { capture(SettingsWindow.shared.currentWindow, "settings-search-result.png") }
+        // "Only the preview", under the in-place preview it refines (turned on for the picture).
+        let previewBefore = (prefs.previewSelectedWindow, prefs.previewOnly)
+        steps.append {
+            prefs.previewSelectedWindow = true
+            prefs.previewOnly = true
+            navigation.query = PreviewOnlyText.title
+            let index = SettingsSearch.index(profiles: prefs.profiles, exceptions: prefs.appExceptions)
+            if let entry = SettingsSearch.results(for: navigation.query, in: index).first { navigation.open(entry) }
+        }
+        steps.append {}
+        steps.append {}
+        steps.append {}
+        steps.append {
+            capture(SettingsWindow.shared.currentWindow, "settings-preview-only.png")
+            (prefs.previewSelectedWindow, prefs.previewOnly) = previewBefore
+        }
         // App shortcuts, with one recorded and one waiting for its keys.
         let shortcutsBefore = prefs.appShortcuts
         steps.append {

@@ -315,5 +315,7 @@
   "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Safari、Chrome、Edge、Brave 和 Vivaldi 的背景分頁會出現在搜尋結果中；選擇後，該分頁會被帶到最前面。只會讀取分頁的標題和地址，且只在這部 Mac 上。macOS 會為每個瀏覽器詢問一次。",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "未獲准存取 %1$@。請在「系統設定」→「私隱與安全性」→「自動化」中 Riffle 下方開啟。",
   "Open Automation Settings": "打開「自動化」設定",
-  "Browser tab: press ↩ to bring it forward": "瀏覽器分頁：按 ↩ 將其帶到最前面"
+  "Browser tab: press ↩ to bring it forward": "瀏覽器分頁：按 ↩ 將其帶到最前面",
+  "Only the preview, no panel": "只預覽，不顯示面板",
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "切換時只在原位顯示所選視窗，名稱顯示在螢幕底部。搜尋時仍會打開面板。"
 }

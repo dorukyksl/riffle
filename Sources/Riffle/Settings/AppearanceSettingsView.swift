@@ -74,6 +74,15 @@ struct AppearanceSettings: View {
                     }
                 }
                 .settingsAnchor(SettingsAnchor.appearance("preview"))
+                Toggle(isOn: $prefs.previewOnly) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(PreviewOnlyText.title)
+                        Text(PreviewOnlyText.caption).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .disabled(!prefs.previewSelectedWindow)
+                .padding(.leading, 18)
+                .settingsAnchor(SettingsAnchor.appearance("previewOnly"))
             } header: {
                 Text(L.t("Ayrıntılar", "Details"))
             }

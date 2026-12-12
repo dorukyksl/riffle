@@ -210,6 +210,7 @@ enum SettingsSearch {
         add(.appearance, L.t("Seçili pencereyi yerinde önizle", "Preview the selected window in place"), SettingsAnchor.appearance("preview"), [
             L.t("Seçtiğin pencere, ekrandaki gerçek yerinde ve gerçek boyutunda belirir.", "The selected window appears at its real place and size on screen."),
         ])
+        add(.appearance, PreviewOnlyText.title, SettingsAnchor.appearance("previewOnly"), [PreviewOnlyText.caption])
         add(.appearance, L.t("Hareket", "Motion"), SettingsAnchor.appearance("animations"))
         add(.appearance, L.t("Panel animasyonları", "Switcher animations"), SettingsAnchor.appearance("animations"), [
             L.t("Seçimin kayması, kartların solması ve panelin belirmesi. Sistem Ayarları'nda “Hareketi azalt” açıkken hareket durur, yalnızca yumuşak geçişler kalır.",

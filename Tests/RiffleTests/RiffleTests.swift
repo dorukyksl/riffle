@@ -617,3 +617,32 @@ final class BrowserTabTests: XCTestCase {
         XCTAssertFalse(tab.isWindowless)
     }
 }
+
+/// "Only the preview": when the panel stands aside, and what the chip that replaces it says.
+final class PreviewOnlyTests: XCTestCase {
+    func testOnlyWithThePreviewOnAndNeverInSearch() {
+        XCTAssertTrue(PreviewOnly.isOn(previewOnly: true, preview: true, searching: false))
+        XCTAssertFalse(PreviewOnly.isOn(previewOnly: true, preview: true, searching: true))
+        // The setting is a refinement of the in-place preview: without it, the panel shows.
+        XCTAssertFalse(PreviewOnly.isOn(previewOnly: true, preview: false, searching: false))
+        XCTAssertFalse(PreviewOnly.isOn(previewOnly: false, preview: true, searching: false))
+    }
+
+    private func item(_ kind: SwitcherItem.Kind, title: String, minimized: Bool = false, space: Int? = nil) -> SwitcherItem {
+        SwitcherItem(kind: kind, pid: 42, appName: "Mail", title: title, icon: NSImage(), isMinimized: minimized, isHidden: false,
+                     isFullscreen: false, otherSpaceIndex: space, frame: .zero, bundleID: "com.apple.mail")
+    }
+
+    func testTheChipSaysWhatIsSelectedAndWhere() {
+        let inbox = item(.window(7), title: "Inbox", minimized: true, space: 2)
+        XCTAssertEqual(PreviewOnly.title(of: inbox), "Inbox")
+        let detail = PreviewOnly.detail(of: inbox, position: 2, count: 8)
+        XCTAssertTrue(detail.hasPrefix("Mail · "))
+        XCTAssertTrue(detail.hasSuffix(" · \u{2066}3 / 8\u{2069}"))
+        XCTAssertEqual(detail.components(separatedBy: " · ").count, 4)
+        // An app without windows has no picture in place: the chip is all there is, so it says so.
+        let app = item(.app(42), title: "")
+        XCTAssertEqual(PreviewOnly.title(of: app), "Mail")
+        XCTAssertEqual(PreviewOnly.detail(of: app, position: 0, count: 1).components(separatedBy: " · ").count, 3)
+    }
+}

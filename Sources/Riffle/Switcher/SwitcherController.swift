@@ -63,6 +63,9 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     private var activeMirrors: [(ui: SwitcherUI, screen: NSScreen)] { Array(zip(mirrors, mirrorScreens)) }
     private(set) var session: SwitcherSession?
     private let preview = PreviewOverlay()
+    /// "Only the preview": the chip that stands in for the panel, and whether this session shows it rather than the panel.
+    private let chip = SelectionChip()
+    private var showsOnlyPreview = false
     private var keyMonitor: Any?
     private var repeatTimer: Timer?
     private var liveTimer: Timer?
@@ -187,7 +190,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         }
         ui.present(items: session.items, selected: session.selectedIndex, searching: session.isSearching, query: "", screen: screen,
                    total: session.searchTotal)
-        presentMirrors(session, around: screen)
+        if !showsOnlyPreview(session) { presentMirrors(session, around: screen) }
         presentedSignature = signature(session.items)
         let delay = session.isSticky ? 0 : Double(Prefs.shared.showDelayMs) / 1000
         if delay <= 0 {
@@ -261,7 +264,19 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         mirrorScreens = []
     }
 
+    private func showsOnlyPreview(_ session: SwitcherSession) -> Bool {
+        PreviewOnly.isOn(previewOnly: Prefs.shared.previewOnly, preview: Prefs.shared.previewSelectedWindow, searching: session.isSearching)
+    }
+
     private func reveal() {
+        // "Only the preview": the panel stays invisible (but keeps the keyboard), the chip and the window in place show.
+        if let session, showsOnlyPreview(session) {
+            showsOnlyPreview = true
+            updatePreview()
+            return
+        }
+        showsOnlyPreview = false
+        chip.hide()
         // The panel decides what animates: Reduce Motion stops movement there, not fades.
         ui.reveal(animated: true)
         activeMirrors.forEach { $0.ui.reveal(animated: true) }
@@ -401,6 +416,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         removeKeyMonitor()
         ModifierMonitor.shared.stopPolling()
         preview.hide()
+        chip.hide()
+        showsOnlyPreview = false
         orderOutMirrors()
         if keepPanel { ui.fadeOutImmediately() } else { ui.orderOut() }
     }
@@ -420,7 +437,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         case .stayOpen:
             // Let go before the panel faded in: it shows now, and stays.
             session.revealWork?.cancel()
-            if !ui.isRevealed { reveal() }
+            if !ui.isRevealed, !showsOnlyPreview { reveal() }
         case .startSearching:
             enterSearch()
         }
@@ -683,7 +700,14 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     }
 
     private func updatePreview() {
-        guard let session, ui.isRevealed, Prefs.shared.previewSelectedWindow, let wid = session.selectedItem?.wid,
+        if showsOnlyPreview, let session {
+            if let item = session.selectedItem {
+                chip.show(item, position: session.selectedIndex, count: session.items.count, on: session.screen)
+            } else {
+                chip.hide()
+            }
+        }
+        guard let session, ui.isRevealed || showsOnlyPreview, Prefs.shared.previewSelectedWindow, let wid = session.selectedItem?.wid,
               let window = WindowStore.shared.windows[wid] else {
             preview.hide()
             return
