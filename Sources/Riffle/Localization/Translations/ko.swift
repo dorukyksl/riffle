@@ -57,6 +57,7 @@ extension Translations {
         "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Safari, Chrome, Edge, Brave, Vivaldi의 백그라운드 탭이 검색에 나타나며, 하나를 선택하면 그 탭이 앞으로 옵니다. 이 Mac에서 탭의 제목과 주소만 읽습니다. macOS는 브라우저마다 한 번씩 허용을 묻습니다.",
         "Behavior": "동작",
         "Browser tab": "브라우저 탭",
+        "Browser tab: press ↩ to bring it forward": "브라우저 탭: ↩ 키로 앞으로 가져오기",
         "Bundle ID": "번들 ID",
         "By desktop": "데스크탑순",
         "Can't turn on Vim keys: %1$@ is used for “%2$@”. Give it another key first.": "Vim 키를 켤 수 없습니다. %1$@ 키가 ‘%2$@’에 사용되고 있습니다. 먼저 해당 기능에 다른 키를 지정하세요.",

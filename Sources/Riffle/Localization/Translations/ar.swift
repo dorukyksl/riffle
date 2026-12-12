@@ -57,6 +57,7 @@ extension Translations {
         "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "تظهر علامات التبويب الخلفية في Safari وChrome وEdge وBrave وVivaldi في البحث، واختيار إحداها يُحضرها إلى المقدمة. تُقرأ عناوين علامات التبويب وروابطها فقط، على هذا الـ Mac. يطلب macOS الإذن مرة واحدة لكل متصفح.",
         "Behavior": "السلوك",
         "Browser tab": "علامة تبويب في المتصفح",
+        "Browser tab: press ↩ to bring it forward": "علامة تبويب في المتصفح: اضغط ↩ لإحضارها إلى المقدمة",
         "Bundle ID": "معرّف الحزمة",
         "By desktop": "حسب سطح المكتب",
         "Can't turn on Vim keys: %1$@ is used for “%2$@”. Give it another key first.": "تعذر تشغيل مفاتيح Vim: المفتاح %1$@ مستخدم لـ \"%2$@\". عيّن مفتاحًا آخر لهذا الأمر أولًا.",

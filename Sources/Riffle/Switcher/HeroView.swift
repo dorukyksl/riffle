@@ -192,9 +192,11 @@ final class HeroView: FlippedView {
             imageShadow.isHidden = true
             iconLayer.contents = IconCache.image(for: item, points: 128, scale: 2)
             // Without Screen Recording no preview is coming: the icon alone, not a promise that never ends.
-            captionLabel.isHidden = !item.isWindowless && !ThumbnailService.shared.isAvailable
+            // A tab has no picture of its own: it says what it is (its address is on the line below).
+            captionLabel.isHidden = !item.isWindowless && !item.isTab && !ThumbnailService.shared.isAvailable
             captionLabel.stringValue = item.isWindowless
                 ? L.t("Açık penceresi yok — ↩ ile yeni pencere aç", "No open windows — press ↩ to open one")
+                : item.isTab ? L.t("Tarayıcı sekmesi: ↩ ile öne getir", "Browser tab: press ↩ to bring it forward")
                 : L.t("Önizleme hazırlanıyor…", "Preparing preview…")
         }
         let dim: Float = (item.isMinimized || item.isHidden) ? 0.6 : 1

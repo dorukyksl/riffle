@@ -49,11 +49,12 @@ enum BrowserTabs {
     private static let fieldSeparator = Character(UnicodeScalar(31))
     private static let rowSeparator = Character(UnicodeScalar(30))
 
-    /// The script that lists one browser's background tabs, a row each: window id, tab index, title, address. It does
-    /// nothing if the browser has quit meanwhile (telling it anything would start it again).
+    /// The script that lists one browser's background tabs, a row each: window id, tab index, title, address. Titles and
+    /// addresses are read a window at a time (two Apple events per window, not per tab), and a tab without one (a start
+    /// page) gets "". It does nothing if the browser has quit meanwhile (telling it anything would start it again).
     static func listScript(bundleID: String, family: Family) -> String {
         let current = family == .safari ? "index of current tab of w" : "active tab index of w"
-        let title = family == .safari ? "name of t" : "title of t"
+        let titles = family == .safari ? "name of tabs of w" : "title of tabs of w"
         return """
         if application id "\(bundleID)" is running then
             tell application id "\(bundleID)"
@@ -64,10 +65,18 @@ enum BrowserTabs {
                     try
                         set wid to id of w
                         set shown to \(current)
-                        set i to 0
-                        repeat with t in tabs of w
-                            set i to i + 1
-                            if i is not shown then set out to out & wid & fs & i & fs & (\(title)) & fs & (URL of t) & rs
+                        set ts to \(titles)
+                        set us to URL of tabs of w
+                        repeat with i from 1 to count of ts
+                            if i is not shown then
+                                try
+                                    set t to item i of ts
+                                    set u to item i of us
+                                    if t is missing value then set t to ""
+                                    if u is missing value then set u to ""
+                                    set out to out & wid & fs & i & fs & t & fs & u & rs
+                                end try
+                            end if
                         end repeat
                     end try
                 end repeat

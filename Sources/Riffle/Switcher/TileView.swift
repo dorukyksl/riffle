@@ -744,9 +744,11 @@ final class TileView: NSView {
             iconLayer.isHidden = !hasThumbnail
             iconShadow.isHidden = !hasThumbnail
         case .deck:
-            if item.isWindowless {
+            // Under the icon: that an app has no windows, or where a tab is.
+            if let text = item.isWindowless ? L.t("Açık pencere yok", "No open windows") : item.host {
                 let caption = windowlessCaption ?? {
-                    let label = NSTextField(labelWithString: L.t("Açık pencere yok", "No open windows"))
+                    let label = NSTextField(labelWithString: "")
+                    label.lineBreakMode = .byTruncatingMiddle
                     label.font = .systemFont(ofSize: 11.5, weight: .medium)
                     label.textColor = .tertiaryLabelColor
                     label.alignment = .center
@@ -754,7 +756,8 @@ final class TileView: NSView {
                     windowlessCaption = label
                     return label
                 }()
-                caption.frame = CGRect(x: plate.minX, y: placeholderLayer.frame.maxY + 6, width: plate.width, height: 15)
+                caption.stringValue = text
+                caption.frame = CGRect(x: plate.minX + 8, y: placeholderLayer.frame.maxY + 6, width: plate.width - 16, height: 15)
             }
             placeCardButtons()
         default:

@@ -110,8 +110,12 @@ struct SwitcherItem {
     var appNameMatches: [Int] = []
     /// Bundle path, to match the app's Dock badge.
     var bundlePath: String? = nil
-    /// A tab's address.
+    /// A tab's address, and the characters of its host a search matched.
     var url: String? = nil
+    var hostMatches: [Int] = []
+
+    /// Where a tab's address is, "github.com"; nil for a window or an app.
+    var host: String? { browserTab?.host }
 
     var id: String {
         switch kind {

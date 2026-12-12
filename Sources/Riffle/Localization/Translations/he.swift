@@ -57,6 +57,7 @@ extension Translations {
         "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "כרטיסיות ברקע של Safari,‏ Chrome,‏ Edge,‏ Brave ו‑Vivaldi מופיעות בחיפוש; בחירה באחת מביאה אותה לקדמה. רק הכותרות והכתובות של הכרטיסיות נקראות, ב‑Mac הזה. macOS מבקש רשות פעם אחת לכל דפדפן.",
         "Behavior": "התנהגות",
         "Browser tab": "כרטיסיית דפדפן",
+        "Browser tab: press ↩ to bring it forward": "כרטיסיית דפדפן: הקש ↩ כדי להביא אותה לקדמה",
         "Bundle ID": "מזהה חבילה",
         "By desktop": "לפי מכתבה",
         "Can't turn on Vim keys: %1$@ is used for “%2$@”. Give it another key first.": "לא ניתן להפעיל את מקשי Vim: המקש %1$@ משמש ל-״%2$@״. יש להקצות קודם מקש אחר לפעולה הזו.",

@@ -57,6 +57,7 @@ extension Translations {
         "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Bakgrundsflikar i Safari, Chrome, Edge, Brave och Vivaldi visas i sökningen; väljer du en kommer fliken fram. Bara flikarnas titlar och adresser läses, på den här datorn. macOS frågar en gång per webbläsare.",
         "Behavior": "Beteende",
         "Browser tab": "Webbläsarflik",
+        "Browser tab: press ↩ to bring it forward": "Webbläsarflik: tryck på ↩ för att ta fram den",
         "Bundle ID": "Paket-ID",
         "By desktop": "Per skrivbord",
         "Can't turn on Vim keys: %1$@ is used for “%2$@”. Give it another key first.": "Det går inte att slå på Vim-tangenter: %1$@ används för ”%2$@”. Ge först kommandot en annan tangent.",

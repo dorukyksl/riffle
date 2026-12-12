@@ -43,7 +43,8 @@ enum FuzzySearch {
         let title = Field()
         var scored = [(item: SwitcherItem, score: Int, order: Int)]()
         for (order, item) in items.enumerated() {
-            let app = matcher.appField(item.appName)
+            // A tab is found by its title and where it is, not by its browser's name (or "chrome" would list them all).
+            let app = matcher.appField(item.host ?? item.appName)
             matcher.prepare(item.title, into: title)
             var total = 0
             var appCodes = [Int]()
@@ -57,7 +58,7 @@ enum FuzzySearch {
             guard matchedAll else { continue }
             if let phrase { total += max(matcher.phraseBonus(phrase, in: app), matcher.phraseBonus(phrase, in: title)) }
             var ranked = item
-            ranked.appNameMatches = app.offsets(appCodes)
+            if item.isTab { ranked.hostMatches = app.offsets(appCodes) } else { ranked.appNameMatches = app.offsets(appCodes) }
             ranked.titleMatches = title.offsets(titleCodes)
             scored.append((ranked, total, order))
         }

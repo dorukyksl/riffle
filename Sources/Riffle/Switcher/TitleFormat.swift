@@ -32,6 +32,8 @@ enum TitleFormat {
 
     /// The row's label. A window without a title, or an app without windows, goes by the app's name whatever the setting.
     static func title(of item: SwitcherItem, showing content: TitleContent = Prefs.shared.titleContent) -> Label {
+        // A tab always goes by its own title: its browser's name would label every tab alike.
+        if item.isTab { return Label(text: item.title, matches: item.titleMatches) }
         guard !item.title.isEmpty else { return Label(text: item.appName, matches: item.appNameMatches) }
         switch content {
         case .windowTitle:
@@ -49,7 +51,7 @@ enum TitleFormat {
     /// has no windows. Nil when the label already says it all.
     static func listDetail(of item: SwitcherItem, showing content: TitleContent = Prefs.shared.titleContent) -> Label? {
         if item.isWindowless { return Label(text: L.t("Açık pencere yok", "No open windows"), matches: []) }
-        if let tab = item.browserTab { return Label(text: item.appName + " · " + tab.host, matches: item.appNameMatches) }
+        if let tab = tabDetail(of: item) { return tab }
         guard !item.title.isEmpty else { return nil }
         switch content {
         case .windowTitle: return Label(text: item.appName, matches: item.appNameMatches)
@@ -61,11 +63,19 @@ enum TitleFormat {
     /// The stage's line under its title: the app's name under a window title, the window's title under an app name.
     /// Nil when the title already says both.
     static func stageDetail(of item: SwitcherItem, showing content: TitleContent = Prefs.shared.titleContent) -> Label? {
+        if let tab = tabDetail(of: item) { return tab }
         switch content {
         case .windowTitle: return Label(text: item.appName, matches: item.title.isEmpty ? [] : item.appNameMatches)
         case .appName: return item.title.isEmpty ? nil : Label(text: item.title, matches: item.titleMatches)
         case .appAndWindowTitle: return nil
         }
+    }
+
+    /// A tab's second line: its browser and where it is, "Safari · github.com", with the host's matches.
+    static func tabDetail(of item: SwitcherItem) -> Label? {
+        guard let host = item.host else { return nil }
+        let lead = item.appName + " · "
+        return Label(text: lead + host, matches: item.hostMatches.map { $0 + lead.count })
     }
 
     /// A browser tab, as a badge and VoiceOver say it.

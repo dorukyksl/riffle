@@ -34,6 +34,9 @@ final class SwitcherSession {
 
     func tabs(for query: String) -> [SwitcherItem] { query.trimmingCharacters(in: .whitespaces).isEmpty ? [] : tabs }
 
+    /// How many rows a search looks through, for its "2 of 12" count.
+    var searchTotal: Int { allItems.count + tabs(for: query).count }
+
     init(profile: ShortcutProfile, hold: CarbonModifiers, items: [SwitcherItem], screen: NSScreen, searching: Bool, sticky: Bool) {
         self.profile = profile
         self.hold = hold.eventFlags
@@ -183,7 +186,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             }
         }
         ui.present(items: session.items, selected: session.selectedIndex, searching: session.isSearching, query: "", screen: screen,
-                   total: session.allItems.count)
+                   total: session.searchTotal)
         presentMirrors(session, around: screen)
         presentedSignature = signature(session.items)
         let delay = session.isSticky ? 0 : Double(Prefs.shared.showDelayMs) / 1000
@@ -215,7 +218,10 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         BrowserTabs.fetch { [weak self, weak session] tabs in
             guard let self, let session, self.session === session, !tabs.isEmpty else { return }
             session.tabs = tabs.map(SwitcherItem.tab)
-            if session.isSearching, !session.query.trimmingCharacters(in: .whitespaces).isEmpty { self.setQuery(session.query) }
+            // Arriving late must not move the selection someone may already have arrowed to.
+            if session.isSearching, !session.query.trimmingCharacters(in: .whitespaces).isEmpty {
+                self.setQuery(session.query, keeping: session.selectedItem?.id)
+            }
         }
     }
 
@@ -233,7 +239,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         for (mirror, display) in activeMirrors {
             mirror.styleOverride = session.profile.style
             mirror.present(items: session.items, selected: session.selectedIndex, searching: session.isSearching, query: session.query,
-                           screen: display, total: session.allItems.count)
+                           screen: display, total: session.searchTotal)
         }
     }
 
@@ -241,7 +247,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     private func reloadMirrors(_ session: SwitcherSession) {
         for (mirror, display) in activeMirrors {
             mirror.reload(items: session.items, selected: session.selectedIndex, searching: session.isSearching, query: session.query,
-                          screen: display, total: session.allItems.count)
+                          screen: display, total: session.searchTotal)
         }
     }
 
@@ -527,7 +533,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         session.isSticky = true
         session.revealWork?.cancel()
         ui.reload(items: session.items, selected: session.selectedIndex, searching: true, query: session.query, screen: session.screen,
-                  total: session.allItems.count)
+                  total: session.searchTotal)
         reloadMirrors(session)
         presentedSignature = signature(session.items)
         reveal()
@@ -542,13 +548,14 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         }
     }
 
-    private func setQuery(_ query: String) {
+    private func setQuery(_ query: String, keeping selectedID: String? = nil) {
         guard let session else { return }
         session.query = query
         if !query.trimmingCharacters(in: .whitespaces).isEmpty { fetchTabsIfNeeded(session) }
         session.items = FuzzySearch.rank(session.searchPool(for: query), query: query)
-        session.selectedIndex = 0
-        ui.reload(items: session.items, selected: 0, searching: true, query: query, screen: session.screen, total: session.allItems.count)
+        session.selectedIndex = selectedID.flatMap { id in session.items.firstIndex { $0.id == id } } ?? 0
+        ui.reload(items: session.items, selected: session.selectedIndex, searching: true, query: query, screen: session.screen,
+                  total: session.searchTotal)
         reloadMirrors(session)
         presentedSignature = signature(session.items)
         requestThumbnails()
@@ -647,7 +654,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             self.adopt(rows, in: session)
             self.presentedSignature = self.signature(rows.shown)
             self.ui.reload(items: session.items, selected: session.selectedIndex, searching: session.isSearching,
-                           query: session.query, screen: session.screen, total: session.allItems.count)
+                           query: session.query, screen: session.screen, total: session.searchTotal)
             self.reloadMirrors(session)
             self.requestThumbnails()
             self.updatePreview()

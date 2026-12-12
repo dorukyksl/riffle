@@ -2852,16 +2852,25 @@
     "tr": "Açık penceresi yok — ↩ ile yeni pencere aç",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/HeroView.swift:197"
+      "Sources/Riffle/Switcher/HeroView.swift:198"
     ],
     "code": "? L.t(\"Açık penceresi yok — ↩ ile yeni pencere aç\", \"No open windows — press ↩ to open one\")"
+  },
+  {
+    "en": "Browser tab: press ↩ to bring it forward",
+    "tr": "Tarayıcı sekmesi: ↩ ile öne getir",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Switcher/HeroView.swift:199"
+    ],
+    "code": ": item.isTab ? L.t(\"Tarayıcı sekmesi: ↩ ile öne getir\", \"Browser tab: press ↩ to bring it forward\")"
   },
   {
     "en": "Preparing preview…",
     "tr": "Önizleme hazırlanıyor…",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/HeroView.swift:198"
+      "Sources/Riffle/Switcher/HeroView.swift:200"
     ],
     "code": ": L.t(\"Önizleme hazırlanıyor…\", \"Preparing preview…\")"
   },
@@ -2870,7 +2879,7 @@
     "tr": "Masaüstü %1$@",
     "format": true,
     "uses": [
-      "Sources/Riffle/Switcher/HeroView.swift:233"
+      "Sources/Riffle/Switcher/HeroView.swift:235"
     ],
     "code": "result.append(Chip(symbol: \"square.on.square\", text: L.f(\"Masaüstü %1$@\", \"Desktop %1$@\", space), rightToLeft: rightToLeft))"
   },
@@ -2879,11 +2888,11 @@
     "tr": "Tam ekran",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/HeroView.swift:236",
+      "Sources/Riffle/Switcher/HeroView.swift:238",
       "Sources/Riffle/Switcher/TileView.swift:537",
       "Sources/Riffle/Switcher/TileView.swift:579",
-      "Sources/Riffle/Switcher/TileView.swift:803",
-      "Sources/Riffle/Switcher/TitleFormat.swift:87"
+      "Sources/Riffle/Switcher/TileView.swift:806",
+      "Sources/Riffle/Switcher/TitleFormat.swift:97"
     ],
     "code": "result.append(Chip(symbol: \"arrow.up.left.and.arrow.down.right\", text: L.t(\"Tam ekran\", \"Full screen\"), rightToLeft: rightToLeft))"
   },
@@ -2892,10 +2901,10 @@
     "tr": "Küçültülmüş",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/HeroView.swift:238",
+      "Sources/Riffle/Switcher/HeroView.swift:240",
       "Sources/Riffle/Switcher/TileView.swift:535",
       "Sources/Riffle/Switcher/TileView.swift:577",
-      "Sources/Riffle/Switcher/TitleFormat.swift:85"
+      "Sources/Riffle/Switcher/TitleFormat.swift:95"
     ],
     "code": "if item.isMinimized { result.append(Chip(symbol: \"dock.arrow.down.rectangle\", text: L.t(\"Küçültülmüş\", \"Minimized\"), rightToLeft: rightToLeft)) }"
   },
@@ -2904,9 +2913,9 @@
     "tr": "Gizli",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/HeroView.swift:239",
+      "Sources/Riffle/Switcher/HeroView.swift:241",
       "Sources/Riffle/Switcher/TileView.swift:536",
-      "Sources/Riffle/Switcher/TitleFormat.swift:86"
+      "Sources/Riffle/Switcher/TitleFormat.swift:96"
     ],
     "code": "if item.isHidden { result.append(Chip(symbol: \"eye.slash\", text: L.t(\"Gizli\", \"Hidden\"), rightToLeft: rightToLeft)) }"
   },
@@ -2915,7 +2924,7 @@
     "tr": "Pencere yok",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/HeroView.swift:240"
+      "Sources/Riffle/Switcher/HeroView.swift:242"
     ],
     "code": "if item.isWindowless { result.append(Chip(symbol: \"moon.zzz\", text: L.t(\"Pencere yok\", \"No windows\"), rightToLeft: rightToLeft)) }"
   },
@@ -2962,9 +2971,9 @@
     "uses": [
       "Sources/Riffle/Switcher/SwitcherUI.swift:681",
       "Sources/Riffle/Switcher/TileView.swift:575",
-      "Sources/Riffle/Switcher/TileView.swift:749",
-      "Sources/Riffle/Switcher/TitleFormat.swift:51",
-      "Sources/Riffle/Switcher/TitleFormat.swift:80"
+      "Sources/Riffle/Switcher/TileView.swift:748",
+      "Sources/Riffle/Switcher/TitleFormat.swift:53",
+      "Sources/Riffle/Switcher/TitleFormat.swift:90"
     ],
     "code": "emptyLabel.stringValue = searching ? L.t(\"Eşleşen pencere yok\", \"No matching windows\") : L.t(\"Açık pencere yok\", \"No open windows\")"
   },
@@ -2975,7 +2984,7 @@
     "uses": [
       "Sources/Riffle/Switcher/TileView.swift:539",
       "Sources/Riffle/Switcher/TileView.swift:581",
-      "Sources/Riffle/Switcher/TitleFormat.swift:88"
+      "Sources/Riffle/Switcher/TitleFormat.swift:98"
     ],
     "code": "parts.append((\"square.on.square\", \"\\(space)\", L.f(\"%1$@. masaüstünde\", \"On desktop %1$@\", space)))"
   },
@@ -2994,7 +3003,7 @@
     "format": true,
     "uses": [
       "Sources/Riffle/Switcher/TileView.swift:690",
-      "Sources/Riffle/Switcher/TitleFormat.swift:89"
+      "Sources/Riffle/Switcher/TitleFormat.swift:99"
     ],
     "code": "badge.setAccessibilityLabel(L.f(\"Dock rozeti: %1$@\", \"Dock badge: %1$@\", label))"
   },
@@ -3003,7 +3012,7 @@
     "tr": "Uygulamadan çık",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:798",
+      "Sources/Riffle/Switcher/TileView.swift:801",
       "Sources/Riffle/Input/PanelKeys.swift:47"
     ],
     "code": "let quit = unquittable ? [] : [CardButton(.quit, label: L.t(\"Uygulamadan çık\", \"Quit app\"))]"
@@ -3013,7 +3022,7 @@
     "tr": "Pencereyi kapat",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:799",
+      "Sources/Riffle/Switcher/TileView.swift:802",
       "Sources/Riffle/Input/PanelKeys.swift:43"
     ],
     "code": "var buttons = item.isWindowless ? quit : quit + [CardButton(.close, label: L.t(\"Pencereyi kapat\", \"Close window\")),"
@@ -3023,7 +3032,7 @@
     "tr": "Küçült",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:800"
+      "Sources/Riffle/Switcher/TileView.swift:803"
     ],
     "code": "CardButton(.minimize, label: item.isMinimized ? L.t(\"Geri getir\", \"Restore\") : L.t(\"Küçült\", \"Minimize\")),"
   },
@@ -3032,7 +3041,7 @@
     "tr": "Geri getir",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:800"
+      "Sources/Riffle/Switcher/TileView.swift:803"
     ],
     "code": "CardButton(.minimize, label: item.isMinimized ? L.t(\"Geri getir\", \"Restore\") : L.t(\"Küçült\", \"Minimize\")),"
   },
@@ -3041,7 +3050,7 @@
     "tr": "Tam ekrandan çık",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:802"
+      "Sources/Riffle/Switcher/TileView.swift:805"
     ],
     "code": "? CardButton(.fullscreen, label: L.t(\"Tam ekrandan çık\", \"Exit full screen\"), undo: true)"
   },
@@ -3050,7 +3059,7 @@
     "tr": "Tarayıcı sekmesi",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TitleFormat.swift:72"
+      "Sources/Riffle/Switcher/TitleFormat.swift:82"
     ],
     "code": "static var tabWord: String { L.t(\"Tarayıcı sekmesi\", \"Browser tab\") }"
   }

@@ -57,6 +57,7 @@ extension Translations {
         "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Safari、Chrome、Edge、Brave、Vivaldiのバックグラウンドのタブが検索に表示され、選ぶとそのタブが手前に表示されます。読み取るのはタブのタイトルとアドレスだけで、このMac上で行われます。macOSはブラウザごとに一度だけ確認します。",
         "Behavior": "動作",
         "Browser tab": "ブラウザのタブ",
+        "Browser tab: press ↩ to bring it forward": "ブラウザのタブ：↩ で手前に表示",
         "Bundle ID": "バンドルID",
         "By desktop": "デスクトップ順",
         "Can't turn on Vim keys: %1$@ is used for “%2$@”. Give it another key first.": "Vimキーをオンにできません。%1$@キーが“%2$@”に使用されています。先にその操作に別のキーを割り当ててください。",

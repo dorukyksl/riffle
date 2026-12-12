@@ -314,5 +314,6 @@
   "Browser tab": "Aba do navegador",
   "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "As abas em segundo plano do Safari, Chrome, Edge, Brave e Vivaldi aparecem na busca; escolher uma traz a aba para a frente. Só os títulos e endereços das abas são lidos, neste Mac. O macOS pede permissão uma vez para cada navegador.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Sem permissão para %1$@. Ative em Riffle nos Ajustes do Sistema → Privacidade e Segurança → Automação.",
-  "Open Automation Settings": "Abrir ajustes de Automação"
+  "Open Automation Settings": "Abrir ajustes de Automação",
+  "Browser tab: press ↩ to bring it forward": "Aba do navegador: pressione ↩ para trazê-la para a frente"
 }

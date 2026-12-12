@@ -314,5 +314,6 @@
   "Browser tab": "Pestaña del navegador",
   "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Las pestañas en segundo plano de Safari, Chrome, Edge, Brave y Vivaldi aparecen en la búsqueda; al elegir una, la pestaña pasa al frente. Solo se leen los títulos y las direcciones de las pestañas, en este Mac. macOS pide permiso una vez por navegador.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Sin permiso para %1$@. Actívalo bajo Riffle en Ajustes del Sistema → Privacidad y seguridad → Automatización.",
-  "Open Automation Settings": "Abrir ajustes de Automatización"
+  "Open Automation Settings": "Abrir ajustes de Automatización",
+  "Browser tab: press ↩ to bring it forward": "Pestaña del navegador: pulsa ↩ para traerla al frente"
 }

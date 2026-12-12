@@ -314,5 +314,6 @@
   "Browser tab": "Webbläsarflik",
   "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Bakgrundsflikar i Safari, Chrome, Edge, Brave och Vivaldi visas i sökningen; väljer du en kommer fliken fram. Bara flikarnas titlar och adresser läses, på den här datorn. macOS frågar en gång per webbläsare.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Inte tillåtet för %1$@. Slå på det under Riffle i Systeminställningar → Integritet och säkerhet → Automatisering.",
-  "Open Automation Settings": "Öppna inställningar för automatisering"
+  "Open Automation Settings": "Öppna inställningar för automatisering",
+  "Browser tab: press ↩ to bring it forward": "Webbläsarflik: tryck på ↩ för att ta fram den"
 }

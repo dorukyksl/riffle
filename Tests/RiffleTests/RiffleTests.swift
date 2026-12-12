@@ -573,6 +573,33 @@ final class BrowserTabTests: XCTestCase {
         XCTAssertTrue(BrowserTabs.selectScript(chrome, family: .chromium).contains("set active tab index of"))
     }
 
+    private func tab(_ title: String, _ url: String, browser: String = "com.google.Chrome", index: Int = 2) -> SwitcherItem {
+        SwitcherItem.tab(BrowserTab(ref: .init(pid: 99_901, window: "7", index: index), bundleID: browser, title: title, url: url))
+    }
+
+    func testATabIsFoundByItsAddressNotItsBrowsersName() {
+        let github = tab("Pull requests", "https://github.com/dorukyksl/riffle")
+        let docs = tab("Swift documentation", "https://developer.apple.com/swift", index: 3)
+        XCTAssertEqual(FuzzySearch.rank([github, docs], query: "github").map(\.id), [github.id])
+        let found = FuzzySearch.rank([github], query: "github")[0]
+        XCTAssertEqual(found.hostMatches, Array(0..<6))
+        XCTAssertEqual(found.appNameMatches, [])
+        // The browser's name matches none of its tabs ("chrome" would otherwise list every one).
+        XCTAssertEqual(FuzzySearch.rank([github, docs], query: github.appName).map(\.id), [])
+    }
+
+    func testATabGoesByItsTitleWithItsBrowserAndHostUnder() {
+        let found = FuzzySearch.rank([tab("Pull requests", "https://github.com/x")], query: "git")[0]
+        for content in TitleContent.allCases {
+            XCTAssertEqual(TitleFormat.title(of: found, showing: content).text, "Pull requests")
+        }
+        let lead = found.appName + " · "
+        XCTAssertEqual(TitleFormat.listDetail(of: found)?.text, lead + "github.com")
+        XCTAssertEqual(TitleFormat.listDetail(of: found)?.matches, [0, 1, 2].map { $0 + lead.count })
+        XCTAssertEqual(TitleFormat.stageDetail(of: found, showing: .appName)?.text, lead + "github.com")
+        XCTAssertTrue(TitleFormat.spokenDescription(of: found).contains(TitleFormat.tabWord))
+    }
+
     func testTabsJoinSearchOnlyOnceSomethingIsTyped() throws {
         _ = NSApplication.shared
         let screen = try XCTUnwrap(NSScreen.main ?? NSScreen.screens.first)
@@ -582,6 +609,8 @@ final class BrowserTabTests: XCTestCase {
         XCTAssertTrue(session.searchPool(for: "").isEmpty)
         XCTAssertTrue(session.searchPool(for: "  ").isEmpty)
         XCTAssertEqual(session.searchPool(for: "do").map(\.id), [tab.id])
+        session.query = "do"
+        XCTAssertEqual(session.searchTotal, 1)
         XCTAssertEqual(tab.browserTab?.ref, BrowserTab.Ref(pid: 1, window: "9", index: 3))
         XCTAssertTrue(tab.isTab)
         XCTAssertNil(tab.wid)

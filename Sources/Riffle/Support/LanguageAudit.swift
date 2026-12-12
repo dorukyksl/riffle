@@ -41,6 +41,25 @@ enum LanguageAudit {
                     if let image = ui.captureOffscreen() { MockRender.write(image, folder.appendingPathComponent("switcher-\(name).png")) }
                 }
             }
+            // Search with browser tabs among the windows, in the three layouts that draw a row differently.
+            for (name, style) in [("tabs-deck", SwitcherStyle.deck), ("tabs-stage", .stage), ("tabs-list", .list)] {
+                steps.append {
+                    prefs.style = style
+                    let (items, badges) = MockRender.items(MockRender.samples, language: language)
+                    let tabs = [
+                        BrowserTab(ref: .init(pid: 99_901, window: "1", index: 2), bundleID: "com.apple.Safari",
+                                   title: "Documentation: Swift", url: "https://developer.apple.com/documentation/swift"),
+                        BrowserTab(ref: .init(pid: 99_902, window: "8", index: 4), bundleID: "com.google.Chrome",
+                                   title: "Design review notes", url: "https://docs.google.com/document/d/1"),
+                    ].map(SwitcherItem.tab)
+                    let shown = FuzzySearch.rank(items + tabs, query: "doc")
+                    ui.prepareOffscreen(items: shown, selected: 0, searching: true, query: "doc", screen: screen,
+                                        appearance: NSAppearance(named: .darkAqua)!, badges: badges, total: items.count + tabs.count)
+                }
+                steps.append {
+                    if let image = ui.captureOffscreen() { MockRender.write(image, folder.appendingPathComponent("switcher-\(name).png")) }
+                }
+            }
         }
         func next() {
             guard !steps.isEmpty else {
