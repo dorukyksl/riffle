@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "標題不包含以下內容的視窗…",
   "Extra small": "特小",
   "Extra large": "特大",
-  "Every screen": "每個螢幕"
+  "Every screen": "每個螢幕",
+  "App Shortcuts": "App 快速鍵",
+  "Add App…": "加入 App…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "App 的快速鍵會把它最後使用的視窗從任何桌面帶到最前面；當該 App 位於最前面時再按一次，會依序切換它的視窗。如果 App 未在執行，則會打開它。",
+  "Record Shortcut": "錄製快速鍵",
+  "Delete App Shortcut": "刪除 App 快速鍵",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffle 的某個快速鍵已在使用這些鍵。請選擇其他鍵。"
 }

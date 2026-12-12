@@ -238,6 +238,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             return
         }
         hotkeyFailures = [:]
+        ShortcutStatus.shared.appFailures = [:]
         var duplicates = Set<Int>()
         defer {
             ShortcutStatus.shared.failures = hotkeyFailures
@@ -273,6 +274,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
                 register(index, profile, modifiers: hold.union(.shift), hold: hold, reverse: true)
             }
         }
+        // App shortcuts after the switcher's, which keep a keystroke both want.
+        var appFailures = [UUID: OSStatus]()
+        for shortcut in Prefs.shared.appShortcuts where shortcut.isComplete {
+            guard let keyCode = shortcut.keyCode else { continue }
+            let keystroke = "\(keyCode)-\(shortcut.modifiers.rawValue)"
+            if registered[keystroke] != nil {
+                appFailures[shortcut.id] = OSStatus(eventHotKeyExistsErr)
+                continue
+            }
+            registered[keystroke] = -1
+            let status = HotkeyCenter.shared.register(keyCode: keyCode, modifiers: shortcut.modifiers, onPress: { [weak self] in
+                guard self?.canSwitch == true else { return OnboardingWindow.shared.show() }
+                AppShortcuts.run(shortcut)
+            })
+            if status != noErr { appFailures[shortcut.id] = status }
+        }
+        ShortcutStatus.shared.appFailures = appFailures
         if managesNativeSwitcher { updateNativeCommandTab(holdsCommandTab: holdsCommandTab) }
     }
 
@@ -321,6 +339,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         let prefs = Prefs.shared
         // @Published fires before the new value is stored: hop once so readers see it.
         prefs.$profiles.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.registerHotkeys() } }.store(in: &cancellables)
+        prefs.$appShortcuts.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.registerHotkeys() } }.store(in: &cancellables)
         prefs.$shortcutsPaused.dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async {
                 self?.registerHotkeys()

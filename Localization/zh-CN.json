@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "标题不包含以下内容的窗口…",
   "Extra small": "特小",
   "Extra large": "特大",
-  "Every screen": "每个屏幕"
+  "Every screen": "每个屏幕",
+  "App Shortcuts": "App 快捷键",
+  "Add App…": "添加 App…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "App 的快捷键会把它最后使用的窗口从任意桌面带到最前面；当该 App 位于最前面时再按一次，会依次切换它的窗口。如果 App 未运行，则会打开它。",
+  "Record Shortcut": "录制快捷键",
+  "Delete App Shortcut": "删除 App 快捷键",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffle 的某个快捷键已在使用这些键。请选择其他键。"
 }

@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Finestre il cui titolo non contiene…",
   "Extra small": "Molto piccolo",
   "Extra large": "Molto grande",
-  "Every screen": "Ogni schermo"
+  "Every screen": "Ogni schermo",
+  "App Shortcuts": "Abbreviazioni delle app",
+  "Add App…": "Aggiungi app…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "L’abbreviazione di un’app porta in primo piano la sua ultima finestra da qualsiasi scrivania; premuta di nuovo con l’app in primo piano, passa a turno tra le sue finestre. Se l’app non è aperta, la apre.",
+  "Record Shortcut": "Registra abbreviazione",
+  "Delete App Shortcut": "Elimina abbreviazione dell’app",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Un’abbreviazione di Riffle usa già questi tasti. Scegline altri."
 }

@@ -119,7 +119,9 @@ extension SettingsSnapshot {
             || new.hapticFeedback != hapticFeedback || new.showMenuBarIcon != showMenuBarIcon {
             changes.append(.general)
         }
-        if new.profiles != profiles { changes.append(.shortcuts(from: profiles.count, to: new.profiles.count)) }
+        if new.profiles != profiles || !SettingsSnapshot.sameShortcuts(appShortcuts, new.appShortcuts) {
+            changes.append(.shortcuts(from: profiles.count, to: new.profiles.count))
+        }
         if new.panelKeys != panelKeys { changes.append(.panelKeys) }
         if new.style != style || new.size != size || new.theme != theme || new.glass != glass || new.showBadges != showBadges
             || new.showSpaceNumbers != showSpaceNumbers || new.previewSelectedWindow != previewSelectedWindow
@@ -132,6 +134,15 @@ extension SettingsSnapshot {
             changes.append(.exceptions(from: appExceptions.count, to: new.appExceptions.count))
         }
         return changes
+    }
+
+    /// Like the exceptions' rules: the ids only tell entries apart on one Mac.
+    private static func sameShortcuts(_ a: [AppShortcut], _ b: [AppShortcut]) -> Bool {
+        a.count == b.count && zip(a, b).allSatisfy { first, second in
+            var first = first
+            first.id = second.id
+            return first == second
+        }
     }
 
     private static func sameRules(_ a: [AppException], _ b: [AppException]) -> Bool {

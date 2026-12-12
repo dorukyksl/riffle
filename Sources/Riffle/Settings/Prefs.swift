@@ -127,6 +127,7 @@ final class Prefs: ObservableObject {
     }
     @Published var shortcutsPaused: Bool { didSet { save(shortcutsPaused, "shortcutsPaused") } }
     @Published var panelKeys: PanelKeyBindings { didSet { save(panelKeys, "panelKeys") } }
+    @Published var appShortcuts: [AppShortcut] { didSet { save(appShortcuts, "appShortcuts") } }
 
     /// Stored settings Riffle couldn't read at launch (kept in Recovered): General tells about them until dismissed.
     @Published var recoveredSettings: [RecoveredSetting] { didSet { save(recoveredSettings, "recoveredSettings") } }
@@ -177,6 +178,7 @@ final class Prefs: ObservableObject {
         appExceptions = settings.appExceptions
         shortcutsPaused = load.shortcutsPaused
         panelKeys = settings.panelKeys
+        appShortcuts = settings.appShortcuts
         recoveredSettings = UserDefaults.standard.data(forKey: "recoveredSettings")
             .flatMap { try? JSONDecoder().decode([RecoveredSetting].self, from: $0) } ?? []
         previousSettings = UserDefaults.standard.data(forKey: "previousSettings")
@@ -204,7 +206,8 @@ final class Prefs: ObservableObject {
                          previewSelectedWindow: previewSelectedWindow, titleContent: titleContent, titleTruncation: titleTruncation,
                          pointerFollowsSwitch: pointerFollowsSwitch, pointerOnlyAcrossDisplays: pointerOnlyAcrossDisplays,
                          panelAnimations: panelAnimations, mouseHoverSelects: mouseHoverSelects,
-                         hapticFeedback: hapticFeedback, showMenuBarIcon: showMenuBarIcon, appExceptions: appExceptions, panelKeys: panelKeys)
+                         hapticFeedback: hapticFeedback, showMenuBarIcon: showMenuBarIcon, appExceptions: appExceptions, panelKeys: panelKeys,
+                         appShortcuts: appShortcuts)
     }
 
     /// Puts every setting in place at once.
@@ -229,6 +232,7 @@ final class Prefs: ObservableObject {
         showMenuBarIcon = settings.showMenuBarIcon
         appExceptions = settings.appExceptions
         panelKeys = settings.panelKeys
+        appShortcuts = settings.appShortcuts
         // Last: Settings is laid out again in the new language.
         language = settings.language
     }

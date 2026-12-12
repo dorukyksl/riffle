@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Окна, в заголовке которых нет…",
   "Extra small": "Очень маленький",
   "Extra large": "Очень большой",
-  "Every screen": "Каждый экран"
+  "Every screen": "Каждый экран",
+  "App Shortcuts": "Сочетания клавиш для приложений",
+  "Add App…": "Добавить приложение…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Сочетание клавиш приложения выводит вперед его последнее окно с любого рабочего стола; если нажать его снова, когда приложение впереди, оно по очереди переключает окна приложения. Если приложение не запущено, оно его откроет.",
+  "Record Shortcut": "Записать сочетание клавиш",
+  "Delete App Shortcut": "Удалить сочетание клавиш приложения",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Эти клавиши уже использует сочетание Riffle. Выберите другие."
 }

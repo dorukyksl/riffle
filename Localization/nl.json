@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Vensters waarvan de titel niet bevat…",
   "Extra small": "Heel klein",
   "Extra large": "Heel groot",
-  "Every screen": "Elk scherm"
+  "Every screen": "Elk scherm",
+  "App Shortcuts": "Appsneltoetsen",
+  "Add App…": "Voeg app toe…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "De sneltoets van een app haalt het laatste venster van de app naar voren, op welk bureaublad het ook staat; druk je er nog eens op terwijl de app vooraan staat, dan ga je om de beurt door de vensters. Is de app niet open, dan opent hij hem.",
+  "Record Shortcut": "Neem sneltoets op",
+  "Delete App Shortcut": "Verwijder appsneltoets",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Een sneltoets van Riffle gebruikt deze toetsen al. Kies andere toetsen."
 }

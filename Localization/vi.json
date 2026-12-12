@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Cửa sổ có tiêu đề không chứa…",
   "Extra small": "Rất nhỏ",
   "Extra large": "Rất lớn",
-  "Every screen": "Mọi màn hình"
+  "Every screen": "Mọi màn hình",
+  "App Shortcuts": "Phím tắt ứng dụng",
+  "Add App…": "Thêm ứng dụng…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Phím tắt của một ứng dụng đưa cửa sổ gần nhất của ứng dụng lên trước từ bất kỳ màn hình nền nào; nhấn lại khi ứng dụng đang ở trước sẽ lần lượt chuyển qua các cửa sổ của nó. Nếu ứng dụng chưa chạy, phím tắt sẽ mở nó.",
+  "Record Shortcut": "Ghi phím tắt",
+  "Delete App Shortcut": "Xóa phím tắt ứng dụng",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Một phím tắt của Riffle đã dùng các phím này. Hãy chọn phím khác."
 }

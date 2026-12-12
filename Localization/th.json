@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "หน้าต่างที่ชื่อไม่มีคำว่า…",
   "Extra small": "เล็กมาก",
   "Extra large": "ใหญ่มาก",
-  "Every screen": "ทุกหน้าจอ"
+  "Every screen": "ทุกหน้าจอ",
+  "App Shortcuts": "คีย์ลัดของแอป",
+  "Add App…": "เพิ่มแอป…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "คีย์ลัดของแอปจะนำหน้าต่างล่าสุดของแอปมาไว้ด้านหน้าจากเดสก์ท็อปใดก็ได้ เมื่อกดอีกครั้งขณะที่แอปอยู่ด้านหน้า จะสลับไปทีละหน้าต่างของแอปตามลำดับ หากแอปไม่ได้เปิดอยู่ ก็จะเปิดแอปให้",
+  "Record Shortcut": "บันทึกคีย์ลัด",
+  "Delete App Shortcut": "ลบคีย์ลัดของแอป",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "คีย์ลัดของ Riffle ใช้ปุ่มเหล่านี้อยู่แล้ว เลือกปุ่มอื่น"
 }

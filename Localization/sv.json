@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Fönster vars titel inte innehåller …",
   "Extra small": "Mycket liten",
   "Extra large": "Mycket stor",
-  "Every screen": "Varje skärm"
+  "Every screen": "Varje skärm",
+  "App Shortcuts": "Appkortkommandon",
+  "Add App…": "Lägg till app …",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "En apps kortkommando tar fram dess senaste fönster från vilket skrivbord som helst; trycker du igen medan appen ligger främst går det igenom dess fönster i tur och ordning. Om appen inte är öppen öppnas den.",
+  "Record Shortcut": "Spela in kortkommando",
+  "Delete App Shortcut": "Radera appkortkommando",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Ett kortkommando i Riffle använder redan de här tangenterna. Välj andra."
 }

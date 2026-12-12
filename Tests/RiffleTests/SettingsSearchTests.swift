@@ -49,6 +49,7 @@ final class SettingsSearchTests: XCTestCase {
         "Shortcut key: %1$@", "Keys to hold: %1$@", "Key for “%1$@”: %2$@",
         "%1$@ of %2$@", " · this desktop", " · this screen", " · other desktops", " · search",
         "Another Riffle shortcut already uses these keys, so this one doesn't work. Pick other keys.",
+        "A Riffle shortcut already uses these keys. Pick other keys.",
         "Another app already uses this shortcut (%1$@).",
         "%1$@ no longer does “%2$@”; you can give that command another key.",
         "Can't turn on Vim keys: %1$@ is used for “%2$@”. Give it another key first.",

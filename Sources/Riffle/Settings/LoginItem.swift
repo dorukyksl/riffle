@@ -97,4 +97,6 @@ final class ShortcutStatus: ObservableObject {
     @Published var failures = [Int: OSStatus]()
     /// Shortcuts whose keys another (earlier) Riffle shortcut already has: they don't work.
     @Published var duplicates = Set<Int>()
+    /// App shortcuts that couldn't be registered (another app, or one of Riffle's own, has the keys).
+    @Published var appFailures = [UUID: OSStatus]()
 }

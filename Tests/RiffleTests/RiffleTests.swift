@@ -421,3 +421,48 @@ final class URLCommandTests: XCTestCase {
         XCTAssertNil(command("https://appriffle.com/show"))
     }
 }
+
+/// An app shortcut: open, bring back the last window, then go round the app's windows while it's in front.
+final class AppShortcutTests: XCTestCase {
+    func testNotRunningOpensIt() {
+        XCTAssertEqual(AppShortcutStep.next(isRunning: false, isFront: false, windows: [], focused: nil), .open)
+    }
+
+    func testRunningWithoutWindowsBringsTheAppForward() {
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: false, windows: [], focused: nil), .activate)
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: true, windows: [], focused: nil), .activate)
+    }
+
+    func testFromAnotherAppItBringsBackTheLastWindow() {
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: false, windows: [30, 10, 20], focused: 99), .focus(30))
+    }
+
+    func testInFrontItGoesRoundEveryWindowInTheOrderTheyOpened() {
+        // Opened as 10, 20, 30; 20 is in front: then 30, then 10, then 20 again.
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: true, windows: [20, 10, 30], focused: 20), .focus(30))
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: true, windows: [30, 20, 10], focused: 30), .focus(10))
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: true, windows: [10, 30, 20], focused: 10), .focus(20))
+    }
+
+    func testInFrontWithOneWindowItStaysThere() {
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: true, windows: [10], focused: 10), .focus(10))
+    }
+
+    func testInFrontWithNoKnownFocusItTakesThePreviousWindow() {
+        XCTAssertEqual(AppShortcutStep.next(isRunning: true, isFront: true, windows: [20, 10], focused: nil), .focus(10))
+    }
+
+    func testOnlyACombinationWithCtrlOptionOrCommandCounts() {
+        XCTAssertFalse(AppShortcut(bundleID: "a", modifiers: [.shift], keyCode: 1).isComplete)
+        XCTAssertFalse(AppShortcut(bundleID: "a", modifiers: [.option]).isComplete)
+        XCTAssertTrue(AppShortcut(bundleID: "a", modifiers: [.option, .shift], keyCode: 1).isComplete)
+    }
+
+    func testADamagedEntryCostsOnlyItself() throws {
+        let data = Data(#"[{"bundleID":"com.a","modifiers":2048,"keyCode":1},"broken",{"bundleID":"com.b","keyCode":"x"}]"#.utf8)
+        let list = try XCTUnwrap(AppShortcut.decodeList(from: data))
+        XCTAssertEqual(list.map(\.bundleID), ["com.a", "com.b"])
+        XCTAssertEqual(list[0].keyCode, 1)
+        XCTAssertNil(list[1].keyCode)
+    }
+}

@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "제목에 다음이 없는 윈도우…",
   "Extra small": "아주 작게",
   "Extra large": "아주 크게",
-  "Every screen": "모든 화면"
+  "Every screen": "모든 화면",
+  "App Shortcuts": "앱 단축키",
+  "Add App…": "앱 추가…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "앱의 단축키를 누르면 어느 데스크탑에 있든 그 앱의 마지막 윈도우가 앞으로 옵니다. 앱이 앞에 있을 때 다시 누르면 윈도우를 차례로 오갑니다. 앱이 실행 중이 아니면 앱을 엽니다.",
+  "Record Shortcut": "단축키 기록",
+  "Delete App Shortcut": "앱 단축키 삭제",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffle 단축키가 이미 이 키를 사용하고 있습니다. 다른 키를 선택하세요."
 }

@@ -219,6 +219,7 @@ enum SettingsTransfer {
         case "showMenuBarIcon": return L.t("Menü çubuğunda göster", "Show in menu bar")
         case "appExceptions", "excludedBundleIDs": return L.t("İstisnalar", "Exceptions")
         case "panelKeys": return L.t("Panel tuşları", "Switcher keys")
+        case "appShortcuts": return AppShortcutText.title
         case "shortcutsPaused": return L.t("Kısayolları Duraklat", "Pause Shortcuts")
         default: return key
         }

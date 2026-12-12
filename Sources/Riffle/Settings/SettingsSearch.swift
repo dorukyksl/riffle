@@ -159,6 +159,12 @@ enum SettingsSearch {
                 "Up to %1$@ shortcuts, each with its own keys and its own choice of windows. A new shortcut starts off: pick its keys, then turn it on.",
                 ShortcutProfile.maximum),
         ])
+        add(.shortcuts, AppShortcutText.title, SettingsAnchor.appShortcuts, [
+            AppShortcutText.add, AppShortcutText.explanation, AppShortcutText.record, AppShortcutText.removeShortcut,
+        ])
+        for shortcut in Prefs.shared.appShortcuts {
+            add(.shortcuts, AppLookup.name(shortcut.bundleID), SettingsAnchor.appShortcut(shortcut.id), [AppShortcutText.title, shortcut.description])
+        }
         // While the switcher is open.
         func panelKey(_ name: String, _ label: String, _ keywords: [String] = []) {
             add(.shortcuts, label, SettingsAnchor.panelKey(name), keywords)
@@ -300,6 +306,7 @@ enum SettingsAnchor {
     static let showNow = "general.showNow"
     static let allSettings = "general.allSettings"
     static let addShortcut = "shortcuts.add"
+    static let appShortcuts = "shortcuts.apps"
     static let addException = "exceptions.add"
     static let accessibility = "permissions.accessibility"
     static let screenRecording = "permissions.screenRecording"
@@ -313,6 +320,7 @@ enum SettingsAnchor {
     static func shortcut(_ id: Int, _ row: String) -> String { "shortcut.\(id).\(row)" }
     static func panelKey(_ row: String) -> String { "panelKeys.\(row)" }
     static func exception(_ id: UUID, _ row: String) -> String { "exception.\(id.uuidString).\(row)" }
+    static func appShortcut(_ id: UUID) -> String { "appShortcut.\(id.uuidString)" }
     static func appearance(_ row: String) -> String { "appearance.\(row)" }
 }
 

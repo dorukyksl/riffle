@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Ventanas cuyo título no contiene…",
   "Extra small": "Muy pequeño",
   "Extra large": "Muy grande",
-  "Every screen": "Todas las pantallas"
+  "Every screen": "Todas las pantallas",
+  "App Shortcuts": "Atajos de apps",
+  "Add App…": "Añadir app…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "El atajo de una app trae al frente su última ventana desde cualquier escritorio; si lo pulsas otra vez con la app al frente, recorre sus ventanas por turno. Si la app no está abierta, la abre.",
+  "Record Shortcut": "Grabar atajo",
+  "Delete App Shortcut": "Eliminar atajo de app",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Un atajo de Riffle ya usa estas teclas. Elige otras."
 }

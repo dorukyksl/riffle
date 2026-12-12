@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "חלונות שהכותרת שלהם אינה מכילה…",
   "Extra small": "קטן מאוד",
   "Extra large": "גדול מאוד",
-  "Every screen": "כל המסכים"
+  "Every screen": "כל המסכים",
+  "App Shortcuts": "קיצורי יישומים",
+  "Add App…": "הוספת יישום…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "הקיצור של יישום מביא את החלון האחרון שלו לקדמה מכל שולחן עבודה; לחיצה נוספת כשהיישום בקדמה עוברת בין החלונות שלו לפי הסדר. אם היישום אינו פועל, הקיצור פותח אותו.",
+  "Record Shortcut": "הקלטת קיצור",
+  "Delete App Shortcut": "מחיקת קיצור יישום",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "קיצור של Riffle כבר משתמש במקשים האלה. בחרו מקשים אחרים."
 }

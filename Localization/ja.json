@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "タイトルに次を含まないウインドウ…",
   "Extra small": "極小",
   "Extra large": "特大",
-  "Every screen": "すべての画面"
+  "Every screen": "すべての画面",
+  "App Shortcuts": "アプリのショートカット",
+  "Add App…": "アプリを追加…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "アプリのショートカットを押すと、どのデスクトップにあってもそのアプリで最後に使ったウインドウが手前に表示されます。アプリが手前にあるときにもう一度押すと、ウインドウを順番に切り替えます。アプリが起動していなければ開きます。",
+  "Record Shortcut": "ショートカットを記録",
+  "Delete App Shortcut": "アプリのショートカットを削除",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffleのショートカットがすでにこのキーを使用しています。別のキーを選んでください。"
 }

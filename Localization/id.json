@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Jendela yang judulnya tidak berisi…",
   "Extra small": "Sangat kecil",
   "Extra large": "Sangat besar",
-  "Every screen": "Setiap layar"
+  "Every screen": "Setiap layar",
+  "App Shortcuts": "Pintasan App",
+  "Add App…": "Tambahkan App…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Pintasan app membawa jendela terakhirnya ke depan dari desktop mana pun; jika ditekan lagi saat app berada di depan, pintasan berpindah ke jendela-jendelanya secara bergiliran. Jika app tidak berjalan, pintasan membukanya.",
+  "Record Shortcut": "Rekam Pintasan",
+  "Delete App Shortcut": "Hapus Pintasan App",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Pintasan Riffle sudah memakai tombol ini. Pilih tombol lain."
 }

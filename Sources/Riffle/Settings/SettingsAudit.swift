@@ -38,6 +38,22 @@ enum SettingsAudit {
         steps.append {}
         steps.append {}
         steps.append { capture(SettingsWindow.shared.currentWindow, "settings-search-result.png") }
+        // App shortcuts, with one recorded and one waiting for its keys.
+        let shortcutsBefore = prefs.appShortcuts
+        steps.append {
+            prefs.appShortcuts = [AppShortcut(bundleID: "com.apple.Safari", name: "Safari", modifiers: [.control, .option], keyCode: 1),
+                                  AppShortcut(bundleID: "com.apple.Notes", name: "Notes")]
+            navigation.query = AppShortcutText.title
+            let index = SettingsSearch.index(profiles: prefs.profiles, exceptions: prefs.appExceptions)
+            if let entry = SettingsSearch.results(for: navigation.query, in: index).first { navigation.open(entry) }
+        }
+        steps.append {}
+        steps.append {}
+        steps.append {}
+        steps.append {
+            capture(SettingsWindow.shared.currentWindow, "settings-app-shortcuts.png")
+            prefs.appShortcuts = shortcutsBefore
+        }
         steps.append {
             navigation.query = ""
             navigation.open(.general)

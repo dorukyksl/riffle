@@ -31,6 +31,7 @@ final class SettingsArchiveTests: XCTestCase {
         settings.appExceptions = [AppException(bundleID: "com.parallels", matchesPrefix: true, name: "Parallels", hiding: .nothing,
                                                ignoresShortcuts: .whileFullscreen),
                                   AppException(bundleID: "com.apple.Music")]
+        settings.appShortcuts = [AppShortcut(bundleID: "com.apple.Safari", name: "Safari", modifiers: [.control, .option], keyCode: 1)]
         settings.panelKeys.vimKeys = true
         settings.panelKeys.custom[.close] = .key(13)
         settings.panelKeys.custom[.quit] = PanelKeyBindings.Choice.none

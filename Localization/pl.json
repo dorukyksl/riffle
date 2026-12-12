@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Okna, których tytuł nie zawiera…",
   "Extra small": "Bardzo mały",
   "Extra large": "Bardzo duży",
-  "Every screen": "Każdy ekran"
+  "Every screen": "Każdy ekran",
+  "App Shortcuts": "Skróty aplikacji",
+  "Add App…": "Dodaj aplikację…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Skrót aplikacji przenosi na wierzch jej ostatnie okno z dowolnego biurka; naciśnięty ponownie, gdy aplikacja jest na wierzchu, przechodzi kolejno przez jej okna. Jeśli aplikacja nie działa, otwiera ją.",
+  "Record Shortcut": "Nagraj skrót",
+  "Delete App Shortcut": "Usuń skrót aplikacji",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Skrót Riffle już używa tych klawiszy. Wybierz inne."
 }

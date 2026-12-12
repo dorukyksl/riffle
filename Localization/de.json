@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "Fenster, deren Titel nicht enthält …",
   "Extra small": "Sehr klein",
   "Extra large": "Sehr groß",
-  "Every screen": "Jeder Bildschirm"
+  "Every screen": "Jeder Bildschirm",
+  "App Shortcuts": "App-Tastenkürzel",
+  "Add App…": "App hinzufügen …",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Das Tastenkürzel einer App holt ihr zuletzt genutztes Fenster von jedem Schreibtisch nach vorne; drückst du es erneut, während die App vorne ist, geht es der Reihe nach durch ihre Fenster. Läuft die App nicht, wird sie geöffnet.",
+  "Record Shortcut": "Tastenkürzel aufnehmen",
+  "Delete App Shortcut": "App-Tastenkürzel löschen",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Ein Riffle-Tastenkürzel verwendet diese Tasten bereits. Wähle andere Tasten."
 }

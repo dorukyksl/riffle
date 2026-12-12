@@ -298,5 +298,11 @@
   "Windows whose title doesn't contain…": "النوافذ التي لا يحتوي عنوانها على…",
   "Extra small": "صغير جدًا",
   "Extra large": "كبير جدًا",
-  "Every screen": "كل الشاشات"
+  "Every screen": "كل الشاشات",
+  "App Shortcuts": "اختصارات التطبيقات",
+  "Add App…": "إضافة تطبيق…",
+  "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "يُحضر اختصار التطبيق آخر نافذة له إلى المقدمة من أي سطح مكتب؛ وإذا ضغطت عليه مرة أخرى والتطبيق في المقدمة، فإنه يتنقل بين نوافذه بالترتيب. وإذا لم يكن التطبيق يعمل، فإنه يفتحه.",
+  "Record Shortcut": "تسجيل الاختصار",
+  "Delete App Shortcut": "حذف اختصار التطبيق",
+  "A Riffle shortcut already uses these keys. Pick other keys.": "أحد اختصارات Riffle يستخدم هذه المفاتيح بالفعل. اختر مفاتيح أخرى."
 }

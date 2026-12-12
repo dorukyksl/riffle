@@ -334,6 +334,7 @@ private struct ShortcutSettings: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            AppShortcutsSection()
             PanelKeysSection()
         }
         .formStyle(.grouped)
