@@ -69,7 +69,7 @@ struct SettingsArchive: Equatable {
         guard let version = file["formatVersion"] as? Int, version >= 1 else { return .failure(.damaged(nil)) }
         guard version <= currentFormatVersion else { return .failure(.newerFormat(appVersion: file["appVersion"] as? String)) }
         guard let values = file["settings"] as? [String: Any] else { return .failure(.incomplete(SettingsKey.allCases)) }
-        let missing = SettingsKey.allCases.filter { values[$0.rawValue] == nil }
+        let missing = SettingsKey.allCases.filter { values[$0.rawValue] == nil && !SettingsKey.addedLater.contains($0) }
         guard missing.isEmpty else { return .failure(.incomplete(missing)) }
         // Said as such rather than "damaged": the one value that would quietly take a key from every app.
         if let json = SettingsSnapshot.jsonData(values[SettingsKey.profiles.rawValue]),
@@ -79,6 +79,8 @@ struct SettingsArchive: Equatable {
         // Every value read in full, over a starting point whose own values never show through.
         var settings = SettingsSnapshot.defaults(language: .en, profiles: [])
         for key in SettingsKey.allCases {
+            // A setting newer than the file: its default.
+            if values[key.rawValue] == nil, SettingsKey.addedLater.contains(key) { continue }
             guard let json = SettingsSnapshot.jsonData(values[key.rawValue]), settings.read(key, from: json) == .read else {
                 return .failure(.damaged(key))
             }

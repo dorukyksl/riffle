@@ -109,6 +109,20 @@ final class SettingsArchiveTests: XCTestCase {
         XCTAssertEqual(problem(read(object)), .incomplete(SettingsKey.allCases))
     }
 
+    /// A file exported before a setting existed lacks it: it's read all the same, and that setting keeps its default.
+    func testAFileFromBeforeANewSettingIsRead() throws {
+        var everything = SettingsSnapshot.defaults(language: .en)
+        everything.pointerFollowsSwitch = true
+        everything.pointerOnlyAcrossDisplays = true
+        var object = try file(everything)
+        var settings = try XCTUnwrap(object["settings"] as? [String: Any])
+        for key in SettingsKey.addedLater { settings[key.rawValue] = nil }
+        object["settings"] = settings
+        let archive = try read(object).get()
+        XCTAssertTrue(archive.settings.pointerFollowsSwitch)
+        XCTAssertFalse(archive.settings.pointerOnlyAcrossDisplays)
+    }
+
     func testADamagedValueIsRefused() throws {
         let cases: [(SettingsKey, Any)] = [
             (.theme, 42), (.language, "klingon"), (.showDelayMs, "fast"), (.showBadges, NSNull()), (.panelKeys, ["keys": ["close": "w"]]),

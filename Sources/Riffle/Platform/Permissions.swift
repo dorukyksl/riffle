@@ -62,8 +62,13 @@ enum SettingsPane {
         case .control:
             // 27.3's pane, under whatever key it has, then the one apps used to be listed in.
             if Permissions.addsByHand {
+                // Found by its English name, the one thing known about it ahead of time; a short one, so a sentence
+                // that merely mentions it isn't taken for the name.
                 let english = table.english
-                let key = english.keys.sorted().first { $0.contains("OVERRIDE") && (english[$0]?.count ?? 99) < 60 }
+                let key = english.keys.sorted().first {
+                    guard let value = english[$0] else { return false }
+                    return value.localizedCaseInsensitiveContains("Protection Override") && value.count < 48
+                }
                 return key.flatMap(table.name) ?? "System & App Protection Override"
             }
             return table.name("ACCESSIBILITY")

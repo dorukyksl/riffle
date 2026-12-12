@@ -5,6 +5,10 @@ enum SettingsKey: String, CaseIterable, CodingKey {
     case profiles, style, size, theme, glass, screen, language, showDelayMs, showBadges, showSpaceNumbers
     case previewSelectedWindow, titleContent, titleTruncation, pointerFollowsSwitch, pointerOnlyAcrossDisplays, panelAnimations
     case mouseHoverSelects, hapticFeedback, showMenuBarIcon, appExceptions, panelKeys
+
+    /// Settings added after files were first exported: a file from before has none of them, and they keep their
+    /// defaults rather than making the file incomplete.
+    static let addedLater: Set<SettingsKey> = [.pointerOnlyAcrossDisplays]
 }
 
 /// Every setting a person chooses, all at once: what export, import and "reset all" deal in. Window positions, one-time
