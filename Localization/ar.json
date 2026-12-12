@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "يُحضر اختصار التطبيق آخر نافذة له إلى المقدمة من أي سطح مكتب؛ وإذا ضغطت عليه مرة أخرى والتطبيق في المقدمة، فإنه يتنقل بين نوافذه بالترتيب. وإذا لم يكن التطبيق يعمل، فإنه يفتحه.",
   "Record Shortcut": "تسجيل الاختصار",
   "Delete App Shortcut": "حذف اختصار التطبيق",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "أحد اختصارات Riffle يستخدم هذه المفاتيح بالفعل. اختر مفاتيح أخرى."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "أحد اختصارات Riffle يستخدم هذه المفاتيح بالفعل. اختر مفاتيح أخرى.",
+  "Swipe on the trackpad": "التمرير على لوحة التعقب",
+  "Three fingers": "ثلاثة أصابع",
+  "Four fingers": "أربعة أصابع",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "مرّر إلى الجانب بهذا العدد من الأصابع لفتح المبدّل، واستمر في التمرير لتحريك التحديد، ثم ارفع أصابعك للتبديل. أوقف التمرير نفسه في إعدادات النظام ← لوحة التعقب ← إيماءات أخرى، وإلا فسيبدّل macOS أسطح المكتب أيضًا.",
+  "Off": "إيقاف"
 }

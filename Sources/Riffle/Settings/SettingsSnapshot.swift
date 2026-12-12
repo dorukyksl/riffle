@@ -4,11 +4,11 @@ import Foundation
 enum SettingsKey: String, CaseIterable, CodingKey {
     case profiles, style, size, theme, glass, screen, language, showDelayMs, showBadges, showSpaceNumbers
     case previewSelectedWindow, titleContent, titleTruncation, pointerFollowsSwitch, pointerOnlyAcrossDisplays, panelAnimations
-    case mouseHoverSelects, hapticFeedback, showMenuBarIcon, appExceptions, panelKeys, appShortcuts
+    case mouseHoverSelects, hapticFeedback, showMenuBarIcon, appExceptions, panelKeys, appShortcuts, swipeFingers
 
     /// Settings added after files were first exported: a file from before has none of them, and they keep their
     /// defaults rather than making the file incomplete.
-    static let addedLater: Set<SettingsKey> = [.pointerOnlyAcrossDisplays, .appShortcuts]
+    static let addedLater: Set<SettingsKey> = [.pointerOnlyAcrossDisplays, .appShortcuts, .swipeFingers]
 }
 
 /// Every setting a person chooses, all at once: what export, import and "reset all" deal in. Window positions, one-time
@@ -37,6 +37,7 @@ struct SettingsSnapshot: Equatable {
     var appExceptions: [AppException]
     var panelKeys: PanelKeyBindings
     var appShortcuts: [AppShortcut] = []
+    var swipeFingers: SwipeFingers = .off
 
     /// A new setup's settings. Its language is the Mac's own; its shortcuts follow the Mac's Modifier Keys settings.
     static func defaults(language: AppLanguage = .system, profiles: [ShortcutProfile] = ShortcutProfile.defaults) -> SettingsSnapshot {
@@ -76,6 +77,7 @@ struct SettingsSnapshot: Equatable {
         case .profiles: return list(\.profiles) { ShortcutProfile.decodeList(from: $0)?.filter(\.isWithinRange) }
         case .appExceptions: return list(\.appExceptions, AppException.decodeList(from:))
         case .appShortcuts: return list(\.appShortcuts, AppShortcut.decodeList(from:))
+        case .swipeFingers: return decode(\.swipeFingers)
         case .style: return decode(\.style)
         case .size: return decode(\.size)
         case .theme: return decode(\.theme)
@@ -129,6 +131,7 @@ struct SettingsSnapshot: Equatable {
         case .appExceptions: return encode(appExceptions)
         case .panelKeys: return encode(panelKeys)
         case .appShortcuts: return encode(appShortcuts)
+        case .swipeFingers: return encode(swipeFingers)
         }
     }
 
@@ -183,5 +186,6 @@ extension SettingsSnapshot: Encodable {
         try container.encode(appExceptions, forKey: .appExceptions)
         try container.encode(panelKeys, forKey: .panelKeys)
         try container.encode(appShortcuts, forKey: .appShortcuts)
+        try container.encode(swipeFingers, forKey: .swipeFingers)
     }
 }

@@ -262,6 +262,16 @@ private struct GeneralSettings: View {
                     .settingsAnchor(SettingsAnchor.hover)
                 Toggle(L.t("Seçim değişince hafif dokunsal geri bildirim", "Subtle haptic feedback on selection"), isOn: $prefs.hapticFeedback)
                     .settingsAnchor(SettingsAnchor.haptics)
+                VStack(alignment: .leading, spacing: 4) {
+                    Picker(SwipeText.title, selection: $prefs.swipeFingers) {
+                        Text(L.t("Kapalı", "Off")).tag(SwipeFingers.off)
+                        Text(L.t("Üç parmak", "Three fingers")).tag(SwipeFingers.three)
+                        Text(L.t("Dört parmak", "Four fingers")).tag(SwipeFingers.four)
+                    }
+                    Text(SwipeText.caption).font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .settingsAnchor(SettingsAnchor.swipe)
             } header: {
                 Text(L.t("Etkileşim", "Interaction"))
             }

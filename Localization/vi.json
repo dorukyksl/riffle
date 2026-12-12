@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Phím tắt của một ứng dụng đưa cửa sổ gần nhất của ứng dụng lên trước từ bất kỳ màn hình nền nào; nhấn lại khi ứng dụng đang ở trước sẽ lần lượt chuyển qua các cửa sổ của nó. Nếu ứng dụng chưa chạy, phím tắt sẽ mở nó.",
   "Record Shortcut": "Ghi phím tắt",
   "Delete App Shortcut": "Xóa phím tắt ứng dụng",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Một phím tắt của Riffle đã dùng các phím này. Hãy chọn phím khác."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Một phím tắt của Riffle đã dùng các phím này. Hãy chọn phím khác.",
+  "Swipe on the trackpad": "Vuốt trên bàn di chuột",
+  "Three fingers": "Ba ngón",
+  "Four fingers": "Bốn ngón",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Vuốt sang ngang bằng chừng ấy ngón để mở trình chuyển, tiếp tục vuốt để di chuyển lựa chọn và nhấc ngón tay để chuyển. Hãy tắt thao tác vuốt tương tự trong Cài đặt hệ thống → Bàn di chuột → Cử chỉ khác, nếu không macOS cũng sẽ chuyển màn hình nền.",
+  "Off": "Tắt"
 }

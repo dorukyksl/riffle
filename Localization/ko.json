@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "앱의 단축키를 누르면 어느 데스크탑에 있든 그 앱의 마지막 윈도우가 앞으로 옵니다. 앱이 앞에 있을 때 다시 누르면 윈도우를 차례로 오갑니다. 앱이 실행 중이 아니면 앱을 엽니다.",
   "Record Shortcut": "단축키 기록",
   "Delete App Shortcut": "앱 단축키 삭제",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffle 단축키가 이미 이 키를 사용하고 있습니다. 다른 키를 선택하세요."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffle 단축키가 이미 이 키를 사용하고 있습니다. 다른 키를 선택하세요.",
+  "Swipe on the trackpad": "트랙패드에서 쓸어넘기기",
+  "Three fingers": "세 손가락",
+  "Four fingers": "네 손가락",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "그 개수의 손가락으로 옆으로 쓸어넘기면 스위처가 열리고, 계속 쓸어넘기면 선택이 이동하며, 손가락을 떼면 전환됩니다. 시스템 설정 → 트랙패드 → 추가 제스처에서 같은 쓸어넘기기를 끄세요. 그렇지 않으면 macOS도 데스크탑을 전환합니다.",
+  "Off": "끔"
 }

@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "El atajo de una app trae al frente su última ventana desde cualquier escritorio; si lo pulsas otra vez con la app al frente, recorre sus ventanas por turno. Si la app no está abierta, la abre.",
   "Record Shortcut": "Grabar atajo",
   "Delete App Shortcut": "Eliminar atajo de app",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Un atajo de Riffle ya usa estas teclas. Elige otras."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Un atajo de Riffle ya usa estas teclas. Elige otras.",
+  "Swipe on the trackpad": "Deslizar en el trackpad",
+  "Three fingers": "Tres dedos",
+  "Four fingers": "Cuatro dedos",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Desliza de lado con ese número de dedos para abrir el selector, sigue deslizando para mover la selección y levanta los dedos para cambiar. Desactiva el mismo gesto en Ajustes del Sistema → Trackpad → Más gestos, o macOS también cambiará de escritorio.",
+  "Off": "Desactivado"
 }

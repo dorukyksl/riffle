@@ -100,6 +100,26 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         begin(profile, hold: profile.holdModifiers, reverse: false, sticky: true, searching: searching)
     }
 
+    // MARK: - Trackpad swipe (TrackpadSwipe)
+
+    /// A swipe opened the switcher: the first shortcut's windows, staying up until the fingers lift. False when it
+    /// can't open (no display, Mission Control).
+    func swipeBegan(reverse: Bool) -> Bool {
+        guard let profile = Prefs.shared.profiles.first(where: \.isEnabled) ?? Prefs.shared.profiles.first else { return false }
+        begin(profile, hold: profile.holdModifiers, reverse: reverse, sticky: true)
+        return session != nil
+    }
+
+    func swipeStepped(_ delta: Int) {
+        step(delta)
+    }
+
+    /// The fingers lifted: switch, unless the switcher was turned into a search meanwhile.
+    func swipeEnded() {
+        guard let session, !session.isSearching else { return }
+        commit()
+    }
+
     /// The app whose windows a shortcut pressed while Riffle is open should list: the selected row's app, when the
     /// shortcut lists the active app's windows and the open switcher is another shortcut's. So hold ⌥, Tab to an app,
     /// then the key above Tab: its windows, wherever they are. Nil otherwise.

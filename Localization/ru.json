@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Сочетание клавиш приложения выводит вперед его последнее окно с любого рабочего стола; если нажать его снова, когда приложение впереди, оно по очереди переключает окна приложения. Если приложение не запущено, оно его откроет.",
   "Record Shortcut": "Записать сочетание клавиш",
   "Delete App Shortcut": "Удалить сочетание клавиш приложения",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Эти клавиши уже использует сочетание Riffle. Выберите другие."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Эти клавиши уже использует сочетание Riffle. Выберите другие.",
+  "Swipe on the trackpad": "Смахивание на трекпаде",
+  "Three fingers": "Тремя пальцами",
+  "Four fingers": "Четырьмя пальцами",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Смахните вбок этим числом пальцев, чтобы открыть переключатель, продолжайте смахивать, чтобы двигать выделение, и поднимите пальцы, чтобы переключиться. Выключите такой же жест в Системных настройках → Трекпад → Другие жесты, иначе macOS тоже будет переключать рабочие столы.",
+  "Off": "Выкл."
 }

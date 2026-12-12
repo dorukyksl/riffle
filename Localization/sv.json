@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "En apps kortkommando tar fram dess senaste fönster från vilket skrivbord som helst; trycker du igen medan appen ligger främst går det igenom dess fönster i tur och ordning. Om appen inte är öppen öppnas den.",
   "Record Shortcut": "Spela in kortkommando",
   "Delete App Shortcut": "Radera appkortkommando",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Ett kortkommando i Riffle använder redan de här tangenterna. Välj andra."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Ett kortkommando i Riffle använder redan de här tangenterna. Välj andra.",
+  "Swipe on the trackpad": "Svep på styrplattan",
+  "Three fingers": "Tre fingrar",
+  "Four fingers": "Fyra fingrar",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Svep åt sidan med så många fingrar för att öppna växlaren, fortsätt svepa för att flytta markeringen och lyft fingrarna för att växla. Stäng av samma svep i Systeminställningar → Styrplatta → Fler gester, annars byter macOS också skrivbord.",
+  "Off": "Av"
 }

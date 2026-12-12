@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "アプリのショートカットを押すと、どのデスクトップにあってもそのアプリで最後に使ったウインドウが手前に表示されます。アプリが手前にあるときにもう一度押すと、ウインドウを順番に切り替えます。アプリが起動していなければ開きます。",
   "Record Shortcut": "ショートカットを記録",
   "Delete App Shortcut": "アプリのショートカットを削除",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffleのショートカットがすでにこのキーを使用しています。別のキーを選んでください。"
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffleのショートカットがすでにこのキーを使用しています。別のキーを選んでください。",
+  "Swipe on the trackpad": "トラックパッドでスワイプ",
+  "Three fingers": "3本指",
+  "Four fingers": "4本指",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "その本数の指で横にスワイプするとスイッチャーが開き、スワイプを続けると選択が移動し、指を離すと切り替わります。“システム設定”→“トラックパッド”→“その他のジェスチャ”で同じスワイプをオフにしてください。オフにしないとmacOSもデスクトップを切り替えます。",
+  "Off": "オフ"
 }

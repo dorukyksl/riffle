@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Le raccourci d’une app ramène sa dernière fenêtre au premier plan, quel que soit le bureau ; pressé de nouveau quand l’app est au premier plan, il parcourt ses fenêtres une à une. Si l’app n’est pas ouverte, il l’ouvre.",
   "Record Shortcut": "Enregistrer le raccourci",
   "Delete App Shortcut": "Supprimer le raccourci d’app",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Un raccourci de Riffle utilise déjà ces touches. Choisissez-en d’autres."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Un raccourci de Riffle utilise déjà ces touches. Choisissez-en d’autres.",
+  "Swipe on the trackpad": "Balayer sur le trackpad",
+  "Three fingers": "Trois doigts",
+  "Four fingers": "Quatre doigts",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Balayez sur le côté avec ce nombre de doigts pour ouvrir le sélecteur, continuez pour déplacer la sélection et levez les doigts pour basculer. Désactivez le même geste dans Réglages Système → Trackpad → Autres gestes, sinon macOS changera aussi de bureau.",
+  "Off": "Désactivé"
 }

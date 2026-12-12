@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "De sneltoets van een app haalt het laatste venster van de app naar voren, op welk bureaublad het ook staat; druk je er nog eens op terwijl de app vooraan staat, dan ga je om de beurt door de vensters. Is de app niet open, dan opent hij hem.",
   "Record Shortcut": "Neem sneltoets op",
   "Delete App Shortcut": "Verwijder appsneltoets",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Een sneltoets van Riffle gebruikt deze toetsen al. Kies andere toetsen."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Een sneltoets van Riffle gebruikt deze toetsen al. Kies andere toetsen.",
+  "Swipe on the trackpad": "Veeg op het trackpad",
+  "Three fingers": "Drie vingers",
+  "Four fingers": "Vier vingers",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Veeg met zoveel vingers opzij om de switcher te openen, blijf vegen om de selectie te verplaatsen en til je vingers op om te wisselen. Zet dezelfde veegbeweging uit in Systeeminstellingen > Trackpad > Meer gebaren, anders wisselt macOS ook van bureaublad.",
+  "Off": "Uit"
 }

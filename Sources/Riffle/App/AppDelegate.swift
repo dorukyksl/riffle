@@ -161,6 +161,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         let switcher = SwitcherController.shared
         _ = switcher
         ModifierMonitor.shared.installEventTapIfPossible()
+        TrackpadSwipe.shared.update()
         let store = WindowStore.shared
         // Accessibility is back after being taken away: everything else is in place, but AX starts afresh.
         guard !store.isStarted else { return store.reattachObservers() }
@@ -193,6 +194,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         engineStarted = false
         SwitcherController.shared.cancel()
         ModifierMonitor.shared.removeEventTap()
+        TrackpadSwipe.shared.stop()
         registerHotkeys()
     }
 
@@ -340,6 +342,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         // @Published fires before the new value is stored: hop once so readers see it.
         prefs.$profiles.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.registerHotkeys() } }.store(in: &cancellables)
         prefs.$appShortcuts.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.registerHotkeys() } }.store(in: &cancellables)
+        prefs.$swipeFingers.dropFirst().sink { [weak self] _ in
+            DispatchQueue.main.async { if self?.engineStarted == true { TrackpadSwipe.shared.update() } }
+        }.store(in: &cancellables)
         prefs.$shortcutsPaused.dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async {
                 self?.registerHotkeys()

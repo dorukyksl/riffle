@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "Pintasan app membawa jendela terakhirnya ke depan dari desktop mana pun; jika ditekan lagi saat app berada di depan, pintasan berpindah ke jendela-jendelanya secara bergiliran. Jika app tidak berjalan, pintasan membukanya.",
   "Record Shortcut": "Rekam Pintasan",
   "Delete App Shortcut": "Hapus Pintasan App",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Pintasan Riffle sudah memakai tombol ini. Pilih tombol lain."
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Pintasan Riffle sudah memakai tombol ini. Pilih tombol lain.",
+  "Swipe on the trackpad": "Gesek di trackpad",
+  "Three fingers": "Tiga jari",
+  "Four fingers": "Empat jari",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Gesek ke samping dengan jumlah jari itu untuk membuka pengalih, terus gesek untuk memindahkan pilihan, lalu angkat jari untuk beralih. Matikan gesekan yang sama di Pengaturan Sistem → Trackpad → Gerakan Lainnya, atau macOS juga akan berganti desktop.",
+  "Off": "Mati"
 }

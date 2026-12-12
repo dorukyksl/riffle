@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "คีย์ลัดของแอปจะนำหน้าต่างล่าสุดของแอปมาไว้ด้านหน้าจากเดสก์ท็อปใดก็ได้ เมื่อกดอีกครั้งขณะที่แอปอยู่ด้านหน้า จะสลับไปทีละหน้าต่างของแอปตามลำดับ หากแอปไม่ได้เปิดอยู่ ก็จะเปิดแอปให้",
   "Record Shortcut": "บันทึกคีย์ลัด",
   "Delete App Shortcut": "ลบคีย์ลัดของแอป",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "คีย์ลัดของ Riffle ใช้ปุ่มเหล่านี้อยู่แล้ว เลือกปุ่มอื่น"
+  "A Riffle shortcut already uses these keys. Pick other keys.": "คีย์ลัดของ Riffle ใช้ปุ่มเหล่านี้อยู่แล้ว เลือกปุ่มอื่น",
+  "Swipe on the trackpad": "ปัดบนแทร็คแพด",
+  "Three fingers": "สามนิ้ว",
+  "Four fingers": "สี่นิ้ว",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "ปัดไปด้านข้างด้วยจำนวนนิ้วนั้นเพื่อเปิดตัวสลับ ปัดต่อเพื่อเลื่อนการเลือก และยกนิ้วขึ้นเพื่อสลับ ปิดการปัดแบบเดียวกันในการตั้งค่าระบบ → แทร็คแพด → ท่าทางเพิ่มเติม มิฉะนั้น macOS จะสลับเดสก์ท็อปด้วย",
+  "Off": "ปิด"
 }

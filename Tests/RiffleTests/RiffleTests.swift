@@ -489,3 +489,45 @@ final class DrillIntoAppTests: XCTestCase {
         XCTAssertNil(SwitcherController.drilledApp(from: sameApp, selected: 42, pressed: all))
     }
 }
+
+/// The trackpad swipe: far enough sideways with the right number of fingers opens, each further stretch steps,
+/// lifting switches; anything else is someone else's gesture.
+final class SwipeTrackerTests: XCTestCase {
+    private func run(_ frames: [[CGFloat]], fingers: Int = 3) -> [SwipeTracker.Signal] {
+        var tracker = SwipeTracker(fingers: fingers)
+        return frames.flatMap { tracker.update($0) }
+    }
+
+    private func three(_ x: CGFloat) -> [CGFloat] { [x - 0.1, x, x + 0.1] }
+
+    func testASwipeRightOpensStepsAndSwitchesOnLift() {
+        let signals = run([three(0.30), three(0.34), three(0.39), three(0.46), three(0.52), []])
+        // Opens past 0.38, then a step at 0.45 and another at 0.51.
+        XCTAssertEqual(signals, [.began(1), .step(1), .step(1), .ended])
+    }
+
+    func testASwipeLeftGoesBackwards() {
+        XCTAssertEqual(run([three(0.7), three(0.6), three(0.5), []]), [.began(-1), .step(-1), .ended])
+    }
+
+    func testALongSwipeStepsMoreThanOnceInOneEvent() {
+        XCTAssertEqual(run([three(0.2), three(0.3), three(0.5)]), [.began(1), .step(1), .step(1), .step(1)])
+    }
+
+    func testTooShortOpensNothingAndLiftingSaysNothing() {
+        XCTAssertEqual(run([three(0.5), three(0.53), []]), [])
+    }
+
+    func testOtherFingerCountsAreIgnored() {
+        XCTAssertEqual(run([[0.2, 0.3], [0.4, 0.5], [0.6, 0.7], []]), [])
+        XCTAssertEqual(run([three(0.2), three(0.4)], fingers: 4), [])
+    }
+
+    func testAFifthFingerTurnsItIntoAnotherGesture() {
+        XCTAssertEqual(run([three(0.2), three(0.3), [0.1, 0.2, 0.3, 0.4], three(0.6)]), [.began(1), .cancelled])
+    }
+
+    func testLiftingOneFingerFirstStillEndsTheSwipe() {
+        XCTAssertEqual(run([three(0.2), three(0.3), [0.3, 0.4], []]), [.began(1), .ended])
+    }
+}

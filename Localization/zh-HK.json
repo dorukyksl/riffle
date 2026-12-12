@@ -304,5 +304,10 @@
   "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.": "App 的快速鍵會把它最後使用的視窗從任何桌面帶到最前面；當該 App 位於最前面時再按一次，會依序切換它的視窗。如果 App 未在執行，則會打開它。",
   "Record Shortcut": "錄製快速鍵",
   "Delete App Shortcut": "刪除 App 快速鍵",
-  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffle 的某個快速鍵已在使用這些鍵。請選擇其他鍵。"
+  "A Riffle shortcut already uses these keys. Pick other keys.": "Riffle 的某個快速鍵已在使用這些鍵。請選擇其他鍵。",
+  "Swipe on the trackpad": "在觸控式軌跡板上掃動",
+  "Three fingers": "三指",
+  "Four fingers": "四指",
+  "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "用該數量的手指橫向掃動即可打開切換器，繼續掃動可移動選擇，抬起手指即可切換。請在「系統設定」→「觸控式軌跡板」→「更多手勢」中關閉相同的掃動，否則 macOS 也會切換桌面。",
+  "Off": "關閉"
 }

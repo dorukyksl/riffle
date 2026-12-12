@@ -104,6 +104,9 @@ enum SettingsSearch {
         ])
         add(.general, L.t("Etkileşim", "Interaction"), SettingsAnchor.hover)
         add(.general, L.t("Fareyle üzerine gelince seç", "Select on mouse hover"), SettingsAnchor.hover)
+        add(.general, SwipeText.title, SettingsAnchor.swipe, [
+            SwipeText.caption, L.t("Kapalı", "Off"), L.t("Üç parmak", "Three fingers"), L.t("Dört parmak", "Four fingers"),
+        ])
         add(.general, L.t("Seçim değişince hafif dokunsal geri bildirim", "Subtle haptic feedback on selection"), SettingsAnchor.haptics)
         add(.general, L.t("Paneli Şimdi Göster", "Show Switcher Now"), SettingsAnchor.showNow)
         let allSettings = L.t("Tüm Ayarlar", "All Settings")
@@ -303,6 +306,7 @@ enum SettingsAnchor {
     static let screen = "general.screen"
     static let hover = "general.hover"
     static let haptics = "general.haptics"
+    static let swipe = "general.swipe"
     static let showNow = "general.showNow"
     static let allSettings = "general.allSettings"
     static let addShortcut = "shortcuts.add"

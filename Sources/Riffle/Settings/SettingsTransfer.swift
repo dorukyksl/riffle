@@ -220,6 +220,7 @@ enum SettingsTransfer {
         case "appExceptions", "excludedBundleIDs": return L.t("İstisnalar", "Exceptions")
         case "panelKeys": return L.t("Panel tuşları", "Switcher keys")
         case "appShortcuts": return AppShortcutText.title
+        case "swipeFingers": return SwipeText.title
         case "shortcutsPaused": return L.t("Kısayolları Duraklat", "Pause Shortcuts")
         default: return key
         }
