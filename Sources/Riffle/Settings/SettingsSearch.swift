@@ -178,6 +178,7 @@ enum SettingsSearch {
         add(.appearance, L.t("Stil", "Style"), SettingsAnchor.appearance("style"), deck)
         add(.appearance, L.t("Boyut", "Size"), SettingsAnchor.appearance("size"), [
             L.t("Otomatik", "Automatic"), L.t("Küçük", "Small"), L.t("Orta", "Medium"), L.t("Büyük", "Large"),
+            L.t("Çok küçük", "Extra small"), L.t("Çok büyük", "Extra large"),
             L.t("Desteyi pencere sayısına göre boyutlandırır: birkaç pencere büyük görünür, çok sayıda pencere hepsi sığacak kadar küçülür.",
                 "Sizes the deck by how many windows there are: a few windows show large, many shrink until they all fit."),
         ])

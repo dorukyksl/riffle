@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "此文件于%2$@由Riffle %1$@导出。",
         "Exported from Riffle %1$@.": "此文件由Riffle %1$@导出。",
         "Export…": "导出…",
+        "Extra large": "特大",
+        "Extra small": "特小",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "用于实时缩略图。图像仅保留在内存中；不会储存或发送任何内容。",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "用于实时窗口缩略图。不会录制音频，也不会储存或发送任何内容。",
         "Forward Delete": "向前删除",

@@ -11,7 +11,11 @@ enum SwitcherStyle: String, Codable, CaseIterable {
     }
 }
 /// `auto` sizes the deck's previews by how many windows there are: big for a few, smaller until all of them fit.
-enum SwitcherSize: String, Codable, CaseIterable { case auto, small, medium, large }
+enum SwitcherSize: String, Codable, CaseIterable {
+    case auto, small, medium, large
+    /// Added later, so stored after the others: smaller than small, bigger than large.
+    case extraSmall, extraLarge
+}
 enum ThemeMode: String, Codable, CaseIterable { case system, dark, light }
 enum GlassStyle: String, Codable, CaseIterable { case regular, clear }
 enum ScreenChoice: String, Codable, CaseIterable { case mouse, activeWindow, main }

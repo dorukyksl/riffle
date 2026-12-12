@@ -217,6 +217,27 @@ final class PanelScrollView: NSScrollView {
 }
 
 final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindowDelegate {
+    /// The stage's share of the screen's width and height at each size.
+    static func stageWidthFactor(_ size: SwitcherSize) -> CGFloat {
+        switch size {
+        case .extraSmall: return 0.42
+        case .small: return 0.5
+        case .medium, .auto: return 0.6
+        case .large: return 0.7
+        case .extraLarge: return 0.82
+        }
+    }
+
+    static func stageHeightFactor(_ size: SwitcherSize) -> CGFloat {
+        switch size {
+        case .extraSmall: return 0.24
+        case .small: return 0.3
+        case .medium, .auto: return 0.38
+        case .large: return 0.46
+        case .extraLarge: return 0.56
+        }
+    }
+
     weak var delegate: SwitcherUIDelegate?
     let panel = SwitcherPanel()
 
@@ -567,13 +588,13 @@ final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindo
             placeTiles(items, grid, offset: CGPoint(x: ((width - grid.contentSize.width) / 2).rounded(), y: inset))
             emptyLabel.frame = CGRect(x: padding, y: top + body / 2 - 10, width: width, height: 20)
         case .stage:
-            let factor: CGFloat = size == .small ? 0.5 : (size == .large ? 0.7 : 0.6)
+            let factor: CGFloat = SwitcherUI.stageWidthFactor(size)
             width = min(max(visible.width * factor, 640), maxWidth).rounded()
             let strip = TileLayout.compute(aspects: items.map(\.aspectRatio), style: .stage, size: size, available: CGSize(width: width, height: maxBody),
                                            rightToLeft: rightToLeft)
             layout = strip
             let stripHeight = strip.viewportHeight + 2 * TileLayout.ringInset
-            let stageFactor: CGFloat = size == .small ? 0.3 : (size == .large ? 0.46 : 0.38)
+            let stageFactor: CGFloat = SwitcherUI.stageHeightFactor(size)
             let stageHeight = max(120, min(width * 0.5, visible.height * stageFactor,
                                            maxBody - stripHeight - sectionGap - HeroView.infoHeight - HeroView.infoGap)).rounded()
             let heroHeight = stageHeight + HeroView.infoGap + HeroView.infoHeight

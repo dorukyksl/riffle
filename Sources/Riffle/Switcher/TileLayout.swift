@@ -38,9 +38,11 @@ struct TileLayout {
     /// windows are added.
     static func deckRows(_ size: SwitcherSize) -> CGFloat {
         switch size {
+        case .extraSmall: return 5
         case .small: return 4
         case .medium: return 3
         case .large, .auto: return 2.4
+        case .extraLarge: return 1.8
         }
     }
 
@@ -50,9 +52,11 @@ struct TileLayout {
     /// The deck cell header's icon side and title size.
     static func header(_ size: SwitcherSize) -> (icon: CGFloat, title: CGFloat) {
         switch size {
+        case .extraSmall: return (20, 13)
         case .small: return (24, 14)
         case .medium: return (28, 15)
         case .large, .auto: return (32, 16)
+        case .extraLarge: return (38, 18)
         }
     }
 
@@ -214,9 +218,11 @@ struct TileLayout {
 
     static func stripItemSize(_ size: SwitcherSize) -> CGSize {
         switch size {
+        case .extraSmall: return CGSize(width: 84, height: 52)
         case .small: return CGSize(width: 104, height: 66)
         case .medium, .auto: return CGSize(width: 128, height: 80)
         case .large: return CGSize(width: 156, height: 98)
+        case .extraLarge: return CGSize(width: 192, height: 120)
         }
     }
 
@@ -233,9 +239,11 @@ struct TileLayout {
     private static func appIcons(_ count: Int, _ size: SwitcherSize, _ available: CGSize) -> TileLayout {
         let icon: CGFloat
         switch size {
+        case .extraSmall: icon = 46
         case .small: icon = 60
         case .medium, .auto: icon = 80
         case .large: icon = 104
+        case .extraLarge: icon = 132
         }
         let width = icon + 44
         let height = 12 + icon + 8 + 30 + 8
@@ -248,9 +256,11 @@ struct TileLayout {
     private static func titles(_ count: Int, _ size: SwitcherSize, _ available: CGSize) -> TileLayout {
         let (rowHeight, icon, title): (CGFloat, CGFloat, CGFloat)
         switch size {
+        case .extraSmall: (rowHeight, icon, title) = (26, 16, 12)
         case .small: (rowHeight, icon, title) = (30, 18, 13)
         case .large: (rowHeight, icon, title) = (40, 26, 15)
         case .medium, .auto: (rowHeight, icon, title) = (34, 22, 14)
+        case .extraLarge: (rowHeight, icon, title) = (48, 32, 17)
         }
         let width = available.width.rounded()
         let frames = (0..<count).map { CGRect(x: 0, y: CGFloat($0) * (rowHeight + 2), width: width, height: rowHeight) }
@@ -270,9 +280,11 @@ struct TileLayout {
         let rowHeight: CGFloat
         let icon: CGFloat
         switch size {
+        case .extraSmall: rowHeight = 30; icon = 18
         case .small: rowHeight = 36; icon = 22
         case .medium, .auto: rowHeight = 44; icon = 28
         case .large: rowHeight = 54; icon = 36
+        case .extraLarge: rowHeight = 66; icon = 44
         }
         let width = min(available.width, min(max(available.width * 0.48, 560), 780)).rounded()
         var frames = [CGRect]()

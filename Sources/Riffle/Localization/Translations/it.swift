@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "Esportato da Riffle %1$@ il %2$@.",
         "Exported from Riffle %1$@.": "Esportato da Riffle %1$@.",
         "Export…": "Esporta…",
+        "Extra large": "Molto grande",
+        "Extra small": "Molto piccolo",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "Per le miniature in tempo reale. Le immagini restano solo in memoria; niente viene salvato o inviato.",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "Per le miniature in tempo reale delle finestre. Nessun audio viene registrato; niente viene salvato o inviato.",
         "Forward Delete": "Elimina avanti",

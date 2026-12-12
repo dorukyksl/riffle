@@ -295,5 +295,7 @@
   "Only other desktops": "ほかのデスクトップだけ",
   "Windows on other desktops": "ほかのデスクトップのウインドウ",
   " · other desktops": " · ほかのデスクトップ",
-  "Windows whose title doesn't contain…": "タイトルに次を含まないウインドウ…"
+  "Windows whose title doesn't contain…": "タイトルに次を含まないウインドウ…",
+  "Extra small": "極小",
+  "Extra large": "特大"
 }

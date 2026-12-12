@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "Wyeksportowano z Riffle %1$@ dnia %2$@.",
         "Exported from Riffle %1$@.": "Wyeksportowano z Riffle %1$@.",
         "Export…": "Eksportuj…",
+        "Extra large": "Bardzo duży",
+        "Extra small": "Bardzo mały",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "Do miniatur na żywo. Obrazy są przechowywane tylko w pamięci; nic nie jest zapisywane ani wysyłane.",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "Do miniatur okien na żywo. Dźwięk nie jest nagrywany; nic nie jest zapisywane ani wysyłane.",
         "Forward Delete": "Usuń do przodu",

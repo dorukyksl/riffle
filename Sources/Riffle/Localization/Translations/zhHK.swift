@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "此檔案於%2$@由Riffle %1$@輸出。",
         "Exported from Riffle %1$@.": "此檔案由Riffle %1$@輸出。",
         "Export…": "輸出⋯",
+        "Extra large": "特大",
+        "Extra small": "特小",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "用於即時縮圖。影像只會保留在記憶體中；不會儲存或傳送任何內容。",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "用於即時視窗縮圖。不會錄製音訊，亦不會儲存或傳送任何內容。",
         "Forward Delete": "往前刪除",

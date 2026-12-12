@@ -295,5 +295,7 @@
   "Only other desktops": "只限其他桌面",
   "Windows on other desktops": "其他桌面上的視窗",
   " · other desktops": " · 其他桌面",
-  "Windows whose title doesn't contain…": "標題不包含以下內容的視窗…"
+  "Windows whose title doesn't contain…": "標題不包含以下內容的視窗…",
+  "Extra small": "特小",
+  "Extra large": "特大"
 }

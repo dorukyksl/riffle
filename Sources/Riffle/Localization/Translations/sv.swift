@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "Exporterad från Riffle %1$@ den %2$@.",
         "Exported from Riffle %1$@.": "Exporterad från Riffle %1$@.",
         "Export…": "Exportera…",
+        "Extra large": "Mycket stor",
+        "Extra small": "Mycket liten",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "För levande miniatyrer. Bilderna finns bara i minnet; ingenting sparas eller skickas.",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "För levande fönsterminiatyrer. Inget ljud spelas in; ingenting sparas eller skickas.",
         "Forward Delete": "Borttagning framåt",

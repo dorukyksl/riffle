@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "%2$@에 Riffle %1$@에서 내보낸 파일입니다.",
         "Exported from Riffle %1$@.": "Riffle %1$@에서 내보낸 파일입니다.",
         "Export…": "내보내기…",
+        "Extra large": "아주 크게",
+        "Extra small": "아주 작게",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "실시간 썸네일에 사용됩니다. 이미지는 메모리에만 보관되며, 아무것도 저장하거나 전송하지 않습니다.",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "실시간 윈도우 썸네일에 사용됩니다. 오디오는 녹음되지 않으며, 아무것도 저장하거나 전송하지 않습니다.",
         "Forward Delete": "오른쪽 방향 delete",

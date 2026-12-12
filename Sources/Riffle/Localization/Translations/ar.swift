@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "تم التصدير من Riffle %1$@ في %2$@.",
         "Exported from Riffle %1$@.": "تم التصدير من Riffle %1$@.",
         "Export…": "تصدير…",
+        "Extra large": "كبير جدًا",
+        "Extra small": "صغير جدًا",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "لعرض الصور المصغّرة الحية. تبقى الصور في الذاكرة فقط، ولا يُحفظ أي شيء أو يُرسَل.",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "لعرض صور مصغّرة حية للنوافذ. لا يُسجَّل أي صوت، ولا يُحفظ أي شيء أو يُرسَل.",
         "Forward Delete": "حذف للأمام",

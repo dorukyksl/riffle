@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "Diekspor dari Riffle %1$@ pada %2$@.",
         "Exported from Riffle %1$@.": "Diekspor dari Riffle %1$@.",
         "Export…": "Ekspor…",
+        "Extra large": "Sangat besar",
+        "Extra small": "Sangat kecil",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "Untuk gambar mini langsung. Gambar hanya ada di memori; tidak ada yang disimpan atau dikirim.",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "Untuk gambar mini jendela secara langsung. Audio tidak direkam; tidak ada yang disimpan atau dikirim.",
         "Forward Delete": "Hapus terusan",

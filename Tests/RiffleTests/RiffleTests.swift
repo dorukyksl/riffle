@@ -363,3 +363,28 @@ final class PointerAcrossDisplaysTests: XCTestCase {
         XCTAssertTrue(PointerFollow.moves(from: CGPoint(x: -50, y: -50), to: CGPoint(x: 700, y: 500), displays: displays, onlyAcross: true))
     }
 }
+
+/// Extra small and extra large sit outside small and large in every style, and never upset the order between them.
+final class ExtraSizeTests: XCTestCase {
+    private let order: [SwitcherSize] = [.extraSmall, .small, .medium, .large, .extraLarge]
+    private let available = CGSize(width: 2400, height: 1400)
+
+    private func strictlyGrowing(_ values: [CGFloat], _ what: String) {
+        for (smaller, bigger) in zip(values, values.dropFirst()) { XCTAssertLessThan(smaller, bigger, what) }
+    }
+
+    func testEveryStyleGrowsWithTheSize() {
+        strictlyGrowing(order.map { TileLayout.compute(aspects: [1.6, 1.6], style: .deck, size: $0, available: available).frames[0].height }, "deck cell")
+        strictlyGrowing(order.map { TileLayout.stripItemSize($0).width }, "stage strip")
+        strictlyGrowing(order.map { TileLayout.compute(aspects: [1, 1], style: .appIcons, size: $0, available: available).iconSize }, "icons")
+        strictlyGrowing(order.map { TileLayout.compute(aspects: [1, 1], style: .titles, size: $0, available: available).frames[0].height }, "titles")
+        strictlyGrowing(order.map { TileLayout.compute(aspects: [1, 1], style: .list, size: $0, available: available).frames[0].height }, "list")
+        strictlyGrowing(order.map(SwitcherUI.stageWidthFactor), "stage width")
+        strictlyGrowing(order.map(SwitcherUI.stageHeightFactor), "stage height")
+    }
+
+    func testTheNewSizesAreStoredAfterTheOldOnes() throws {
+        XCTAssertEqual(String(data: try JSONEncoder().encode(SwitcherSize.extraLarge), encoding: .utf8), "\"extraLarge\"")
+        XCTAssertEqual(try JSONDecoder().decode(SwitcherSize.self, from: Data("\"extraSmall\"".utf8)), .extraSmall)
+    }
+}

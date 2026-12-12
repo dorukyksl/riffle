@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "Đã xuất từ Riffle %1$@ vào %2$@.",
         "Exported from Riffle %1$@.": "Đã xuất từ Riffle %1$@.",
         "Export…": "Xuất…",
+        "Extra large": "Rất lớn",
+        "Extra small": "Rất nhỏ",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "Để hiển thị hình thu nhỏ trực tiếp. Hình ảnh chỉ nằm trong bộ nhớ; không có gì được lưu hay gửi đi.",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "Để hiển thị hình thu nhỏ trực tiếp của cửa sổ. Không ghi âm thanh; không có gì được lưu hay gửi đi.",
         "Forward Delete": "Xóa tiến",

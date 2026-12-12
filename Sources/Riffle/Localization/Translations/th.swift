@@ -83,6 +83,8 @@ extension Translations {
         "Exported from Riffle %1$@ on %2$@.": "ส่งออกจาก Riffle %1$@ เมื่อ %2$@",
         "Exported from Riffle %1$@.": "ส่งออกจาก Riffle %1$@",
         "Export…": "ส่งออก…",
+        "Extra large": "ใหญ่มาก",
+        "Extra small": "เล็กมาก",
         "For live thumbnails. Images stay in memory only; nothing is saved or sent.": "สำหรับรูปย่อแบบสด ภาพจะอยู่ในหน่วยความจำเท่านั้น ไม่มีสิ่งใดถูกจัดเก็บหรือส่งออกไป",
         "For live window thumbnails. No audio is recorded; nothing is saved or sent.": "สำหรับรูปย่อหน้าต่างแบบสด ไม่มีการบันทึกเสียง และไม่มีสิ่งใดถูกจัดเก็บหรือส่งออกไป",
         "Forward Delete": "ลบไปข้างหน้า",

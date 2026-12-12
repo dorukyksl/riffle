@@ -17,11 +17,13 @@ struct AppearanceSettings: View {
                 .settingsAnchor(SettingsAnchor.appearance("style"))
                 Picker(L.t("Boyut", "Size"), selection: $prefs.size) {
                     Text(L.t("Otomatik", "Automatic")).tag(SwitcherSize.auto)
+                    Divider()
+                    Text(L.t("Çok küçük", "Extra small")).tag(SwitcherSize.extraSmall)
                     Text(L.t("Küçük", "Small")).tag(SwitcherSize.small)
                     Text(L.t("Orta", "Medium")).tag(SwitcherSize.medium)
                     Text(L.t("Büyük", "Large")).tag(SwitcherSize.large)
+                    Text(L.t("Çok büyük", "Extra large")).tag(SwitcherSize.extraLarge)
                 }
-                .pickerStyle(.segmented)
                 .settingsAnchor(SettingsAnchor.appearance("size"))
                 if prefs.size == .auto {
                     Text(L.t("Desteyi pencere sayısına göre boyutlandırır: birkaç pencere büyük görünür, çok sayıda pencere hepsi sığacak kadar küçülür.",
