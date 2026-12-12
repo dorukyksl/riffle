@@ -179,6 +179,90 @@ enum EndToEnd {
         post(key, down: false, flags: flags)
     }
 
+    /// `Riffle --e2e-preview-only <folder>`: with "Only the preview" on in the running Riffle, holds the shortcut and
+    /// records the running Riffle's windows (level, opacity, frame) while held, after a second ⇥, and after letting go,
+    /// with pictures of each one showing. The panel must stay transparent while the label and the window in place show,
+    /// and letting go must switch and put them away. Writes <folder>/e2e-preview-only.json; no window title is read.
+    static func runPreviewOnly(outputDirectory: String) {
+        Prefs.persists = false
+        Log.echoToStdout = true
+        output = URL(fileURLWithPath: outputDirectory, isDirectory: true)
+        try? FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        let own = ProcessInfo.processInfo.processIdentifier
+        guard Permissions.accessibility else { return finish("no accessibility permission", file: "e2e-preview-only.json") }
+        guard let riffle = NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
+            .first(where: { $0.processIdentifier != own }) else { return finish("Riffle isn't running", file: "e2e-preview-only.json") }
+        report["settings"] = ["preview": Prefs.shared.previewSelectedWindow, "previewOnly": Prefs.shared.previewOnly]
+        let before = focused()
+        report["before"] = before.description
+        let sent = Prefs.shared.profiles[0].holdModifiers
+        let (holdKey, holdFlags) = sent.contains(.command) ? (kVK_Command, CGEventFlags.maskCommand)
+            : sent.contains(.control) ? (kVK_Control, CGEventFlags.maskControl) : (kVK_Option, CGEventFlags.maskAlternate)
+        post(holdKey, down: true, flags: holdFlags)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+            tap(kVK_Tab, flags: holdFlags)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                report["held"] = windows(of: riffle.processIdentifier, picturesNamed: "held")
+                tap(kVK_Tab, flags: holdFlags)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    report["heldAfterSecondTab"] = windows(of: riffle.processIdentifier, picturesNamed: "held-2")
+                    post(holdKey, down: false, flags: [])
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                        report["released"] = windows(of: riffle.processIdentifier, picturesNamed: nil)
+                        let after = focused()
+                        report["after"] = after.description
+                        report["switched"] = after.wid != before.wid && after.wid != 0
+                        // Then S while held: search must bring the panel back (and put the label away); Esc leaves.
+                        post(holdKey, down: true, flags: holdFlags)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+                            tap(kVK_Tab, flags: holdFlags)
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                                tap(kVK_ANSI_S, flags: holdFlags)
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                    report["searching"] = windows(of: riffle.processIdentifier, picturesNamed: nil)
+                                    post(holdKey, down: false, flags: [])
+                                    tap(kVK_Escape, flags: [])
+                                    tap(kVK_Escape, flags: [])
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                                        report["afterEscape"] = windows(of: riffle.processIdentifier, picturesNamed: nil)
+                                        finish(nil, file: "e2e-preview-only.json")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// The windows `pid` has on screen: level, opacity and frame, and (named) a picture of each one that shows.
+    private static func windows(of pid: pid_t, picturesNamed name: String?) -> [[String: Any]] {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+        return list.filter { ($0[kCGWindowOwnerPID as String] as? pid_t) == pid }.map { info in
+            let wid = info[kCGWindowNumber as String] as? Int ?? 0
+            let alpha = info[kCGWindowAlpha as String] as? Double ?? 0
+            let bounds = (info[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0) } ?? .zero
+            var entry: [String: Any] = ["level": info[kCGWindowLayer as String] as? Int ?? 0, "alpha": (alpha * 100).rounded() / 100,
+                                        "frame": "\(Int(bounds.minX)),\(Int(bounds.minY)) \(Int(bounds.width))×\(Int(bounds.height))"]
+            if let name, alpha > 0.05, let image = PrivateAPI.captureWindow(CGWindowID(wid)) {
+                let file = "\(name)-\(wid).png"
+                MockRender.write(image, output.appendingPathComponent(file))
+                entry["picture"] = file
+            }
+            return entry
+        }
+    }
+
+    private static func finish(_ error: String?, file: String) {
+        if let error { report["error"] = error }
+        if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]) {
+            try? data.write(to: output.appendingPathComponent(file))
+        }
+        Log.flush()
+        exit(0)
+    }
+
     private static func finish(_ error: String?) {
         if let error { report["error"] = error }
         if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]) {

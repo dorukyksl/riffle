@@ -63,6 +63,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             EndToEnd.runSpaces(outputDirectory: CommandLine.arguments[safe: index + 1] ?? NSTemporaryDirectory() + "riffle-e2e-spaces")
             return
         }
+        if let index = CommandLine.arguments.firstIndex(of: "--e2e-preview-only") {
+            EndToEnd.runPreviewOnly(outputDirectory: CommandLine.arguments[safe: index + 1] ?? NSTemporaryDirectory() + "riffle-e2e-preview-only")
+            return
+        }
         if let index = CommandLine.arguments.firstIndex(of: "--e2e") {
             EndToEnd.run(outputDirectory: CommandLine.arguments[safe: index + 1] ?? NSTemporaryDirectory() + "riffle-e2e")
             return
