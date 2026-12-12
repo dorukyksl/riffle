@@ -150,6 +150,7 @@ extension Translations {
         "Only the active app": "Hanya app aktif",
         "Only this desktop": "Hanya desktop ini",
         "Only this screen": "Hanya layar ini",
+        "Only when the window is on another display": "Hanya jika jendela ada di layar lain",
         "Open straight into search (stays open, like Spotlight)": "Langsung buka dalam mode pencarian (tetap terbuka, seperti Spotlight)",
         "Option": "Option",
         "Order": "Urutan",

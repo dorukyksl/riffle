@@ -150,6 +150,7 @@ extension Translations {
         "Only the active app": "활성 앱만",
         "Only this desktop": "이 데스크탑만",
         "Only this screen": "이 디스플레이만",
+        "Only when the window is on another display": "윈도우가 다른 디스플레이에 있을 때만",
         "Open straight into search (stays open, like Spotlight)": "바로 검색으로 열기(Spotlight처럼 열린 상태 유지)",
         "Option": "Option",
         "Order": "정렬 순서",

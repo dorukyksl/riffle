@@ -150,6 +150,7 @@ extension Translations {
         "Only the active app": "Solo l’app attiva",
         "Only this desktop": "Solo questa scrivania",
         "Only this screen": "Solo questo schermo",
+        "Only when the window is on another display": "Solo se la finestra è su un altro schermo",
         "Open straight into search (stays open, like Spotlight)": "Apri direttamente nella ricerca (resta aperto, come Spotlight)",
         "Option": "Opzione",
         "Order": "Ordine",

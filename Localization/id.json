@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Izinkan untuk semua app, bukan hanya yang dipilih: Riffle harus menjangkau setiap jendela.",
   "Allow it for all apps in System Settings": "Izinkan untuk semua app di Pengaturan Sistem",
   "Riffle Reaches Only Some Apps": "Riffle Hanya Menjangkau Sebagian App",
-  "Show Riffle in Finder": "Tampilkan Riffle di Finder"
+  "Show Riffle in Finder": "Tampilkan Riffle di Finder",
+  "Only when the window is on another display": "Hanya jika jendela ada di layar lain"
 }

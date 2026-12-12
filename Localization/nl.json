@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Sta het toe voor alle apps, niet alleen voor gekozen apps: Riffle moet elk venster kunnen bereiken.",
   "Allow it for all apps in System Settings": "Sta het toe voor alle apps in Systeeminstellingen",
   "Riffle Reaches Only Some Apps": "Riffle bereikt maar een paar apps",
-  "Show Riffle in Finder": "Toon Riffle in Finder"
+  "Show Riffle in Finder": "Toon Riffle in Finder",
+  "Only when the window is on another display": "Alleen als het venster op een ander scherm staat"
 }

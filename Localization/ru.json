@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Разрешите доступ ко всем приложениям, а не только к выбранным: Riffle должен видеть каждое окно.",
   "Allow it for all apps in System Settings": "Разрешите доступ ко всем приложениям в Системных настройках",
   "Riffle Reaches Only Some Apps": "Riffle видит только некоторые приложения",
-  "Show Riffle in Finder": "Показать Riffle в Finder"
+  "Show Riffle in Finder": "Показать Riffle в Finder",
+  "Only when the window is on another display": "Только если окно на другом дисплее"
 }

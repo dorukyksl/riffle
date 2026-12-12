@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "선택한 앱만이 아니라 모든 앱에 허용하세요. Riffle은 모든 윈도우에 접근해야 합니다.",
   "Allow it for all apps in System Settings": "시스템 설정에서 모든 앱에 허용하세요",
   "Riffle Reaches Only Some Apps": "Riffle이 일부 앱에만 접근할 수 있음",
-  "Show Riffle in Finder": "Finder에서 Riffle 보기"
+  "Show Riffle in Finder": "Finder에서 Riffle 보기",
+  "Only when the window is on another display": "윈도우가 다른 디스플레이에 있을 때만"
 }

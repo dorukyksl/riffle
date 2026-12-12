@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Consentilo per tutte le app, non solo per alcune: Riffle deve raggiungere ogni finestra.",
   "Allow it for all apps in System Settings": "Consentilo per tutte le app in Impostazioni di Sistema",
   "Riffle Reaches Only Some Apps": "Riffle raggiunge solo alcune app",
-  "Show Riffle in Finder": "Mostra Riffle nel Finder"
+  "Show Riffle in Finder": "Mostra Riffle nel Finder",
+  "Only when the window is on another display": "Solo se la finestra è su un altro schermo"
 }

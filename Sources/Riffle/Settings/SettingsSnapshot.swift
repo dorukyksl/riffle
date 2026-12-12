@@ -3,7 +3,7 @@ import Foundation
 /// The settings a person chooses, by the key each one is stored under (and exported as).
 enum SettingsKey: String, CaseIterable, CodingKey {
     case profiles, style, size, theme, glass, screen, language, showDelayMs, showBadges, showSpaceNumbers
-    case previewSelectedWindow, titleContent, titleTruncation, pointerFollowsSwitch, panelAnimations
+    case previewSelectedWindow, titleContent, titleTruncation, pointerFollowsSwitch, pointerOnlyAcrossDisplays, panelAnimations
     case mouseHoverSelects, hapticFeedback, showMenuBarIcon, appExceptions, panelKeys
 }
 
@@ -24,6 +24,8 @@ struct SettingsSnapshot: Equatable {
     var titleContent: TitleContent
     var titleTruncation: TitleTruncation
     var pointerFollowsSwitch: Bool
+    /// The pointer follows only to a window on another display (with `pointerFollowsSwitch`).
+    var pointerOnlyAcrossDisplays: Bool
     var panelAnimations: Bool
     var mouseHoverSelects: Bool
     var hapticFeedback: Bool
@@ -35,7 +37,8 @@ struct SettingsSnapshot: Equatable {
     static func defaults(language: AppLanguage = .system, profiles: [ShortcutProfile] = ShortcutProfile.defaults) -> SettingsSnapshot {
         SettingsSnapshot(profiles: profiles, style: .deck, size: .auto, theme: .system, glass: .regular, screen: .mouse,
                          language: language, showDelayMs: 90, showBadges: true, showSpaceNumbers: true, previewSelectedWindow: false,
-                         titleContent: .windowTitle, titleTruncation: .end, pointerFollowsSwitch: false, panelAnimations: true,
+                         titleContent: .windowTitle, titleTruncation: .end, pointerFollowsSwitch: false, pointerOnlyAcrossDisplays: false,
+                         panelAnimations: true,
                          mouseHoverSelects: true, hapticFeedback: true, showMenuBarIcon: true, appExceptions: [],
                          panelKeys: PanelKeyBindings())
     }
@@ -84,6 +87,7 @@ struct SettingsSnapshot: Equatable {
         case .titleContent: return decode(\.titleContent)
         case .titleTruncation: return decode(\.titleTruncation)
         case .pointerFollowsSwitch: return decode(\.pointerFollowsSwitch)
+        case .pointerOnlyAcrossDisplays: return decode(\.pointerOnlyAcrossDisplays)
         case .panelAnimations: return decode(\.panelAnimations)
         case .mouseHoverSelects: return decode(\.mouseHoverSelects)
         case .hapticFeedback: return decode(\.hapticFeedback)
@@ -111,6 +115,7 @@ struct SettingsSnapshot: Equatable {
         case .titleContent: return encode(titleContent)
         case .titleTruncation: return encode(titleTruncation)
         case .pointerFollowsSwitch: return encode(pointerFollowsSwitch)
+        case .pointerOnlyAcrossDisplays: return encode(pointerOnlyAcrossDisplays)
         case .panelAnimations: return encode(panelAnimations)
         case .mouseHoverSelects: return encode(mouseHoverSelects)
         case .hapticFeedback: return encode(hapticFeedback)
@@ -163,6 +168,7 @@ extension SettingsSnapshot: Encodable {
         try container.encode(titleContent, forKey: .titleContent)
         try container.encode(titleTruncation, forKey: .titleTruncation)
         try container.encode(pointerFollowsSwitch, forKey: .pointerFollowsSwitch)
+        try container.encode(pointerOnlyAcrossDisplays, forKey: .pointerOnlyAcrossDisplays)
         try container.encode(panelAnimations, forKey: .panelAnimations)
         try container.encode(mouseHoverSelects, forKey: .mouseHoverSelects)
         try container.encode(hapticFeedback, forKey: .hapticFeedback)

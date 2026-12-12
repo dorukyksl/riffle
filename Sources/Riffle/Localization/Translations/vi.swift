@@ -150,6 +150,7 @@ extension Translations {
         "Only the active app": "Chỉ ứng dụng đang hoạt động",
         "Only this desktop": "Chỉ màn hình nền này",
         "Only this screen": "Chỉ màn hình này",
+        "Only when the window is on another display": "Chỉ khi cửa sổ ở trên màn hình khác",
         "Open straight into search (stays open, like Spotlight)": "Mở thẳng vào tìm kiếm (vẫn mở, giống Spotlight)",
         "Option": "Option",
         "Order": "Thứ tự",

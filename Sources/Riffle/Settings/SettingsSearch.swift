@@ -203,7 +203,7 @@ enum SettingsSearch {
                 "The selection gliding, cards fading and the switcher fading in. While “Reduce motion” is on in System Settings, only the fades remain."),
         ])
         add(.appearance, L.t("İmleci, geçtiğin pencerenin ortasına taşı", "Move the pointer to the middle of the window you switch to"),
-            SettingsAnchor.appearance("pointer"))
+            SettingsAnchor.appearance("pointer"), [PointerFollow.onlyAcrossDisplaysText])
         add(.appearance, L.t("Paneli Önizle", "Preview the Switcher"), SettingsAnchor.appearance("previewSwitcher"))
 
         // Exceptions: each rule's rows, told apart by its app; the rows a new rule has when there are none yet.

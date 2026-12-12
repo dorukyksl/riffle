@@ -521,7 +521,7 @@
     "tr": "Deste",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:110",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:113",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:52"
     ],
     "code": "case .deck: return L.t(\"Deste\", \"Deck\")"
@@ -531,7 +531,7 @@
     "tr": "Sahne",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:111",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:114",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:53"
     ],
     "code": "case .stage: return L.t(\"Sahne\", \"Stage\")"
@@ -541,7 +541,7 @@
     "tr": "Simgeler",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:112",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:115",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:54"
     ],
     "code": "case .appIcons: return L.t(\"Simgeler\", \"Icons\")"
@@ -551,7 +551,7 @@
     "tr": "Başlıklar",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:113",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:116",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:55"
     ],
     "code": "case .titles: return L.t(\"Başlıklar\", \"Titles\")"
@@ -561,7 +561,7 @@
     "tr": "Liste",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:114",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:117",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:56"
     ],
     "code": "case .list: return L.t(\"Liste\", \"List\")"
@@ -855,7 +855,7 @@
     "uses": [
       "Sources/Riffle/Settings/AppearanceSettingsView.swift:81",
       "Sources/Riffle/Settings/SettingsSearch.swift:201",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:215"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:216"
     ],
     "code": "Text(L.t(\"Panel animasyonları\", \"Switcher animations\"))"
   },
@@ -885,7 +885,7 @@
     "tr": "Hareket",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:92",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:95",
       "Sources/Riffle/Settings/SettingsSearch.swift:200"
     ],
     "code": "Text(L.t(\"Hareket\", \"Motion\"))"
@@ -895,7 +895,7 @@
     "tr": "Paneli Önizle",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:95",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:98",
       "Sources/Riffle/Settings/SettingsSearch.swift:207"
     ],
     "code": "Button(L.t(\"Paneli Önizle\", \"Preview the Switcher\")) { SwitcherController.shared.showSticky() }"
@@ -1461,7 +1461,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:106",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:216",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:217",
       "Sources/Riffle/Settings/SettingsWindow.swift:260"
     ],
     "code": "add(.general, L.t(\"Fareyle üzerine gelince seç\", \"Select on mouse hover\"), SettingsAnchor.hover)"
@@ -1472,7 +1472,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:107",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:217",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:218",
       "Sources/Riffle/Settings/SettingsWindow.swift:262"
     ],
     "code": "add(.general, L.t(\"Seçim değişince hafif dokunsal geri bildirim\", \"Subtle haptic feedback on selection\"), SettingsAnchor.haptics)"
@@ -2054,7 +2054,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:97",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:218",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:219",
       "Sources/Riffle/Settings/SettingsWindow.swift:227"
     ],
     "code": "add(.general, L.t(\"Menü çubuğunda göster\", \"Show in menu bar\"), SettingsAnchor.menuBar)"
@@ -2161,8 +2161,8 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsTransfer.swift:129",
       "Sources/Riffle/Settings/SettingsTransfer.swift:138",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:266",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:296"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:267",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:297"
     ],
     "code": "alert.addButton(withTitle: L.t(\"Tamam\", \"OK\"))"
   },
@@ -2352,7 +2352,7 @@
     "tr": "İstisnalar",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:219",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:220",
       "Sources/Riffle/Settings/SettingsWindow.swift:14"
     ],
     "code": "case \"appExceptions\", \"excludedBundleIDs\": return L.t(\"İstisnalar\", \"Exceptions\")"
@@ -2362,7 +2362,7 @@
     "tr": "Panel tuşları",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:220"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:221"
     ],
     "code": "case \"panelKeys\": return L.t(\"Panel tuşları\", \"Switcher keys\")"
   },
@@ -2371,7 +2371,7 @@
     "tr": "Kısayolları Duraklat",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:221",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:222",
       "Sources/Riffle/App/AppDelegate.swift:415"
     ],
     "code": "case \"shortcutsPaused\": return L.t(\"Kısayolları Duraklat\", \"Pause Shortcuts\")"
@@ -2381,7 +2381,7 @@
     "tr": "Bazı ayarlar okunamadı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:257"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:258"
     ],
     "code": "title: L.t(\"Bazı ayarlar okunamadı\", \"Some settings couldn't be read\"),"
   },
@@ -2390,7 +2390,7 @@
     "tr": "Varsayılana dönen ayarlar: %1$@. Okunamayan değerler, Recovered klasöründe saklandı.",
     "format": true,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:258"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:259"
     ],
     "code": "detail: L.f(\"Varsayılana dönen ayarlar: %1$@. Okunamayan değerler, Recovered klasöründe saklandı.\","
   },
@@ -2399,8 +2399,8 @@
     "tr": "Finder'da Göster",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:263",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:292"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:264",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:293"
     ],
     "code": "Button(L.t(\"Finder'da Göster\", \"Show in Finder\")) {"
   },
@@ -2409,7 +2409,7 @@
     "tr": "Tüm ayarlar sıfırlandı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:286"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:287"
     ],
     "code": "title: previous.reason == .reset ? L.t(\"Tüm ayarlar sıfırlandı\", \"All settings were reset\")"
   },
@@ -2418,7 +2418,7 @@
     "tr": "Ayarlar içe aktarıldı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:287"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:288"
     ],
     "code": ": L.t(\"Ayarlar içe aktarıldı\", \"Settings were imported\"),"
   },
@@ -2427,7 +2427,7 @@
     "tr": "Önceki ayarların bir yedeğe kaydedildi; istersen geri yükleyebilirsin.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:288"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:289"
     ],
     "code": "detail: L.t(\"Önceki ayarların bir yedeğe kaydedildi; istersen geri yükleyebilirsin.\","
   },
@@ -2436,7 +2436,7 @@
     "tr": "Önceki Ayarları Geri Yükle",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:293"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:294"
     ],
     "code": "Button(L.t(\"Önceki Ayarları Geri Yükle\", \"Restore Previous Settings\")) {"
   },
@@ -2711,11 +2711,20 @@
     "code": "if item.isWindowless { result.append(Chip(symbol: \"moon.zzz\", text: L.t(\"Pencere yok\", \"No windows\"), rightToLeft: rightToLeft)) }"
   },
   {
+    "en": "Only when the window is on another display",
+    "tr": "Yalnızca pencere başka bir ekrandaysa",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Switcher/PointerFollow.swift:18"
+    ],
+    "code": "L.t(\"Yalnızca pencere başka bir ekrandaysa\", \"Only when the window is on another display\")"
+  },
+  {
     "en": "Search windows",
     "tr": "Pencerelerde ara",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/SwitcherUI.swift:613"
+      "Sources/Riffle/Switcher/SwitcherUI.swift:646"
     ],
     "code": "searchBar.field.setAccessibilityLabel(L.t(\"Pencerelerde ara\", \"Search windows\"))"
   },
@@ -2724,7 +2733,7 @@
     "tr": "%1$@ / %2$@ pencere",
     "format": true,
     "uses": [
-      "Sources/Riffle/Switcher/SwitcherUI.swift:619"
+      "Sources/Riffle/Switcher/SwitcherUI.swift:652"
     ],
     "code": "? L.f(\"%1$@ / %2$@ pencere\", \"%1$@ of %2$@ windows\", items.count, max(total ?? items.count, items.count)) : \"\""
   },
@@ -2733,7 +2742,7 @@
     "tr": "Eşleşen pencere yok",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/SwitcherUI.swift:621"
+      "Sources/Riffle/Switcher/SwitcherUI.swift:654"
     ],
     "code": "emptyLabel.stringValue = searching ? L.t(\"Eşleşen pencere yok\", \"No matching windows\") : L.t(\"Açık pencere yok\", \"No open windows\")"
   },
@@ -2742,7 +2751,7 @@
     "tr": "Açık pencere yok",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/SwitcherUI.swift:621",
+      "Sources/Riffle/Switcher/SwitcherUI.swift:654",
       "Sources/Riffle/Switcher/TileView.swift:575",
       "Sources/Riffle/Switcher/TileView.swift:748",
       "Sources/Riffle/Switcher/TitleFormat.swift:51",

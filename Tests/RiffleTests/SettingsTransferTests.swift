@@ -23,6 +23,7 @@ final class SettingsArchiveTests: XCTestCase {
         settings.titleContent = .appAndWindowTitle
         settings.titleTruncation = .middle
         settings.pointerFollowsSwitch = true
+        settings.pointerOnlyAcrossDisplays = true
         settings.panelAnimations = false
         settings.mouseHoverSelects = false
         settings.hapticFeedback = false

@@ -150,6 +150,7 @@ extension Translations {
         "Only the active app": "Endast den aktiva appen",
         "Only this desktop": "Endast det här skrivbordet",
         "Only this screen": "Endast den här skärmen",
+        "Only when the window is on another display": "Bara när fönstret är på en annan skärm",
         "Open straight into search (stays open, like Spotlight)": "Öppna direkt i sökläge (förblir öppen, som Spotlight)",
         "Option": "Alternativ",
         "Order": "Ordning",

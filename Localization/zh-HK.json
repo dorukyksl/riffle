@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "請允許所有 App，而不只是所選 App：Riffle 需要存取每一個視窗。",
   "Allow it for all apps in System Settings": "在「系統設定」中允許所有 App",
   "Riffle Reaches Only Some Apps": "Riffle 只能存取部分 App",
-  "Show Riffle in Finder": "在 Finder 中顯示 Riffle"
+  "Show Riffle in Finder": "在 Finder 中顯示 Riffle",
+  "Only when the window is on another display": "只在視窗位於另一部顯示器時"
 }

@@ -101,6 +101,7 @@ final class Prefs: ObservableObject {
     @Published var titleContent: TitleContent { didSet { save(titleContent, "titleContent") } }
     @Published var titleTruncation: TitleTruncation { didSet { save(titleTruncation, "titleTruncation") } }
     @Published var pointerFollowsSwitch: Bool { didSet { save(pointerFollowsSwitch, "pointerFollowsSwitch") } }
+    @Published var pointerOnlyAcrossDisplays: Bool { didSet { save(pointerOnlyAcrossDisplays, "pointerOnlyAcrossDisplays") } }
     @Published var panelAnimations: Bool { didSet { save(panelAnimations, "panelAnimations") } }
     @Published var mouseHoverSelects: Bool { didSet { save(mouseHoverSelects, "mouseHoverSelects") } }
     @Published var hapticFeedback: Bool { didSet { save(hapticFeedback, "hapticFeedback") } }
@@ -160,6 +161,7 @@ final class Prefs: ObservableObject {
         titleContent = settings.titleContent
         titleTruncation = settings.titleTruncation
         pointerFollowsSwitch = settings.pointerFollowsSwitch
+        pointerOnlyAcrossDisplays = settings.pointerOnlyAcrossDisplays
         panelAnimations = settings.panelAnimations
         mouseHoverSelects = settings.mouseHoverSelects
         hapticFeedback = settings.hapticFeedback
@@ -192,7 +194,8 @@ final class Prefs: ObservableObject {
         SettingsSnapshot(profiles: profiles, style: style, size: size, theme: theme, glass: glass, screen: screen, language: language,
                          showDelayMs: showDelayMs, showBadges: showBadges, showSpaceNumbers: showSpaceNumbers,
                          previewSelectedWindow: previewSelectedWindow, titleContent: titleContent, titleTruncation: titleTruncation,
-                         pointerFollowsSwitch: pointerFollowsSwitch, panelAnimations: panelAnimations, mouseHoverSelects: mouseHoverSelects,
+                         pointerFollowsSwitch: pointerFollowsSwitch, pointerOnlyAcrossDisplays: pointerOnlyAcrossDisplays,
+                         panelAnimations: panelAnimations, mouseHoverSelects: mouseHoverSelects,
                          hapticFeedback: hapticFeedback, showMenuBarIcon: showMenuBarIcon, appExceptions: appExceptions, panelKeys: panelKeys)
     }
 
@@ -211,6 +214,7 @@ final class Prefs: ObservableObject {
         titleContent = settings.titleContent
         titleTruncation = settings.titleTruncation
         pointerFollowsSwitch = settings.pointerFollowsSwitch
+        pointerOnlyAcrossDisplays = settings.pointerOnlyAcrossDisplays
         panelAnimations = settings.panelAnimations
         mouseHoverSelects = settings.mouseHoverSelects
         hapticFeedback = settings.hapticFeedback

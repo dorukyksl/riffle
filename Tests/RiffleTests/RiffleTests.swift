@@ -342,3 +342,24 @@ final class NotchedScreenTests: XCTestCase {
         }
     }
 }
+
+/// "Only when the window is on another display": the pointer stays put for a window on its own display.
+final class PointerAcrossDisplaysTests: XCTestCase {
+    private let displays = [CGRect(x: 0, y: 0, width: 1512, height: 982), CGRect(x: 1512, y: 0, width: 2560, height: 1440)]
+
+    func testAlwaysMovesWithoutTheOption() {
+        XCTAssertTrue(PointerFollow.moves(from: CGPoint(x: 100, y: 100), to: CGPoint(x: 700, y: 500), displays: displays, onlyAcross: false))
+    }
+
+    func testStaysOnTheSameDisplay() {
+        XCTAssertFalse(PointerFollow.moves(from: CGPoint(x: 100, y: 100), to: CGPoint(x: 700, y: 500), displays: displays, onlyAcross: true))
+    }
+
+    func testMovesToAnotherDisplay() {
+        XCTAssertTrue(PointerFollow.moves(from: CGPoint(x: 100, y: 100), to: CGPoint(x: 2000, y: 600), displays: displays, onlyAcross: true))
+    }
+
+    func testAPointerOffEveryDisplayMoves() {
+        XCTAssertTrue(PointerFollow.moves(from: CGPoint(x: -50, y: -50), to: CGPoint(x: 700, y: 500), displays: displays, onlyAcross: true))
+    }
+}

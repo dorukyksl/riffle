@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "อนุญาตสำหรับทุกแอป ไม่ใช่เฉพาะแอปที่เลือก เพราะ Riffle ต้องเข้าถึงทุกหน้าต่าง",
   "Allow it for all apps in System Settings": "อนุญาตสำหรับทุกแอปในการตั้งค่าระบบ",
   "Riffle Reaches Only Some Apps": "Riffle เข้าถึงได้เพียงบางแอป",
-  "Show Riffle in Finder": "แสดง Riffle ใน Finder"
+  "Show Riffle in Finder": "แสดง Riffle ใน Finder",
+  "Only when the window is on another display": "เฉพาะเมื่อหน้าต่างอยู่บนจอภาพอื่น"
 }

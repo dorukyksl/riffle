@@ -88,6 +88,9 @@ struct AppearanceSettings: View {
                 Toggle(L.t("İmleci, geçtiğin pencerenin ortasına taşı", "Move the pointer to the middle of the window you switch to"),
                        isOn: $prefs.pointerFollowsSwitch)
                     .settingsAnchor(SettingsAnchor.appearance("pointer"))
+                Toggle(PointerFollow.onlyAcrossDisplaysText, isOn: $prefs.pointerOnlyAcrossDisplays)
+                    .disabled(!prefs.pointerFollowsSwitch)
+                    .padding(.leading, 20)
             } header: {
                 Text(L.t("Hareket", "Motion"))
             }

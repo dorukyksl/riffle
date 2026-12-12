@@ -14,11 +14,24 @@ enum PointerFollow {
         return CGPoint(x: largest.midX, y: largest.midY)
     }
 
+    static var onlyAcrossDisplaysText: String {
+        L.t("Yalnızca pencere başka bir ekrandaysa", "Only when the window is on another display")
+    }
+
+    /// Whether the pointer at `pointer` should go to `target`: always, or with `onlyAcross` only when the two are on
+    /// different displays (a pointer off every display goes).
+    static func moves(from pointer: CGPoint, to target: CGPoint, displays: [CGRect], onlyAcross: Bool) -> Bool {
+        guard onlyAcross, let from = displays.firstIndex(where: { $0.contains(pointer) }) else { return true }
+        return !displays[from].contains(target)
+    }
+
     /// The switch to the window at `frame` (top-left origin) is done: bring the pointer, if the setting asks for it.
     static func windowFronted(at frame: CGRect) {
         guard Prefs.shared.pointerFollowsSwitch else { return }
         let displays = NSScreen.screens.map { ScreenGeometry.axRect(fromCocoa: $0.frame) }
         guard let point = target(for: frame, displays: displays) else { return }
+        let pointer = ScreenGeometry.axRect(fromCocoa: CGRect(origin: NSEvent.mouseLocation, size: .zero)).origin
+        guard moves(from: pointer, to: point, displays: displays, onlyAcross: Prefs.shared.pointerOnlyAcrossDisplays) else { return }
         CGWarpMouseCursorPosition(point)
         // Without this the pointer ignores the mouse for a moment after a warp.
         CGAssociateMouseAndMouseCursorPosition(1)

@@ -150,6 +150,7 @@ extension Translations {
         "Only the active app": "เฉพาะแอปที่ใช้งานอยู่",
         "Only this desktop": "เฉพาะเดสก์ท็อปนี้",
         "Only this screen": "เฉพาะหน้าจอนี้",
+        "Only when the window is on another display": "เฉพาะเมื่อหน้าต่างอยู่บนจอภาพอื่น",
         "Open straight into search (stays open, like Spotlight)": "เปิดเข้าสู่การค้นหาทันที (เปิดค้างไว้ เหมือน Spotlight)",
         "Option": "Option",
         "Order": "ลำดับ",

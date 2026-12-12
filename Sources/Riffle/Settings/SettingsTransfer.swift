@@ -212,6 +212,7 @@ enum SettingsTransfer {
         case "titleContent": return L.t("Başlık", "Title")
         case "titleTruncation": return L.t("Uzun başlıkları kısalt", "Truncate long titles")
         case "pointerFollowsSwitch": return L.t("İmleci, geçtiğin pencerenin ortasına taşı", "Move the pointer to the middle of the window you switch to")
+        case "pointerOnlyAcrossDisplays": return PointerFollow.onlyAcrossDisplaysText
         case "panelAnimations": return L.t("Panel animasyonları", "Switcher animations")
         case "mouseHoverSelects": return L.t("Fareyle üzerine gelince seç", "Select on mouse hover")
         case "hapticFeedback": return L.t("Seçim değişince hafif dokunsal geri bildirim", "Subtle haptic feedback on selection")

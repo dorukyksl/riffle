@@ -290,5 +290,6 @@
   "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Hãy cho phép với mọi ứng dụng, không chỉ các ứng dụng được chọn: Riffle cần truy cập mọi cửa sổ.",
   "Allow it for all apps in System Settings": "Cho phép với mọi ứng dụng trong Cài đặt hệ thống",
   "Riffle Reaches Only Some Apps": "Riffle chỉ truy cập được một số ứng dụng",
-  "Show Riffle in Finder": "Hiển thị Riffle trong Finder"
+  "Show Riffle in Finder": "Hiển thị Riffle trong Finder",
+  "Only when the window is on another display": "Chỉ khi cửa sổ ở trên màn hình khác"
 }

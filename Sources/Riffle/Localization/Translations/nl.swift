@@ -150,6 +150,7 @@ extension Translations {
         "Only the active app": "Alleen de actieve app",
         "Only this desktop": "Alleen dit bureaublad",
         "Only this screen": "Alleen dit scherm",
+        "Only when the window is on another display": "Alleen als het venster op een ander scherm staat",
         "Open straight into search (stays open, like Spotlight)": "Open direct in zoekmodus (blijft open, zoals Spotlight)",
         "Option": "Option",
         "Order": "Volgorde",
