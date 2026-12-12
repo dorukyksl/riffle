@@ -7,6 +7,8 @@ protocol SwitcherUIDelegate: AnyObject {
     func switcherUIQueryChanged(_ query: String)
     func switcherUIResignedKey()
     func switcherUIPerform(_ action: SwitcherAction, at index: Int)
+    /// The scroll wheel (or two fingers on a trackpad) moved the selection by `delta` rows.
+    func switcherUIStepped(_ delta: Int)
     /// Files were dropped on a row: they open with its app, and its window comes forward.
     func switcherUIOpen(_ files: [URL], at index: Int)
 }
@@ -184,13 +186,43 @@ final class SearchBarView: NSView {
 ///
 /// In Arabic and Hebrew every arrangement is mirrored: the first window is on the right, the list sits on the right of
 /// its stage, and what each tile shows reads right to left. Window pictures are never flipped.
+/// The cards' scroll view. When everything fits and there is nothing to scroll, the scroll wheel and two fingers on a
+/// trackpad move the selection instead, a row per notch or per short swipe, down for the next.
+final class PanelScrollView: NSScrollView {
+    var onStep: (Int) -> Void = { _ in }
+    private var travelled: CGFloat = 0
+
+    override func scrollWheel(with event: NSEvent) {
+        guard let document = documentView, document.frame.height <= contentView.bounds.height + 1,
+              document.frame.width <= contentView.bounds.width + 1 else {
+            super.scrollWheel(with: event)
+            return
+        }
+        // A swipe's coasting would run the selection on long after the fingers stopped.
+        guard event.momentumPhase.isEmpty else { return }
+        if event.phase == .began { travelled = 0 }
+        let delta = abs(event.scrollingDeltaY) >= abs(event.scrollingDeltaX) ? event.scrollingDeltaY : event.scrollingDeltaX
+        guard delta != 0 else { return }
+        guard event.hasPreciseScrollingDeltas else {
+            onStep(delta < 0 ? 1 : -1)
+            return
+        }
+        travelled += delta
+        let notch: CGFloat = 28
+        while abs(travelled) >= notch {
+            onStep(travelled < 0 ? 1 : -1)
+            travelled += travelled < 0 ? notch : -notch
+        }
+    }
+}
+
 final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindowDelegate {
     weak var delegate: SwitcherUIDelegate?
     let panel = SwitcherPanel()
 
     private let glass = NSGlassEffectView()
     private let root = FlippedView()
-    private let scrollView = NSScrollView()
+    private let scrollView = PanelScrollView()
     private let container = FlippedView()
     private let highlight = HighlightView(hover: false)
     private let hoverPlate = HighlightView(hover: true)
@@ -260,6 +292,7 @@ final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindo
         scrollView.borderType = .noBorder
         scrollView.contentView.drawsBackground = false
         scrollView.documentView = container
+        scrollView.onStep = { [weak self] delta in self?.delegate?.switcherUIStepped(delta) }
         container.wantsLayer = true
         container.addSubview(hoverPlate)
         container.addSubview(highlight)

@@ -894,6 +894,13 @@ final class TileView: NSView {
         if bounds.contains(convert(event.locationInWindow, from: nil)) { delegate?.tileClicked(self) }
     }
 
+    /// A middle click closes the window, as it closes a tab in a browser. An app without windows has none to close.
+    override func otherMouseDown(with event: NSEvent) {}
+    override func otherMouseUp(with event: NSEvent) {
+        guard event.buttonNumber == 2, bounds.contains(convert(event.locationInWindow, from: nil)) else { return }
+        delegate?.tile(self, perform: .close)
+    }
+
     // MARK: - Dropping files
 
     /// Whether the files of the drag in progress may land here; settled once, when it comes over the tile.

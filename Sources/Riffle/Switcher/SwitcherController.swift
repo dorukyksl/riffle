@@ -611,6 +611,10 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         commit()
     }
 
+    func switcherUIStepped(_ delta: Int) {
+        step(delta)
+    }
+
     func switcherUIPerform(_ action: SwitcherAction, at index: Int) {
         guard let session, session.items.indices.contains(index) else { return }
         if index != session.selectedIndex {

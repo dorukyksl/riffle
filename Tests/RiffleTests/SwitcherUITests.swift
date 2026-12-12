@@ -565,3 +565,34 @@ private final class FakeDrag: NSObject, NSDraggingInfo {
                                 searchOptions: [NSPasteboard.ReadingOptionKey: Any] = [:],
                                 using block: @escaping (NSDraggingItem, Int, UnsafeMutablePointer<ObjCBool>) -> Void) {}
 }
+
+/// The scroll wheel moves the selection when there is nothing to scroll, and scrolls when there is.
+final class PanelScrollTests: XCTestCase {
+    private func wheel(lines: Int32) -> NSEvent {
+        let cg = CGEvent(scrollWheelEvent2Source: nil, units: .line, wheelCount: 1, wheel1: lines, wheel2: 0, wheel3: 0)!
+        return NSEvent(cgEvent: cg)!
+    }
+
+    private func scrollView(documentHeight: CGFloat) -> PanelScrollView {
+        let view = PanelScrollView(frame: CGRect(x: 0, y: 0, width: 300, height: 200))
+        view.documentView = NSView(frame: CGRect(x: 0, y: 0, width: 300, height: documentHeight))
+        return view
+    }
+
+    func testAWheelNotchMovesTheSelectionWhenEverythingFits() {
+        let view = scrollView(documentHeight: 150)
+        var steps = [Int]()
+        view.onStep = { steps.append($0) }
+        view.scrollWheel(with: wheel(lines: -1))
+        view.scrollWheel(with: wheel(lines: 1))
+        XCTAssertEqual(steps, [1, -1], "down moves to the next card, up to the previous one")
+    }
+
+    func testTheWheelScrollsWhenTheCardsDontFit() {
+        let view = scrollView(documentHeight: 900)
+        var steps = [Int]()
+        view.onStep = { steps.append($0) }
+        view.scrollWheel(with: wheel(lines: -1))
+        XCTAssertEqual(steps, [])
+    }
+}
