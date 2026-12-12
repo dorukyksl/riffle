@@ -528,13 +528,13 @@
   }
 
   // ------------------------------------------------------------------ the real keys
-  // The visitor holds the real ⌥ and clicks the tab key on screen: a page never gets ⌘ Tab (macOS keeps it), and gets
-  // ⌥ Tab only where nothing on the Mac owns it already (another switcher, or Riffle itself, takes it first, and no page
-  // can change that). ⌥ on its own always arrives and is nobody's shortcut, so the switchers hear it (the MacBook lights
-  // its option key), and a click stands in for Tab. A real Tab still works where it arrives: ⌥ Tab opens, Tab moves on,
-  // ⇧ Tab goes back, the arrows follow the layout, and letting go of ⌥ switches. Only while one of the page's switchers
-  // is in view; anywhere else ⌥ Tab keeps its usual meaning. The first in view takes it: the MacBook before the one at
-  // the top. A visitor whose ⌥ Tab went to their own switcher, or who tries ⌘ Tab, is told what to do instead.
+  // A page never gets ⌘ Tab (macOS keeps it), and gets ⌥ Tab only where nothing on the Mac owns it already (another
+  // switcher, or Riffle itself, takes it first, and no page can change that). So the MacBook holds ⌥ for the visitor,
+  // and Tab on its own, which nothing on a Mac takes, does the rest (see the MacBook below). A real ⌥ Tab still works
+  // where it arrives: ⌥ Tab opens, Tab moves on, ⇧ Tab goes back, the arrows follow the layout, and letting go of ⌥
+  // switches. Only while one of the page's switchers is in view; anywhere else ⌥ Tab keeps its usual meaning. The
+  // first in view takes it: the MacBook before the one at the top. A visitor whose ⌥ Tab went to their own switcher,
+  // or who tries ⌘ Tab, is told they only need Tab here.
   var holders = [], holding = null;
   var MODIFIERS = { Alt: 1, Meta: 1, Shift: 1, Control: 1, CapsLock: 1, Fn: 1, FnLock: 1, OS: 1 };
   // ⌥ and ⌘: when each went down and up, whether another key came meanwhile, and whether a switcher was in view.
@@ -658,29 +658,25 @@
     var laptopEl = mac.closest('[data-laptop]');
     function wake(open) { if (laptopEl) laptopEl.inert = !open; keysEl.inert = !open; }
     wake(laptopOpen);
-    // The words: hold the real ⌥ and click tab on screen; without a keyboard, the option key on screen stays down when
-    // tapped, and a second tap lets go.
+    // The words. The MacBook's option key is down for the visitor the whole time, so all they press is tab: on their
+    // keyboard, or on screen. Letting go of ⌥, which switches, is return, the option key on screen, or a click on a
+    // window. Holding the real ⌥ still works, and letting go of it switches as in the app.
     var touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var HINT = touch ? 'Tap <kbd>option</kbd>, then <kbd>tab</kbd>.' : 'Hold <kbd>⌥</kbd> on your keyboard and click <kbd>tab</kbd> below.';
-    var READY_HINT = 'Keep holding <kbd>⌥</kbd> and click <kbd>tab</kbd>.';
-    var LATCHED_HINT = 'Option is held. Now ' + (touch ? 'tap' : 'click') + ' <kbd>tab</kbd>.';
-    var NEED_OPTION = touch ? 'Tap <kbd>option</kbd> first: it stays down. Then <kbd>tab</kbd>.' : 'Hold <kbd>⌥</kbd> while you click <kbd>tab</kbd>.';
-    var OPEN_HINT = 'Click a window to switch to it. <kbd>S</kbd> searches, <kbd>W</kbd> closes, <kbd>M</kbd> minimizes.';
-    var TAKEN_HINT = 'If your Mac opened its own switcher, it already uses <kbd>⌥</kbd> <kbd>Tab</kbd>. Here, hold <kbd>⌥</kbd> and click <kbd>tab</kbd> below instead.';
-    var COMMAND_HINT = '<kbd>⌘</kbd> <kbd>Tab</kbd> always goes to your Mac. Here, hold <kbd>⌥</kbd> and click <kbd>tab</kbd> below.';
-    function heldHint() {
-      return latched
-        ? (touch ? 'Tap <kbd>tab</kbd> to move on, or a window to switch to it. Tap <kbd>option</kbd> again to switch.' : 'Click <kbd>tab</kbd> to move on, or point at a window. Click <kbd>option</kbd> again to switch.')
-        : 'Click <kbd>tab</kbd> to move on, or point at a window. Let go of <kbd>⌥</kbd> to switch.';
-    }
-    // ⌥ held on the keyboard, or the option key on screen left down.
-    var optionKey = false, latched = false;
-    function held() { return optionKey || latched; }
+    var HINT = touch ? '<kbd>⌥</kbd> is held for you. Tap <kbd>tab</kbd>.' : '<kbd>⌥</kbd> is held for you. Press <kbd>tab</kbd> on your keyboard.';
+    var READY_HINT = 'Now press <kbd>tab</kbd>.';
+    var OPEN_HINT = touch
+      ? 'Tap <kbd>tab</kbd> to move on, a window to switch to it, or <kbd>option</kbd> to let go and switch.'
+      : '<kbd>tab</kbd> moves on, <kbd>return</kbd> lets go of <kbd>⌥</kbd> and switches. <kbd>S</kbd> searches, <kbd>W</kbd> closes.';
+    var TAKEN_HINT = 'Your Mac already has a switcher on <kbd>⌥</kbd> <kbd>Tab</kbd>, so it answered. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.';
+    var COMMAND_HINT = '<kbd>⌘</kbd> <kbd>Tab</kbd> always goes to your Mac. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.';
+    var REAL_HELD_HINT = '<kbd>tab</kbd> moves on, or point at a window. Let go of <kbd>⌥</kbd> to switch.';
+    function heldHint() { return optionKey ? REAL_HELD_HINT : OPEN_HINT; }
+    // ⌥ held on the keyboard. The option key on screen is down regardless.
+    var optionKey = false;
     function paintKeys() {
-      var down = held() || (state.open && (state.held || state.touring));
-      modKey.classList.toggle('is-down', down);
-      modKey.setAttribute('aria-pressed', String(held()));
-      keysEl.classList.toggle('is-ready', held() && !state.open);
+      modKey.classList.add('is-down');
+      modKey.setAttribute('aria-pressed', 'true');
+      keysEl.classList.toggle('is-ready', optionKey && !state.open);
     }
     function nudge(key) {
       key.classList.remove('is-nudged');
@@ -769,7 +765,10 @@
       var w = sw.current();
       close();
       if (w) activate(w);
-      if (!state.touring) tabKey.focus({ preventScroll: true });
+      if (state.touring) return;
+      if (byKeys && document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+      else if (!byKeys) tabKey.focus({ preventScroll: true });
+      byKeys = false;
     }
     function step() {
       if (!state.open) { open(); return; }
@@ -779,7 +778,6 @@
     function search() {
       // Searching keeps Riffle open after ⌥ is let go, as in the app.
       state.held = false;
-      latched = false;
       paintKeys();
       sw.searching = true;
       sw.query = '';
@@ -887,7 +885,7 @@
     function tour() {
       state.touring = true;
       var t = 500;
-      later(t, function () { open(); say('Hold <kbd>⌥</kbd> and click <kbd>tab</kbd>: every window, from every desktop.'); });
+      later(t, function () { open(); say('<kbd>⌥</kbd> <kbd>tab</kbd>: every window, from every desktop.'); });
       t += 1200; later(t, function () { flash(tabKey); step(); });
       t += 1100; later(t, function () { commit(); });
       t += 3200; later(t, function () { open(); say('Or press <kbd>S</kbd> and type a few letters.'); });
@@ -903,7 +901,7 @@
       t += 3400; later(t, function () {
         timers = [];
         state.touring = false;
-        say('Your turn: ' + (touch ? 'tap <kbd>option</kbd>, then <kbd>tab</kbd>.' : 'hold <kbd>⌥</kbd> and click <kbd>tab</kbd>.'));
+        say('Your turn: ' + (touch ? 'tap <kbd>tab</kbd>.' : 'press <kbd>tab</kbd> on your keyboard.') + ' <kbd>⌥</kbd> is held for you.');
         paintKeys();
         keysEl.classList.add('is-inviting');
       });
@@ -942,16 +940,18 @@
       state.space = 1;
       state.front = WINDOWS[0];
       paint();
-      latched = false;
       paintKeys();
       keysEl.classList.remove('is-inviting');
       say(HINT);
     }
 
-    // The real keys. ⌥ down lights the option key on screen and makes the tab key ready; with it held, each click on
-    // tab is a press of Tab (the first opens Riffle on the second window, as the app does), the pointer picks a window,
-    // and letting go of ⌥ switches. A real Tab or the arrows, where they arrive, do the same as the clicks.
+    // The real keys. ⌥ down makes the tab key ready; with it held, Tab (where it arrives) opens Riffle on the second
+    // window, as the app does, the arrows move, and letting go of ⌥ switches. Without it, the MacBook's own ⌥ is held:
+    // a Tab that reaches the page while the MacBook is in view, and nothing else on the page has the focus, does the
+    // same, and return lets go. Escape puts Riffle away and hands Tab back to the page.
     var macInView = watchView(mac, 0.35);
+    // Riffle was opened by the keyboard's Tab: switching gives the focus back to the page, so the next Tab opens it again.
+    var byKeys = false;
     function grab(key) {
       stopTour();
       keysEl.classList.remove('is-inviting');
@@ -964,6 +964,7 @@
     holders.unshift({
       inView: function () { return laptopOpen && macInView(); },
       option: function (down, lost) {
+        var wasDown = optionKey;
         optionKey = down;
         if (down) {
           if (laptopOpen && macInView()) {
@@ -974,7 +975,7 @@
             if (!state.open) say(READY_HINT);
             else if (!sw.searching) { state.held = true; say(heldHint()); }
           }
-        } else if (state.open && state.held && !latched) {
+        } else if (wasDown && state.open && state.held) {
           state.held = false;
           if (lost) { close(); say(HINT); } else commit();
         } else if (said === READY_HINT) {
@@ -984,39 +985,56 @@
       },
       tab: function (d) { if (grab(tabKey)) { sw.step(d); sw.focus(); } },
       move: function (dir) { if (grab(null)) { sw.move(dir); sw.focus(); } },
-      release: function () { if (state.held && state.open && !latched) { state.held = false; commit(); } },
+      release: function () { if (state.held && state.open) { state.held = false; commit(); } },
       cancel: function () { if (state.held) { state.held = false; close(); say(HINT); } },
       elsewhere: function (kind) { if (!state.open) say(kind === 'command' ? COMMAND_HINT : TAKEN_HINT); }
     });
+    // Tab on its own, with the MacBook's ⌥ held. Only when the page's focus is nowhere in particular (the visitor has
+    // been scrolling and pointing), already in Riffle, or on a key on screen that was clicked rather than reached with
+    // the keyboard: someone moving through the page with Tab keeps doing so.
+    var pointed = false;
+    keysEl.addEventListener('pointerdown', function () { pointed = true; });
+    function tabIsOurs(e) {
+      if (e.altKey || e.metaKey || e.ctrlKey || !laptopOpen || !macInView() || sw.searching) return false;
+      var a = document.activeElement;
+      return !a || a === document.body || overlay.contains(a) || ((a === tabKey || a === modKey) && pointed);
+    }
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && state.open && !state.touring) {
-        e.preventDefault(); state.held = false; latched = false; holding = null; close(); say(HINT);
+      if (e.key === 'Tab' && !tabIsOurs(e)) pointed = false;
+      if (e.key === 'Tab' && tabIsOurs(e)) {
+        e.preventDefault();
+        byKeys = true;
+        if (grab(tabKey)) { sw.step(e.shiftKey ? -1 : 1); sw.focus(); }
+        else if (e.shiftKey) { sw.step(-2); sw.focus(); }
+        return;
       }
-    });
+      if (!state.open || state.touring) return;
+      if (e.key === 'Escape') {
+        e.preventDefault(); state.held = false; holding = null; byKeys = false; pointed = false; close(); say(HINT);
+        tabKey.focus({ preventScroll: true });
+      } else if ((e.key === 'Enter' || e.key === ' ') && !sw.searching && !typing(e.target) && (byKeys || overlay.contains(e.target))) {
+        // Return lets go of the held ⌥. (In Riffle itself it switches too.)
+        e.preventDefault();
+        state.held = false;
+        commit();
+      }
+    }, true);
 
-    // The tab key on screen: with ⌥ held (or the option key left down), a press of Tab.
+    // The tab key on screen: a press of Tab with the MacBook's ⌥ held.
     tabKey.addEventListener('click', function () {
       keysEl.classList.remove('is-inviting');
-      if (!state.open && !held()) { say(NEED_OPTION); nudge(modKey); return; }
-      if (held()) state.held = true;
+      byKeys = false;
+      state.held = true;
       step();
       flash(tabKey);
       paintKeys();
+      if (state.open && !state.touring) say(heldHint());
     });
-    // The option key on screen, for a visitor without a keyboard: tapped, it stays down; tapped again, it lets go, and
-    // that switches, as letting go of ⌥ does. When Riffle was opened another way (the menu bar, a search), it switches.
+    // The option key on screen is down the whole time: pressing it lets go, which switches when Riffle is open.
     modKey.addEventListener('click', function () {
       keysEl.classList.remove('is-inviting');
-      if (latched) {
-        latched = false;
-        if (state.open && state.held) { state.held = false; commit(); } else say(HINT);
-      } else if (state.open && !state.held) {
-        commit();
-      } else {
-        latched = true;
-        if (state.open) state.held = true;
-        say(state.open ? heldHint() : LATCHED_HINT);
-      }
+      if (state.open) { state.held = false; commit(); }
+      else { say(HINT); nudge(tabKey); }
       paintKeys();
     });
     extra.addEventListener('click', function () { if (state.open) close(); else open(); });
