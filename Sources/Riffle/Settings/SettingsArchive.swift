@@ -116,7 +116,8 @@ extension SettingsSnapshot {
         var changes = [SettingsChange]()
         if new.language != language { changes.append(.language(from: language, to: new.language)) }
         if new.showDelayMs != showDelayMs || new.screen != screen || new.mouseHoverSelects != mouseHoverSelects
-            || new.hapticFeedback != hapticFeedback || new.showMenuBarIcon != showMenuBarIcon || new.swipeFingers != swipeFingers {
+            || new.hapticFeedback != hapticFeedback || new.showMenuBarIcon != showMenuBarIcon || new.swipeFingers != swipeFingers
+            || new.searchBrowserTabs != searchBrowserTabs {
             changes.append(.general)
         }
         if new.profiles != profiles || !SettingsSnapshot.sameShortcuts(appShortcuts, new.appShortcuts) {

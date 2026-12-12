@@ -531,3 +531,60 @@ final class SwipeTrackerTests: XCTestCase {
         XCTAssertEqual(run([three(0.2), three(0.3), [0.3, 0.4], []]), [.began(1), .ended])
     }
 }
+
+/// Browser tabs in search: what a browser's answer becomes, that nothing would start a browser, and that tabs join the
+/// results only once something is typed.
+final class BrowserTabTests: XCTestCase {
+    private let fs = String(UnicodeScalar(31)), rs = String(UnicodeScalar(30))
+
+    func testABrowsersAnswerBecomesTabs() {
+        let output = "4172" + fs + "2" + fs + "Riffle on GitHub" + fs + "https://github.com/dorukyksl/riffle" + rs
+            + "4172" + fs + "5" + fs + "" + fs + "https://appriffle.com/" + rs + "\n"
+        let tabs = BrowserTabs.parse(output, pid: 77, bundleID: "com.google.Chrome")
+        XCTAssertEqual(tabs.count, 2)
+        XCTAssertEqual(tabs[0].ref, BrowserTab.Ref(pid: 77, window: "4172", index: 2))
+        XCTAssertEqual(tabs[0].title, "Riffle on GitHub")
+        XCTAssertEqual(tabs[0].host, "github.com")
+        // No title: its address stands in.
+        XCTAssertEqual(tabs[1].title, "https://appriffle.com/")
+    }
+
+    func testBrokenRowsAreSkipped() {
+        let output = "" + fs + "1" + fs + "a" + fs + "b" + rs + "12" + fs + "x" + fs + "a" + fs + "b" + rs + "12" + fs + "3" + rs + rs
+        XCTAssertEqual(BrowserTabs.parse(output, pid: 1, bundleID: "com.apple.Safari"), [])
+        XCTAssertEqual(BrowserTabs.parse("", pid: 1, bundleID: "com.apple.Safari"), [])
+    }
+
+    func testScriptsNeverStartABrowser() {
+        for (id, family) in BrowserTabs.browsers {
+            XCTAssertTrue(BrowserTabs.listScript(bundleID: id, family: family).hasPrefix("if application id \"\(id)\" is running then"))
+            let tab = BrowserTab(ref: .init(pid: 1, window: "9", index: 3), bundleID: id, title: "t", url: "u")
+            XCTAssertTrue(BrowserTabs.selectScript(tab, family: family).hasPrefix("if application id \"\(id)\" is running then"))
+        }
+    }
+
+    func testTheWindowIsNamedTheWayEachBrowserKeepsIt() {
+        let safari = BrowserTab(ref: .init(pid: 1, window: "9", index: 3), bundleID: "com.apple.Safari", title: "t", url: "u")
+        XCTAssertTrue(BrowserTabs.selectScript(safari, family: .safari).contains("first window whose id is 9)"))
+        XCTAssertTrue(BrowserTabs.selectScript(safari, family: .safari).contains("set current tab of"))
+        // Chromium keeps window ids as text; anything odd in one stays inside the string.
+        let chrome = BrowserTab(ref: .init(pid: 1, window: "12\"x", index: 3), bundleID: "com.google.Chrome", title: "t", url: "u")
+        XCTAssertTrue(BrowserTabs.selectScript(chrome, family: .chromium).contains("first window whose id is \"12\\\"x\")"))
+        XCTAssertTrue(BrowserTabs.selectScript(chrome, family: .chromium).contains("set active tab index of"))
+    }
+
+    func testTabsJoinSearchOnlyOnceSomethingIsTyped() throws {
+        _ = NSApplication.shared
+        let screen = try XCTUnwrap(NSScreen.main ?? NSScreen.screens.first)
+        let session = SwitcherSession(profile: ShortcutProfile.defaults[0], hold: .option, items: [], screen: screen, searching: true, sticky: true)
+        let tab = SwitcherItem.tab(BrowserTab(ref: .init(pid: 1, window: "9", index: 3), bundleID: "com.apple.Safari", title: "Docs", url: "https://x.org"))
+        session.tabs = [tab]
+        XCTAssertTrue(session.searchPool(for: "").isEmpty)
+        XCTAssertTrue(session.searchPool(for: "  ").isEmpty)
+        XCTAssertEqual(session.searchPool(for: "do").map(\.id), [tab.id])
+        XCTAssertEqual(tab.browserTab?.ref, BrowserTab.Ref(pid: 1, window: "9", index: 3))
+        XCTAssertTrue(tab.isTab)
+        XCTAssertNil(tab.wid)
+        XCTAssertFalse(tab.isWindowless)
+    }
+}

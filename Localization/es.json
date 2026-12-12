@@ -309,5 +309,10 @@
   "Three fingers": "Tres dedos",
   "Four fingers": "Cuatro dedos",
   "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Desliza de lado con ese número de dedos para abrir el selector, sigue deslizando para mover la selección y levanta los dedos para cambiar. Desactiva el mismo gesto en Ajustes del Sistema → Trackpad → Más gestos, o macOS también cambiará de escritorio.",
-  "Off": "Desactivado"
+  "Off": "Desactivado",
+  "Find browser tabs in search": "Encontrar pestañas del navegador en la búsqueda",
+  "Browser tab": "Pestaña del navegador",
+  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Las pestañas en segundo plano de Safari, Chrome, Edge, Brave y Vivaldi aparecen en la búsqueda; al elegir una, la pestaña pasa al frente. Solo se leen los títulos y las direcciones de las pestañas, en este Mac. macOS pide permiso una vez por navegador.",
+  "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Sin permiso para %1$@. Actívalo bajo Riffle en Ajustes del Sistema → Privacidad y seguridad → Automatización.",
+  "Open Automation Settings": "Abrir ajustes de Automatización"
 }

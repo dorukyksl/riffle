@@ -129,6 +129,7 @@ final class Prefs: ObservableObject {
     @Published var panelKeys: PanelKeyBindings { didSet { save(panelKeys, "panelKeys") } }
     @Published var appShortcuts: [AppShortcut] { didSet { save(appShortcuts, "appShortcuts") } }
     @Published var swipeFingers: SwipeFingers { didSet { save(swipeFingers, "swipeFingers") } }
+    @Published var searchBrowserTabs: Bool { didSet { save(searchBrowserTabs, "searchBrowserTabs") } }
 
     /// Stored settings Riffle couldn't read at launch (kept in Recovered): General tells about them until dismissed.
     @Published var recoveredSettings: [RecoveredSetting] { didSet { save(recoveredSettings, "recoveredSettings") } }
@@ -181,6 +182,7 @@ final class Prefs: ObservableObject {
         panelKeys = settings.panelKeys
         appShortcuts = settings.appShortcuts
         swipeFingers = settings.swipeFingers
+        searchBrowserTabs = settings.searchBrowserTabs
         recoveredSettings = UserDefaults.standard.data(forKey: "recoveredSettings")
             .flatMap { try? JSONDecoder().decode([RecoveredSetting].self, from: $0) } ?? []
         previousSettings = UserDefaults.standard.data(forKey: "previousSettings")
@@ -209,7 +211,8 @@ final class Prefs: ObservableObject {
                          pointerFollowsSwitch: pointerFollowsSwitch, pointerOnlyAcrossDisplays: pointerOnlyAcrossDisplays,
                          panelAnimations: panelAnimations, mouseHoverSelects: mouseHoverSelects,
                          hapticFeedback: hapticFeedback, showMenuBarIcon: showMenuBarIcon, appExceptions: appExceptions, panelKeys: panelKeys,
-                         appShortcuts: appShortcuts, swipeFingers: swipeFingers)
+                         appShortcuts: appShortcuts, swipeFingers: swipeFingers,
+                         searchBrowserTabs: searchBrowserTabs)
     }
 
     /// Puts every setting in place at once.
@@ -236,6 +239,7 @@ final class Prefs: ObservableObject {
         panelKeys = settings.panelKeys
         appShortcuts = settings.appShortcuts
         swipeFingers = settings.swipeFingers
+        searchBrowserTabs = settings.searchBrowserTabs
         // Last: Settings is laid out again in the new language.
         language = settings.language
     }

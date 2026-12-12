@@ -309,5 +309,10 @@
   "Three fingers": "三指",
   "Four fingers": "四指",
   "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "用该数量的手指横向轻扫即可打开切换器，继续轻扫可移动选择，抬起手指即可切换。请在“系统设置”→“触控板”→“更多手势”中关闭相同的轻扫，否则 macOS 也会切换桌面。",
-  "Off": "关闭"
+  "Off": "关闭",
+  "Find browser tabs in search": "在搜索中查找浏览器标签页",
+  "Browser tab": "浏览器标签页",
+  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Safari、Chrome、Edge、Brave 和 Vivaldi 的后台标签页会出现在搜索结果中；选择后，该标签页会被带到最前面。只读取标签页的标题和地址，且仅在这台 Mac 上。macOS 会为每个浏览器询问一次。",
+  "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "未获准访问 %1$@。请在“系统设置”→“隐私与安全性”→“自动化”中 Riffle 下方开启。",
+  "Open Automation Settings": "打开“自动化”设置"
 }

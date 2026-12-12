@@ -5,10 +5,11 @@ enum SettingsKey: String, CaseIterable, CodingKey {
     case profiles, style, size, theme, glass, screen, language, showDelayMs, showBadges, showSpaceNumbers
     case previewSelectedWindow, titleContent, titleTruncation, pointerFollowsSwitch, pointerOnlyAcrossDisplays, panelAnimations
     case mouseHoverSelects, hapticFeedback, showMenuBarIcon, appExceptions, panelKeys, appShortcuts, swipeFingers
+    case searchBrowserTabs
 
     /// Settings added after files were first exported: a file from before has none of them, and they keep their
     /// defaults rather than making the file incomplete.
-    static let addedLater: Set<SettingsKey> = [.pointerOnlyAcrossDisplays, .appShortcuts, .swipeFingers]
+    static let addedLater: Set<SettingsKey> = [.pointerOnlyAcrossDisplays, .appShortcuts, .swipeFingers, .searchBrowserTabs]
 }
 
 /// Every setting a person chooses, all at once: what export, import and "reset all" deal in. Window positions, one-time
@@ -38,6 +39,7 @@ struct SettingsSnapshot: Equatable {
     var panelKeys: PanelKeyBindings
     var appShortcuts: [AppShortcut] = []
     var swipeFingers: SwipeFingers = .off
+    var searchBrowserTabs = false
 
     /// A new setup's settings. Its language is the Mac's own; its shortcuts follow the Mac's Modifier Keys settings.
     static func defaults(language: AppLanguage = .system, profiles: [ShortcutProfile] = ShortcutProfile.defaults) -> SettingsSnapshot {
@@ -78,6 +80,7 @@ struct SettingsSnapshot: Equatable {
         case .appExceptions: return list(\.appExceptions, AppException.decodeList(from:))
         case .appShortcuts: return list(\.appShortcuts, AppShortcut.decodeList(from:))
         case .swipeFingers: return decode(\.swipeFingers)
+        case .searchBrowserTabs: return decode(\.searchBrowserTabs)
         case .style: return decode(\.style)
         case .size: return decode(\.size)
         case .theme: return decode(\.theme)
@@ -132,6 +135,7 @@ struct SettingsSnapshot: Equatable {
         case .panelKeys: return encode(panelKeys)
         case .appShortcuts: return encode(appShortcuts)
         case .swipeFingers: return encode(swipeFingers)
+        case .searchBrowserTabs: return encode(searchBrowserTabs)
         }
     }
 
@@ -187,5 +191,6 @@ extension SettingsSnapshot: Encodable {
         try container.encode(panelKeys, forKey: .panelKeys)
         try container.encode(appShortcuts, forKey: .appShortcuts)
         try container.encode(swipeFingers, forKey: .swipeFingers)
+        try container.encode(searchBrowserTabs, forKey: .searchBrowserTabs)
     }
 }

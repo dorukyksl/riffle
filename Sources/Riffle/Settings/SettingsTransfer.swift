@@ -221,6 +221,7 @@ enum SettingsTransfer {
         case "panelKeys": return L.t("Panel tuşları", "Switcher keys")
         case "appShortcuts": return AppShortcutText.title
         case "swipeFingers": return SwipeText.title
+        case "searchBrowserTabs": return BrowserTabText.title
         case "shortcutsPaused": return L.t("Kısayolları Duraklat", "Pause Shortcuts")
         default: return key
         }

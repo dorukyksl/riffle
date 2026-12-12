@@ -309,5 +309,10 @@
   "Three fingers": "สามนิ้ว",
   "Four fingers": "สี่นิ้ว",
   "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "ปัดไปด้านข้างด้วยจำนวนนิ้วนั้นเพื่อเปิดตัวสลับ ปัดต่อเพื่อเลื่อนการเลือก และยกนิ้วขึ้นเพื่อสลับ ปิดการปัดแบบเดียวกันในการตั้งค่าระบบ → แทร็คแพด → ท่าทางเพิ่มเติม มิฉะนั้น macOS จะสลับเดสก์ท็อปด้วย",
-  "Off": "ปิด"
+  "Off": "ปิด",
+  "Find browser tabs in search": "ค้นหาแท็บของเบราว์เซอร์ในการค้นหา",
+  "Browser tab": "แท็บเบราว์เซอร์",
+  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "แท็บเบื้องหลังของ Safari, Chrome, Edge, Brave และ Vivaldi จะแสดงในการค้นหา เมื่อเลือกแท็บใดก็จะนำแท็บนั้นมาด้านหน้า Riffle อ่านเฉพาะชื่อและที่อยู่ของแท็บบน Mac เครื่องนี้ macOS จะขออนุญาตหนึ่งครั้งต่อเบราว์เซอร์",
+  "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "ยังไม่ได้รับอนุญาตสำหรับ %1$@ เปิดได้ใต้ Riffle ในการตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย → การทำงานอัตโนมัติ",
+  "Open Automation Settings": "เปิดการตั้งค่าการทำงานอัตโนมัติ"
 }

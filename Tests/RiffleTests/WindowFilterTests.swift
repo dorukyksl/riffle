@@ -35,6 +35,7 @@ final class WindowFilterTests: XCTestCase {
             switch kind {
             case .window(let wid): return "w\(wid)"
             case .app(let pid): return "a\(pid)"
+            case .tab(let ref): return "t\(ref.pid)"
             }
         }
     }

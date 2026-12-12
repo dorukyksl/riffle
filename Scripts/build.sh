@@ -100,6 +100,7 @@ cat > "$OUT/Contents/Info.plist" <<PLIST
     <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSAppleEventsUsageDescription</key><string>Riffle reads the titles and addresses of your browser tabs to find them in search, and brings the tab you pick forward. Nothing leaves your Mac.</string>
     <key>CFBundleURLTypes</key><array><dict>
         <key>CFBundleURLName</key><string>$BUNDLE_ID</string>
         <key>CFBundleURLSchemes</key><array><string>riffle</string></array>
@@ -130,18 +131,19 @@ fi
 # Notarization wants a secure timestamp on a Developer ID signature; any other signature goes without (offline, faster).
 TIMESTAMP="--timestamp=none"
 [[ "$IDENTITY" == "Developer ID Application"* ]] && TIMESTAMP="--timestamp"
-# The hardened runtime, with no entitlements: Riffle generates no code at run time and loads none but Apple's and the
-# Sparkle.framework it carries (its dlsym lookups reach system frameworks, and Sparkle is signed with Riffle's own
-# identity, both of which library validation allows). Accessibility, the event tap, screen capture, the global
-# shortcuts and the login item are the user's to grant in System Settings, not entitlements, and its only Apple event,
-# the "quit" NSRunningApplication.terminate() sends, needs no Automation consent.
+# The hardened runtime, with one entitlement: Apple events (Resources/Riffle.entitlements), for reading browser tabs
+# when "Find browser tabs in search" is on, which macOS asks about once per browser (NSAppleEventsUsageDescription
+# says why). Riffle generates no code at run time and loads none but Apple's and the Sparkle.framework it carries (its
+# dlsym lookups reach system frameworks, and Sparkle is signed with Riffle's own identity, both of which library
+# validation allows). Accessibility, the event tap, screen capture, the global shortcuts and the login item are the
+# user's to grant in System Settings, not entitlements.
 # Signed inside out, the way Sparkle's documentation does it, never --deep: Sparkle's helpers first (keeping their
 # identifiers), then the framework, then the app.
 for helper in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app"; do
   codesign --force --sign "$IDENTITY" --options runtime "$TIMESTAMP" --preserve-metadata=identifier,entitlements "$helper"
 done
 codesign --force --sign "$IDENTITY" --options runtime "$TIMESTAMP" "$SPARKLE"
-codesign --force --sign "$IDENTITY" --identifier "$BUNDLE_ID" --options runtime "$TIMESTAMP" "$OUT"
+codesign --force --sign "$IDENTITY" --identifier "$BUNDLE_ID" --options runtime --entitlements Resources/Riffle.entitlements "$TIMESTAMP" "$OUT"
 codesign --verify --strict --deep "$OUT"
 # Each architecture has a signature of its own.
 for arch in "${ARCHS[@]}"; do

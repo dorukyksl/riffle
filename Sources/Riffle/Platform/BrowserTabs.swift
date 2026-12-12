@@ -1,0 +1,241 @@
+import Cocoa
+import SwiftUI
+
+/// The background tabs of the browsers that let a script read them (Safari and the Chromium family), so search finds a
+/// tab as it finds a window (Settings → General → Search browser tabs, off until turned on). Only titles and addresses
+/// are read, on this Mac, and only while the setting is on; macOS asks once per browser before letting Riffle do it.
+/// A tab already showing in its window isn't listed again: that window's card is it.
+struct BrowserTab: Equatable {
+    struct Ref: Equatable, Hashable {
+        let pid: pid_t
+        /// The browser's own id for the window (a number in Safari, text in Chromium), and the tab's place in it, from 1.
+        let window: String
+        let index: Int
+    }
+
+    let ref: Ref
+    let bundleID: String
+    let title: String
+    let url: String
+
+    /// Where the address is, for the card's second line: "github.com".
+    var host: String { URL(string: url)?.host ?? url }
+}
+
+/// What Settings says about it.
+enum BrowserTabText {
+    static var title: String { L.t("Aramada tarayıcı sekmelerini de bul", "Find browser tabs in search") }
+    static func notAllowed(_ names: String) -> String {
+        L.f("%1$@ için izin yok. Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon'da Riffle'ın altından açabilirsin.",
+            "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.", names)
+    }
+    static var openAutomation: String { L.t("Otomasyon ayarlarını aç", "Open Automation Settings") }
+    static var caption: String {
+        L.t("Safari, Chrome, Edge, Brave ve Vivaldi'nin arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.",
+            "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.")
+    }
+}
+
+enum BrowserTabs {
+    enum Family { case safari, chromium }
+
+    /// The browsers whose tabs can be read, by bundle identifier.
+    static let browsers: [String: Family] = [
+        "com.apple.Safari": .safari, "com.apple.SafariTechnologyPreview": .safari,
+        "com.google.Chrome": .chromium, "com.google.Chrome.beta": .chromium, "com.google.Chrome.canary": .chromium,
+        "com.brave.Browser": .chromium, "com.microsoft.edgemac": .chromium, "com.vivaldi.Vivaldi": .chromium,
+    ]
+
+    private static let fieldSeparator = Character(UnicodeScalar(31))
+    private static let rowSeparator = Character(UnicodeScalar(30))
+
+    /// The script that lists one browser's background tabs, a row each: window id, tab index, title, address. It does
+    /// nothing if the browser has quit meanwhile (telling it anything would start it again).
+    static func listScript(bundleID: String, family: Family) -> String {
+        let current = family == .safari ? "index of current tab of w" : "active tab index of w"
+        let title = family == .safari ? "name of t" : "title of t"
+        return """
+        if application id "\(bundleID)" is running then
+            tell application id "\(bundleID)"
+                set out to ""
+                set fs to character id 31
+                set rs to character id 30
+                repeat with w in windows
+                    try
+                        set wid to id of w
+                        set shown to \(current)
+                        set i to 0
+                        repeat with t in tabs of w
+                            set i to i + 1
+                            if i is not shown then set out to out & wid & fs & i & fs & (\(title)) & fs & (URL of t) & rs
+                        end repeat
+                    end try
+                end repeat
+                return out
+            end tell
+        end if
+        """
+    }
+
+    /// Reads `listScript`'s output.
+    static func parse(_ output: String, pid: pid_t, bundleID: String) -> [BrowserTab] {
+        output.split(separator: rowSeparator).compactMap { row in
+            let fields = row.split(separator: fieldSeparator, maxSplits: 3, omittingEmptySubsequences: false).map(String.init)
+            let window = fields.first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            guard fields.count == 4, !window.isEmpty, let index = Int(fields[1]) else { return nil }
+            let title = fields[2].trimmingCharacters(in: .whitespacesAndNewlines)
+            let url = fields[3].trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !title.isEmpty || !url.isEmpty else { return nil }
+            return BrowserTab(ref: BrowserTab.Ref(pid: pid, window: window, index: index), bundleID: bundleID,
+                              title: title.isEmpty ? url : title, url: url)
+        }
+    }
+
+    /// The script that brings one tab forward: shown in its window, the window in front, the browser active.
+    static func selectScript(_ tab: BrowserTab, family: Family) -> String {
+        let id = family == .safari ? String(Int(tab.ref.window) ?? 0) : quoted(tab.ref.window)
+        let window = "(first window whose id is \(id))"
+        let show = family == .safari
+            ? "set current tab of \(window) to tab \(tab.ref.index) of \(window)"
+            : "set active tab index of \(window) to \(tab.ref.index)"
+        return """
+        if application id "\(tab.bundleID)" is running then
+            tell application id "\(tab.bundleID)"
+                \(show)
+                set index of \(window) to 1
+                activate
+            end tell
+        end if
+        """
+    }
+
+    enum Consent { case allowed, denied, notAsked }
+
+    /// Whether macOS lets Riffle send `bundleID` Apple events. Asking (when it hasn't been) waits for the person's
+    /// answer, so it's only done off the main thread and from Settings, never while the switcher is up and could cover
+    /// the question.
+    static func consent(_ bundleID: String, ask: Bool) -> Consent? {
+        let target = NSAppleEventDescriptor(bundleIdentifier: bundleID)
+        guard let desc = target.aeDesc else { return nil }
+        switch AEDeterminePermissionToAutomateTarget(desc, typeWildCard, typeWildCard, ask) {
+        case noErr: return .allowed
+        case OSStatus(errAEEventNotPermitted): return .denied
+        case OSStatus(errAEEventWouldRequireUserConsent): return .notAsked
+        default: return nil // not running, or no answer
+        }
+    }
+
+    static func runningBrowsers() -> [(pid: pid_t, id: String, name: String, family: Family)] {
+        NSWorkspace.shared.runningApplications.compactMap { app in
+            guard let id = app.bundleIdentifier, let family = browsers[id], !app.isTerminated else { return nil }
+            return (app.processIdentifier, id, app.localizedName ?? id, family)
+        }
+    }
+
+    /// Asks macOS for each open browser that hasn't been asked yet, one question at a time, then reports the names of
+    /// those it isn't allowed for (main thread). For Settings, when the setting is turned on or shown.
+    static func askOpenBrowsers(_ done: @escaping (_ denied: [String]) -> Void) {
+        let open = runningBrowsers()
+        DispatchQueue.global(qos: .userInitiated).async {
+            var denied = [String]()
+            for browser in open {
+                var answer = consent(browser.id, ask: false)
+                if answer == .notAsked { answer = consent(browser.id, ask: true) }
+                if answer == .denied { denied.append(browser.name) }
+            }
+            DispatchQueue.main.async { done(denied) }
+        }
+    }
+
+    /// An AppleScript string literal.
+    static func quoted(_ text: String) -> String {
+        "\"" + text.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
+    }
+
+    /// Every running browser's background tabs, read side by side in the background; `done` on the main thread. A
+    /// browser Riffle isn't allowed to reach yet, or that takes over two seconds, adds none.
+    static func fetch(_ done: @escaping ([BrowserTab]) -> Void) {
+        let running = runningBrowsers().map { ($0.pid, $0.id, $0.family) }
+        guard !running.isEmpty else { return done([]) }
+        let group = DispatchGroup()
+        let lock = NSLock()
+        var tabs = [BrowserTab]()
+        for (pid, id, family) in running {
+            group.enter()
+            DispatchQueue.global(qos: .userInitiated).async {
+                let found = consent(id, ask: false) == .allowed
+                    ? run(listScript(bundleID: id, family: family)).map { parse($0, pid: pid, bundleID: id) } ?? [] : []
+                lock.lock()
+                tabs += found
+                lock.unlock()
+                group.leave()
+            }
+        }
+        group.notify(queue: .main) { done(tabs) }
+    }
+
+    static func select(_ tab: BrowserTab) {
+        guard let family = browsers[tab.bundleID] else { return }
+        DispatchQueue.global(qos: .userInteractive).async { _ = run(selectScript(tab, family: family)) }
+    }
+
+    /// Runs a script with osascript, giving up after `timeout`. Its output, or nil when it failed or ran out of time. The
+    /// output is read as it comes, so a long list of tabs can't fill the pipe and stall the script.
+    private static func run(_ script: String, timeout: TimeInterval = 2) -> String? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        process.arguments = ["-e", script]
+        let output = Pipe()
+        process.standardOutput = output
+        process.standardError = FileHandle.nullDevice
+        let finished = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in finished.signal() }
+        do { try process.run() } catch { return nil }
+        var data = Data()
+        let read = DispatchSemaphore(value: 0)
+        DispatchQueue.global(qos: .userInitiated).async {
+            data = output.fileHandleForReading.readDataToEndOfFile()
+            read.signal()
+        }
+        let deadline = DispatchTime.now() + timeout
+        guard finished.wait(timeout: deadline) == .success else {
+            process.terminate()
+            Log.warn("browser tabs: a browser took too long to answer")
+            return nil
+        }
+        // The script has ended: its output ends with it.
+        guard read.wait(timeout: .now() + 0.5) == .success, process.terminationStatus == 0 else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+}
+
+/// The setting, with the browsers macOS hasn't let Riffle reach. macOS is asked here, while Settings is in front: when it
+/// is turned on, and each time it's shown on (a browser opened since gets its question then).
+struct BrowserTabsSetting: View {
+    @ObservedObject private var prefs = Prefs.shared
+    @State private var denied: [String] = []
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle(BrowserTabText.title, isOn: $prefs.searchBrowserTabs)
+            Text(BrowserTabText.caption).font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if prefs.searchBrowserTabs, !denied.isEmpty {
+                Text(BrowserTabText.notAllowed(ListFormatter.localizedString(byJoining: denied)))
+                    .font(.caption).foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(BrowserTabText.openAutomation) {
+                    NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!)
+                }
+                .controlSize(.small)
+            }
+        }
+        .onAppear(perform: ask)
+        .onChange(of: prefs.searchBrowserTabs) { _, _ in ask() }
+    }
+
+    private func ask() {
+        guard prefs.searchBrowserTabs else { return denied = [] }
+        BrowserTabs.askOpenBrowsers { denied = $0 }
+    }
+}

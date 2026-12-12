@@ -84,11 +84,12 @@ final class TrackedWindow {
     }
 }
 
-/// An immutable row of one switcher session: a window, or an app without windows.
+/// An immutable row of one switcher session: a window, an app without windows, or (in search) a browser tab.
 struct SwitcherItem {
     enum Kind: Equatable {
         case window(CGWindowID)
         case app(pid_t)
+        case tab(BrowserTab.Ref)
     }
 
     let kind: Kind
@@ -109,17 +110,39 @@ struct SwitcherItem {
     var appNameMatches: [Int] = []
     /// Bundle path, to match the app's Dock badge.
     var bundlePath: String? = nil
+    /// A tab's address.
+    var url: String? = nil
 
     var id: String {
         switch kind {
         case .window(let wid): return "w\(wid)"
         case .app(let pid): return "a\(pid)"
+        case .tab(let ref): return "t\(ref.pid)-\(ref.window)-\(ref.index)"
         }
     }
 
     var wid: CGWindowID? {
         if case .window(let wid) = kind { return wid }
         return nil
+    }
+
+    var isTab: Bool {
+        if case .tab = kind { return true }
+        return false
+    }
+
+    /// A row for a browser's tab: the browser's icon and name, the tab's title.
+    static func tab(_ tab: BrowserTab) -> SwitcherItem {
+        let app = NSRunningApplication(processIdentifier: tab.ref.pid)
+        let icon = app?.icon ?? AppLookup.icon(tab.bundleID)
+        return SwitcherItem(kind: .tab(tab.ref), pid: tab.ref.pid, appName: app?.localizedName ?? AppLookup.name(tab.bundleID),
+                            title: tab.title, icon: icon, isMinimized: false, isHidden: false, isFullscreen: false,
+                            otherSpaceIndex: nil, frame: .zero, bundleID: tab.bundleID, url: tab.url)
+    }
+
+    var browserTab: BrowserTab? {
+        guard case .tab(let ref) = kind, let bundleID else { return nil }
+        return BrowserTab(ref: ref, bundleID: bundleID, title: title, url: url ?? "")
     }
 
     var isWindowless: Bool {

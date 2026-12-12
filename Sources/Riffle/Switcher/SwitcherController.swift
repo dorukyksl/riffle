@@ -25,6 +25,14 @@ final class SwitcherSession {
     var holdReleased = false
     /// The active app and the app under the pointer as they were when it began: its list keeps showing theirs.
     var anchor: WindowFilter.Anchor?
+    /// Browser tabs, for search only (Settings → General → Find browser tabs in search): read once something is typed.
+    var tabs: [SwitcherItem] = []
+    var tabsRequested = false
+
+    /// What a search looks through: the rows, and the tabs once something has been typed.
+    func searchPool(for query: String) -> [SwitcherItem] { allItems + tabs(for: query) }
+
+    func tabs(for query: String) -> [SwitcherItem] { query.trimmingCharacters(in: .whitespaces).isEmpty ? [] : tabs }
 
     init(profile: ShortcutProfile, hold: CarbonModifiers, items: [SwitcherItem], screen: NSScreen, searching: Bool, sticky: Bool) {
         self.profile = profile
@@ -199,6 +207,18 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         WindowStore.shared.refreshForSummon()
     }
 
+    /// Reads the browsers' tabs the first time a session's search has something typed (not at every ⌥ Tab), and folds
+    /// them into the results when they arrive.
+    private func fetchTabsIfNeeded(_ session: SwitcherSession) {
+        guard Prefs.shared.searchBrowserTabs, !session.tabsRequested else { return }
+        session.tabsRequested = true
+        BrowserTabs.fetch { [weak self, weak session] tabs in
+            guard let self, let session, self.session === session, !tabs.isEmpty else { return }
+            session.tabs = tabs.map(SwitcherItem.tab)
+            if session.isSearching, !session.query.trimmingCharacters(in: .whitespaces).isEmpty { self.setQuery(session.query) }
+        }
+    }
+
     /// The same cards on every other display, when Settings asks for it; none otherwise.
     private func presentMirrors(_ session: SwitcherSession, around screen: NSScreen) {
         let others = Prefs.shared.screen == .everyScreen ? NSScreen.screens.filter { $0.frame != screen.frame } : []
@@ -350,6 +370,9 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             WindowStore.shared.markActivated(pid: pid)
             orderOutIfIdle()
             WindowActions.activate(pid: pid, bundleURL: WindowStore.shared.apps[pid]?.bundleURL)
+        case .tab:
+            orderOutIfIdle()
+            if let tab = item.browserTab { BrowserTabs.select(tab) }
         }
     }
 
@@ -522,7 +545,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     private func setQuery(_ query: String) {
         guard let session else { return }
         session.query = query
-        session.items = FuzzySearch.rank(session.allItems, query: query)
+        if !query.trimmingCharacters(in: .whitespaces).isEmpty { fetchTabsIfNeeded(session) }
+        session.items = FuzzySearch.rank(session.searchPool(for: query), query: query)
         session.selectedIndex = 0
         ui.reload(items: session.items, selected: 0, searching: true, query: query, screen: session.screen, total: session.allItems.count)
         reloadMirrors(session)
@@ -535,6 +559,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
 
     private func perform(_ action: SwitcherAction) {
         guard let item = session?.selectedItem else { return }
+        // A tab has no window of its own to close or minimize, and quitting the browser isn't what was searched for.
+        guard !item.isTab else { return NSSound.beep() }
         Log.info("action \(action) → \(Log.app(item.bundleID, pid: item.pid))\(item.wid.map { " #\($0)" } ?? " (no window)")")
         if let wid = item.wid, let own = WindowStore.shared.ownWindow(wid) {
             switch action {
@@ -581,7 +607,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         var all = session.allItems.compactMap { freshByID[$0.id] }
         let known = Set(all.map(\.id))
         all += fresh.filter { !known.contains($0.id) }
-        let shown = session.isSearching ? FuzzySearch.rank(all, query: session.query) : all
+        let shown = session.isSearching ? FuzzySearch.rank(all + session.tabs(for: session.query), query: session.query) : all
         let selectedID = session.selectedItem?.id
         let selected = selectedID.flatMap { id in shown.firstIndex { $0.id == id } } ?? min(session.selectedIndex, max(shown.count - 1, 0))
         return Rows(all: all, shown: shown, selected: selected)

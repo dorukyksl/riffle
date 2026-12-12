@@ -573,6 +573,7 @@ final class TileView: NSView {
     private func buildBadges() {
         var specs = [(String?, String?, String)]()
         if item.isWindowless { specs.append(("moon.zzz.fill", nil, L.t("Açık pencere yok", "No open windows"))) }
+        if item.isTab { specs.append(("globe", nil, TitleFormat.tabWord)) }
         if item.isMinimized { specs.append(("dock.arrow.down.rectangle", nil, L.t("Küçültülmüş", "Minimized"))) }
         if item.isHidden { specs.append(("eye.slash.fill", nil, L.t("Gizli uygulama", "Hidden app"))) }
         if item.isFullscreen { specs.append(("arrow.up.left.and.arrow.down.right", nil, L.t("Tam ekran", "Full screen"))) }
@@ -787,7 +788,8 @@ final class TileView: NSView {
     // MARK: - Hover buttons (deck)
 
     func showCardButtons(_ show: Bool) {
-        guard style == .deck else { return }
+        // A tab has no window of its own to close or minimize, and quitting the browser isn't what was searched for.
+        guard style == .deck, !item.isTab else { return }
         if show, cardButtons == nil {
             // Quitting the app first, then closing this window, then minimize and full screen. An app without windows
             // can only be quit.

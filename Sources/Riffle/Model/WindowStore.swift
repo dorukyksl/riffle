@@ -964,6 +964,8 @@ final class WindowStore {
                 return own.first { $0.cgWindowID == wid }.flatMap(makeItem(own:))
             case .app(let pid):
                 return apps[pid].map(makeItem(app:))
+            case .tab:
+                return nil
             }
         }
     }

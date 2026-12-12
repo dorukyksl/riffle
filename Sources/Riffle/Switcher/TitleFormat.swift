@@ -49,6 +49,7 @@ enum TitleFormat {
     /// has no windows. Nil when the label already says it all.
     static func listDetail(of item: SwitcherItem, showing content: TitleContent = Prefs.shared.titleContent) -> Label? {
         if item.isWindowless { return Label(text: L.t("Açık pencere yok", "No open windows"), matches: []) }
+        if let tab = item.browserTab { return Label(text: item.appName + " · " + tab.host, matches: item.appNameMatches) }
         guard !item.title.isEmpty else { return nil }
         switch content {
         case .windowTitle: return Label(text: item.appName, matches: item.appNameMatches)
@@ -67,6 +68,9 @@ enum TitleFormat {
         }
     }
 
+    /// A browser tab, as a badge and VoiceOver say it.
+    static var tabWord: String { L.t("Tarayıcı sekmesi", "Browser tab") }
+
     /// What VoiceOver reads for a row: its label first, as the card shows it, then what the label leaves out (the app's
     /// name or the window's title), then its state ("Inbox, Mail, minimized, Dock badge: 3").
     static func spokenDescription(of item: SwitcherItem, showing content: TitleContent = Prefs.shared.titleContent,
@@ -77,6 +81,7 @@ enum TitleFormat {
         } else {
             parts = content == .windowTitle ? [item.title, item.appName] : [item.appName, item.title]
         }
+        if item.isTab { parts.append(tabWord) }
         if item.isMinimized { parts.append(L.t("Küçültülmüş", "Minimized")) }
         if item.isHidden { parts.append(L.t("Gizli", "Hidden")) }
         if item.isFullscreen { parts.append(L.t("Tam ekran", "Full screen")) }

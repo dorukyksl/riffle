@@ -272,6 +272,8 @@ private struct GeneralSettings: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .settingsAnchor(SettingsAnchor.swipe)
+                BrowserTabsSetting()
+                    .settingsAnchor(SettingsAnchor.browserTabs)
             } header: {
                 Text(L.t("Etkileşim", "Interaction"))
             }

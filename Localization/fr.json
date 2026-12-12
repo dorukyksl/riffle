@@ -309,5 +309,10 @@
   "Three fingers": "Trois doigts",
   "Four fingers": "Quatre doigts",
   "Swipe sideways with that many fingers to open the switcher, keep swiping to move the selection, and lift your fingers to switch. Turn off the same swipe in System Settings → Trackpad → More Gestures, or macOS will switch desktops too.": "Balayez sur le côté avec ce nombre de doigts pour ouvrir le sélecteur, continuez pour déplacer la sélection et levez les doigts pour basculer. Désactivez le même geste dans Réglages Système → Trackpad → Autres gestes, sinon macOS changera aussi de bureau.",
-  "Off": "Désactivé"
+  "Off": "Désactivé",
+  "Find browser tabs in search": "Trouver les onglets du navigateur dans la recherche",
+  "Browser tab": "Onglet du navigateur",
+  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Les onglets en arrière-plan de Safari, Chrome, Edge, Brave et Vivaldi apparaissent dans la recherche ; en choisir un l’amène au premier plan. Seuls les titres et les adresses des onglets sont lus, sur ce Mac. macOS demande une fois par navigateur.",
+  "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Non autorisé pour %1$@. Active-le sous Riffle dans Réglages Système → Confidentialité et sécurité → Automatisation.",
+  "Open Automation Settings": "Ouvrir les réglages d’automatisation"
 }
