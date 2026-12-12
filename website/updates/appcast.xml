@@ -6,19 +6,31 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Riffle</title>
         <item>
-            <title>1.0.3</title>
-            <pubDate>Fri, 30 Oct 2026 20:17:26 +0100</pubDate>
+            <title>1.1.0</title>
+            <pubDate>Sat, 12 Dec 2026 21:39:53 +0100</pubDate>
             <link>https://appriffle.com/</link>
-            <sparkle:version>202610302014</sparkle:version>
-            <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
+            <sparkle:version>202612122138</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[- After an app quit, the next app to open could show up in the switcher with the old app's name and icon until Riffle restarted. Each app now shows up as itself.
+            <description sparkle:format="markdown"><![CDATA[- Swipe sideways with three or four fingers on the trackpad to open Riffle, keep swiping to move along, and lift your fingers to switch. Turn it on in Settings → General.
+- Search can find your browser tabs too: background tabs of Safari, Chrome, Edge, Brave and Vivaldi, by title or address. Picking one brings that tab forward. Turn it on in Settings → General; macOS asks once for each browser.
+- Give any app a shortcut of its own (Settings → Shortcuts). It opens the app, brings it forward, or steps through its windows if it's already in front.
+- With the switcher open, the key above Tab narrows it to the selected app's windows.
+- Only the preview: cycle with no panel at all, just the selected window where it lives and its name at the bottom of the screen (Settings → Appearance).
+- The switcher can show on every display at once.
+- Two new sizes, extra small and extra large.
+- Scroll on the cards to move the selection, and middle-click a card to close its window.
+- A shortcut can list only the windows on other desktops, and an exception can hide windows whose title lacks a word.
+- The pointer can follow a switch only when the window is on another display.
+- riffle:// links open the switcher, search or Settings, or pause Riffle, for use from Shortcuts, Raycast or a script.
+- Ready for macOS 27.3: Riffle names the Privacy & Security panes the way System Settings does, shows how to add it by hand where macOS no longer asks, and tells you when it can reach only some apps.
+- Settings files exported from an earlier version import again.
 ]]></description>
-            <enclosure url="https://appriffle.com/updates/Riffle-1.0.3-202610302014.dmg" length="5849474" type="application/octet-stream" sparkle:edSignature="7M+JFHQQuv8K1PKR6Yw7sv+/7SOHO6EIQw08syrUzGsC9PN8xAXiTDmMkEeM8FpBYmCndjYl10RrL569fWBABQ=="/>
+            <enclosure url="https://appriffle.com/updates/Riffle-1.1.0-202612122138.dmg" length="6143519" type="application/octet-stream" sparkle:edSignature="Omu9BlBbsElay7girYF/T+acySzpYnhtJ+fYllyUTvz7sqg45dhSbV3tEDCdKLAUmRwPvh6wg4CBX2rQm6XjDQ=="/>
         </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: oNbylToL7ZwPp2GL+F/rvxRjR229LdV52rR+YWDMdoQ7t1ddPlYgnMhTX2tNCoPa0y/jXQOq8oVSYivaJhlNCg==
-length: 1309
+edSignature: iFu+R9uSWaZTCbcnB4nIdYMtrX93PTYdikWx+CAX33ZwlLPN72k+oPWL6Zc0h3z4ItE4yBwcdjIsSMcuktmaBQ==
+length: 2711
 -->
