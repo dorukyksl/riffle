@@ -172,8 +172,10 @@ enum BrowserTabs {
         for (pid, id, family) in running {
             group.enter()
             DispatchQueue.global(qos: .userInitiated).async {
-                let found = consent(id, ask: false) == .allowed
-                    ? run(listScript(bundleID: id, family: family)).map { parse($0, pid: pid, bundleID: id) } ?? [] : []
+                let allowed = consent(id, ask: false)
+                if allowed != .allowed { Log.info("browser tabs: \(id) skipped, Automation is \(allowed.map { "\($0)" } ?? "unknown")") }
+                let found = allowed == .allowed
+                    ? run(listScript(bundleID: id, family: family), for: id).map { parse($0, pid: pid, bundleID: id) } ?? [] : []
                 lock.lock()
                 tabs += found
                 lock.unlock()
@@ -185,12 +187,13 @@ enum BrowserTabs {
 
     static func select(_ tab: BrowserTab) {
         guard let family = browsers[tab.bundleID] else { return }
-        DispatchQueue.global(qos: .userInteractive).async { _ = run(selectScript(tab, family: family)) }
+        DispatchQueue.global(qos: .userInteractive).async { _ = run(selectScript(tab, family: family), for: tab.bundleID) }
     }
 
     /// Runs a script with osascript, giving up after `timeout`. Its output, or nil when it failed or ran out of time. The
-    /// output is read as it comes, so a long list of tabs can't fill the pipe and stall the script.
-    private static func run(_ script: String, timeout: TimeInterval = 2) -> String? {
+    /// output is read as it comes, so a long list of tabs can't fill the pipe and stall the script. A failure is logged
+    /// with the browser's bundle identifier and osascript's status only, never a title or an address.
+    private static func run(_ script: String, for bundleID: String, timeout: TimeInterval = 2) -> String? {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
         process.arguments = ["-e", script]
@@ -209,11 +212,14 @@ enum BrowserTabs {
         let deadline = DispatchTime.now() + timeout
         guard finished.wait(timeout: deadline) == .success else {
             process.terminate()
-            Log.warn("browser tabs: a browser took too long to answer")
+            Log.warn("browser tabs: \(bundleID) took over \(Int(timeout)) s to answer")
             return nil
         }
         // The script has ended: its output ends with it.
-        guard read.wait(timeout: .now() + 0.5) == .success, process.terminationStatus == 0 else { return nil }
+        guard read.wait(timeout: .now() + 0.5) == .success, process.terminationStatus == 0 else {
+            Log.warn("browser tabs: \(bundleID) answered with osascript status \(process.terminationStatus)")
+            return nil
+        }
         return String(data: data, encoding: .utf8)
     }
 }

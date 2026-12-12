@@ -13,9 +13,10 @@ enum PreviewOnlyText {
 }
 
 enum PreviewOnly {
-    /// Whether a session shows the chip and the in-place preview instead of the panel. Search always gets the panel.
-    static func isOn(previewOnly: Bool, preview: Bool, searching: Bool) -> Bool {
-        previewOnly && preview && !searching
+    /// Whether a session shows the chip and the in-place preview instead of the panel: only while its keys or fingers
+    /// are held. Search, and a switcher nobody holds (menu bar, link, stays open once let go), always get the panel.
+    static func isOn(previewOnly: Bool, preview: Bool, searching: Bool, held: Bool) -> Bool {
+        previewOnly && preview && !searching && held
     }
 
     /// The chip's second line: the app, what state the window is in, and the place in the list ("Mail · Minimized · 3 / 8").

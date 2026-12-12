@@ -620,12 +620,14 @@ final class BrowserTabTests: XCTestCase {
 
 /// "Only the preview": when the panel stands aside, and what the chip that replaces it says.
 final class PreviewOnlyTests: XCTestCase {
-    func testOnlyWithThePreviewOnAndNeverInSearch() {
-        XCTAssertTrue(PreviewOnly.isOn(previewOnly: true, preview: true, searching: false))
-        XCTAssertFalse(PreviewOnly.isOn(previewOnly: true, preview: true, searching: true))
+    func testOnlyWhileHeldWithThePreviewOnAndNeverInSearch() {
+        XCTAssertTrue(PreviewOnly.isOn(previewOnly: true, preview: true, searching: false, held: true))
+        XCTAssertFalse(PreviewOnly.isOn(previewOnly: true, preview: true, searching: true, held: true))
+        // Nobody holding it (menu bar, riffle://show, a shortcut that stays open): the panel, or nothing could be clicked.
+        XCTAssertFalse(PreviewOnly.isOn(previewOnly: true, preview: true, searching: false, held: false))
         // The setting is a refinement of the in-place preview: without it, the panel shows.
-        XCTAssertFalse(PreviewOnly.isOn(previewOnly: true, preview: false, searching: false))
-        XCTAssertFalse(PreviewOnly.isOn(previewOnly: false, preview: true, searching: false))
+        XCTAssertFalse(PreviewOnly.isOn(previewOnly: true, preview: false, searching: false, held: true))
+        XCTAssertFalse(PreviewOnly.isOn(previewOnly: false, preview: true, searching: false, held: true))
     }
 
     private func item(_ kind: SwitcherItem.Kind, title: String, minimized: Bool = false, space: Int? = nil) -> SwitcherItem {

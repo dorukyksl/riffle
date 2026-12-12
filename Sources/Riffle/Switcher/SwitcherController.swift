@@ -25,6 +25,12 @@ final class SwitcherSession {
     var holdReleased = false
     /// The active app and the app under the pointer as they were when it began: its list keeps showing theirs.
     var anchor: WindowFilter.Anchor?
+    /// What is holding the switcher open right now: the shortcut's keys, fingers on the trackpad, or nothing (the menu
+    /// bar, a link, a shortcut that stays open once let go). "Only the preview" applies only while something is held: a
+    /// session nobody holds needs the panel, to be clicked or typed into.
+    enum Held { case keys, fingers, nothing }
+    var held: Held = .keys
+
     /// Browser tabs, for search only (Settings → General → Find browser tabs in search): read once something is typed.
     var tabs: [SwitcherItem] = []
     var tabsRequested = false
@@ -120,7 +126,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     /// can't open (no display, Mission Control).
     func swipeBegan(reverse: Bool) -> Bool {
         guard let profile = Prefs.shared.profiles.first(where: \.isEnabled) ?? Prefs.shared.profiles.first else { return false }
-        begin(profile, hold: profile.holdModifiers, reverse: reverse, sticky: true)
+        begin(profile, hold: profile.holdModifiers, reverse: reverse, sticky: true, held: .fingers)
         return session != nil
     }
 
@@ -130,7 +136,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
 
     /// The fingers lifted: switch, unless the switcher was turned into a search meanwhile.
     func swipeEnded() {
-        guard let session, !session.isSearching else { return }
+        guard let session else { return }
+        guard !session.isSearching else { return session.held = .nothing }
         commit()
     }
 
@@ -144,7 +151,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
 
     /// `app`: list the windows of this app as the active one (see `drilledApp`).
     func begin(_ profile: ShortcutProfile, hold: CarbonModifiers, reverse: Bool, sticky: Bool = false, searching: Bool = false,
-               app: pid_t? = nil) {
+               app: pid_t? = nil, held: SwitcherSession.Held? = nil) {
         // No display at all for a moment (lid closing, a display waking up): nothing to show the switcher on.
         guard WindowStore.shared.isStarted, !NSScreen.screens.isEmpty else {
             if session != nil { endSession(keepPanel: false) }
@@ -166,6 +173,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         let session = SwitcherSession(profile: profile, hold: hold, items: items, screen: screen,
                                       searching: searching || profile.startInSearch, sticky: sticky)
         session.anchor = anchor
+        session.held = held ?? (sticky ? .nothing : .keys)
         session.selectedIndex = initialIndex(items, order: profile.order, reverse: reverse)
         self.session = session
         // The shortcut's own style, if it has one, before anything in this session reads the style.
@@ -177,6 +185,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         // people who mostly tap.
         if !ModifierMonitor.shared.isHolding(session.hold, since: session.startedAt) {
             ModifierMonitor.shared.stopPolling()
+            if session.held == .keys { session.held = .nothing }
             switch holdReleased(session) {
             case .switchToSelection:
                 commit()
@@ -265,7 +274,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     }
 
     private func showsOnlyPreview(_ session: SwitcherSession) -> Bool {
-        PreviewOnly.isOn(previewOnly: Prefs.shared.previewOnly, preview: Prefs.shared.previewSelectedWindow, searching: session.isSearching)
+        PreviewOnly.isOn(previewOnly: Prefs.shared.previewOnly, preview: Prefs.shared.previewSelectedWindow, searching: session.isSearching,
+                         held: session.held != .nothing)
     }
 
     private func reveal() {
@@ -275,6 +285,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             updatePreview()
             return
         }
+        // From the chip to the panel (let go, or search): the other displays' copies were left out until now.
+        if showsOnlyPreview, let session, activeMirrors.isEmpty { presentMirrors(session, around: session.screen) }
         showsOnlyPreview = false
         chip.hide()
         // The panel decides what animates: Reduce Motion stops movement there, not fades.
@@ -429,15 +441,17 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         }
         guard !ModifierMonitor.shared.isHolding(session.hold, since: session.startedAt) else { return }
         ModifierMonitor.shared.stopPolling()
+        if session.held == .keys { session.held = .nothing }
         switch holdReleased(session) {
         case .none:
-            break
+            // Still open with nothing held: "only the preview" hands over to the panel.
+            if showsOnlyPreview, session.held == .nothing { reveal() }
         case .switchToSelection:
             commit()
         case .stayOpen:
-            // Let go before the panel faded in: it shows now, and stays.
+            // Let go before the panel faded in (or while only the preview showed): the panel shows now, and stays.
             session.revealWork?.cancel()
-            if !ui.isRevealed, !showsOnlyPreview { reveal() }
+            if !ui.isRevealed { reveal() }
         case .startSearching:
             enterSearch()
         }

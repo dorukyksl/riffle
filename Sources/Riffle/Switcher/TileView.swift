@@ -757,6 +757,8 @@ final class TileView: NSView {
                     return label
                 }()
                 caption.stringValue = text
+                // A tab's address is what tells it apart; that an app has no windows is a quieter aside.
+                caption.textColor = item.isTab ? .secondaryLabelColor : .tertiaryLabelColor
                 caption.frame = CGRect(x: plate.minX + 8, y: placeholderLayer.frame.maxY + 6, width: plate.width - 16, height: 15)
             }
             placeCardButtons()
