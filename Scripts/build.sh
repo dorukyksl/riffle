@@ -100,6 +100,10 @@ cat > "$OUT/Contents/Info.plist" <<PLIST
     <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>CFBundleURLTypes</key><array><dict>
+        <key>CFBundleURLName</key><string>$BUNDLE_ID</string>
+        <key>CFBundleURLSchemes</key><array><string>riffle</string></array>
+    </dict></array>
     <key>NSHumanReadableCopyright</key><string>© 2026 Riffle. Free software under the GNU GPL, version 3.</string>
     <key>SUFeedURL</key><string>$FEED_URL</string>
     <key>SUPublicEDKey</key><string>$UPDATE_KEY</string>

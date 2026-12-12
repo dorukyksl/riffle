@@ -388,3 +388,36 @@ final class ExtraSizeTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(SwitcherSize.self, from: Data("\"extraSmall\"".utf8)), .extraSmall)
     }
 }
+
+/// `riffle://` links: what each asks for, and that anything else is turned away.
+final class URLCommandTests: XCTestCase {
+    private func command(_ text: String) -> URLCommand? { URL(string: text).flatMap(URLCommand.init) }
+
+    func testCommands() {
+        XCTAssertEqual(command("riffle://show"), .show(shortcut: nil))
+        XCTAssertEqual(command("riffle://show?shortcut=2"), .show(shortcut: 2))
+        XCTAssertEqual(command("riffle://search"), .search(shortcut: nil))
+        XCTAssertEqual(command("riffle://search?shortcut=3"), .search(shortcut: 3))
+        XCTAssertEqual(command("riffle://settings"), .settings)
+        XCTAssertEqual(command("riffle://pause"), .pause)
+        XCTAssertEqual(command("riffle://resume"), .resume)
+        XCTAssertEqual(command("riffle://toggle-pause"), .togglePause)
+    }
+
+    func testCaseAndFormDontMatter() {
+        XCTAssertEqual(command("RIFFLE://Show"), .show(shortcut: nil))
+        XCTAssertEqual(command("riffle:show"), .show(shortcut: nil))
+        XCTAssertEqual(command("riffle://show/"), .show(shortcut: nil))
+    }
+
+    func testAShortcutNumberMustBeOneOrMore() {
+        XCTAssertEqual(command("riffle://show?shortcut=0"), .show(shortcut: nil))
+        XCTAssertEqual(command("riffle://show?shortcut=x"), .show(shortcut: nil))
+    }
+
+    func testOtherLinksAreTurnedAway() {
+        XCTAssertNil(command("riffle://quit"))
+        XCTAssertNil(command("riffle://"))
+        XCTAssertNil(command("https://appriffle.com/show"))
+    }
+}

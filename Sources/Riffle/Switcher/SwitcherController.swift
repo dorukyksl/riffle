@@ -84,8 +84,10 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     }
 
     /// Opens a switcher that stays up until a choice is made (menu bar, or a search-first shortcut).
-    func showSticky(searching: Bool = false) {
-        guard let profile = Prefs.shared.profiles.first else { return }
+    /// `shortcut`: which shortcut's windows, counted from 1 among those in Settings (the first when nil or out of range).
+    func showSticky(searching: Bool = false, shortcut: Int? = nil) {
+        let profiles = Prefs.shared.profiles
+        guard let profile = shortcut.flatMap({ profiles[safe: $0 - 1] }) ?? profiles.first else { return }
         begin(profile, hold: profile.holdModifiers, reverse: false, sticky: true, searching: searching)
     }
 

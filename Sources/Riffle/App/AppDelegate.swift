@@ -118,6 +118,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         if nativeCommandTab.ownsCommandTab { restoreNativeCommandTab() }
     }
 
+    /// `riffle://` links (`URLCommand`).
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls {
+            guard let command = URLCommand(url) else {
+                Log.warn("ignored a link Riffle doesn't know")
+                continue
+            }
+            Log.info("link: \(command)")
+            DispatchQueue.main.async { self.run(command) }
+        }
+    }
+
+    private func run(_ command: URLCommand) {
+        switch command {
+        case .show(let shortcut), .search(let shortcut):
+            guard canSwitch else { return OnboardingWindow.shared.show() }
+            if case .search = command {
+                SwitcherController.shared.showSticky(searching: true, shortcut: shortcut)
+            } else {
+                SwitcherController.shared.showSticky(shortcut: shortcut)
+            }
+        case .settings: openSettings()
+        case .pause: Prefs.shared.shortcutsPaused = true
+        case .resume: Prefs.shared.shortcutsPaused = false
+        case .togglePause: Prefs.shared.shortcutsPaused.toggle()
+        }
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         openSettings()
         return false
