@@ -111,3 +111,44 @@ final class WelcomeWindowTests: XCTestCase {
         XCTAssertFalse(OnboardingWindow.isDone(accessibility: false, screenRecording: true, withoutPreviews: true))
     }
 }
+
+/// macOS 27.3 can limit Accessibility to chosen apps: the others answer "API disabled". Raised only when that's most of
+/// what a few apps said, so one odd app, or busy ones, can't raise it.
+final class AccessReachTests: XCTestCase {
+    func testNothingHeardIsNotLimited() {
+        XCTAssertFalse(AccessReach.isLimited([]))
+        XCTAssertFalse(AccessReach.isLimited([.cannotComplete, .cannotComplete]))
+    }
+
+    func testEveryAppAnsweringIsNotLimited() {
+        XCTAssertFalse(AccessReach.isLimited([.success, .success, .attributeUnsupported]))
+    }
+
+    func testOneOddAppIsNotEnough() {
+        XCTAssertFalse(AccessReach.isLimited([.apiDisabled]))
+        XCTAssertFalse(AccessReach.isLimited([.apiDisabled, .success, .success]))
+    }
+
+    func testMostAppsDisabledIsLimited() {
+        XCTAssertTrue(AccessReach.isLimited([.apiDisabled, .apiDisabled, .success]))
+        XCTAssertTrue(AccessReach.isLimited([.apiDisabled, .apiDisabled, .apiDisabled, .success, .success]))
+    }
+
+    func testAMinorityDisabledIsNotLimited() {
+        XCTAssertFalse(AccessReach.isLimited([.apiDisabled, .apiDisabled, .success, .success, .success]))
+    }
+
+    func testBusyAppsDontCount() {
+        XCTAssertTrue(AccessReach.isLimited([.apiDisabled, .apiDisabled, .cannotComplete, .cannotComplete, .cannotComplete]))
+    }
+}
+
+/// The panes' names come from System Settings itself; whatever it says, a row never gets an empty title.
+final class SettingsPaneTests: XCTestCase {
+    func testNamesAreNeverEmpty() {
+        XCTAssertFalse(PermissionText.controlPane.isEmpty)
+        XCTAssertFalse(PermissionText.screenPane.isEmpty)
+        if let name = SettingsPane.control.name { XCTAssertFalse(name.isEmpty) }
+        if let name = SettingsPane.screen.name { XCTAssertFalse(name.isEmpty) }
+    }
+}

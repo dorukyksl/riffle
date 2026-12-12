@@ -285,5 +285,10 @@
   "Close window": "Tutup jendela",
   "Minimize": "Minikan",
   "Restore": "Pulihkan",
-  "Exit full screen": "Keluar dari layar penuh"
+  "Exit full screen": "Keluar dari layar penuh",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "Jika Riffle tidak ada di daftar, tekan + di bawahnya, pilih Riffle dari Aplikasi, lalu nyalakan.",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Izinkan untuk semua app, bukan hanya yang dipilih: Riffle harus menjangkau setiap jendela.",
+  "Allow it for all apps in System Settings": "Izinkan untuk semua app di Pengaturan Sistem",
+  "Riffle Reaches Only Some Apps": "Riffle Hanya Menjangkau Sebagian App",
+  "Show Riffle in Finder": "Tampilkan Riffle di Finder"
 }

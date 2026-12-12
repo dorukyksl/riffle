@@ -285,5 +285,10 @@
   "Close window": "Sluit venster",
   "Minimize": "Minimaliseer",
   "Restore": "Herstel",
-  "Exit full screen": "Schakel schermvullende weergave uit"
+  "Exit full screen": "Schakel schermvullende weergave uit",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "Staat Riffle niet in de lijst, klik dan op + eronder, kies Riffle in Apps en zet het aan.",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Sta het toe voor alle apps, niet alleen voor gekozen apps: Riffle moet elk venster kunnen bereiken.",
+  "Allow it for all apps in System Settings": "Sta het toe voor alle apps in Systeeminstellingen",
+  "Riffle Reaches Only Some Apps": "Riffle bereikt maar een paar apps",
+  "Show Riffle in Finder": "Toon Riffle in Finder"
 }

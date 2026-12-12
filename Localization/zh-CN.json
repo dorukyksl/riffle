@@ -285,5 +285,10 @@
   "Close window": "关闭窗口",
   "Minimize": "最小化",
   "Restore": "恢复",
-  "Exit full screen": "退出全屏幕"
+  "Exit full screen": "退出全屏幕",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "如果列表中没有 Riffle，请点按列表下方的“+”，从“应用程序”中选择 Riffle 并将其打开。",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "请允许所有 App，而不是仅限所选 App：Riffle 需要访问每一个窗口。",
+  "Allow it for all apps in System Settings": "在“系统设置”中允许所有 App",
+  "Riffle Reaches Only Some Apps": "Riffle 只能访问部分 App",
+  "Show Riffle in Finder": "在访达中显示 Riffle"
 }

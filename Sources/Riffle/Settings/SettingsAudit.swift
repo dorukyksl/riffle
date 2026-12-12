@@ -57,10 +57,10 @@ enum SettingsAudit {
             prefs.previousSettings = nil
         }
 
-        // The welcome window and Settings → Permissions with Accessibility but no Screen Recording, and once Screen
-        // Recording was given meanwhile (whatever this Mac has).
+        // The welcome window and Settings → Permissions with neither permission (with the way to add Riffle by hand), with
+        // Accessibility but no Screen Recording, and once Screen Recording was given meanwhile (whatever this Mac has).
         let states: [(String, (accessibility: Bool, screenRecording: Bool, needsRestart: Bool))] = [
-            ("without-previews", (true, false, false)), ("restart", (true, true, true)),
+            ("without-accessibility", (false, false, false)), ("without-previews", (true, false, false)), ("restart", (true, true, true)),
         ]
         for (name, permissions) in states {
             steps.append {

@@ -285,5 +285,10 @@
   "Close window": "סגירת החלון",
   "Minimize": "מזעור",
   "Restore": "שחזור",
-  "Exit full screen": "יציאה ממסך מלא"
+  "Exit full screen": "יציאה ממסך מלא",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "אם Riffle לא מופיע ברשימה, לחצו על + מתחתיה, בחרו ב‑Riffle מתוך ״יישומים״ והפעילו אותו.",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "אפשרו זאת לכל היישומים ולא רק ליישומים נבחרים: Riffle צריך להגיע לכל חלון.",
+  "Allow it for all apps in System Settings": "אפשרו זאת לכל היישומים בהגדרות המערכת",
+  "Riffle Reaches Only Some Apps": "Riffle מגיע רק לחלק מהיישומים",
+  "Show Riffle in Finder": "הצגת Riffle ב‑Finder"
 }

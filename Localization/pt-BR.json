@@ -285,5 +285,10 @@
   "Close window": "Fechar janela",
   "Minimize": "Minimizar",
   "Restore": "Restaurar",
-  "Exit full screen": "Sair da tela cheia"
+  "Exit full screen": "Sair da tela cheia",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "Se o Riffle não estiver na lista, clique em + abaixo dela, escolha o Riffle em Aplicativos e ative-o.",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Permita para todos os apps, não só para alguns: o Riffle precisa alcançar todas as janelas.",
+  "Allow it for all apps in System Settings": "Permita para todos os apps nos Ajustes do Sistema",
+  "Riffle Reaches Only Some Apps": "O Riffle só alcança alguns apps",
+  "Show Riffle in Finder": "Mostrar o Riffle no Finder"
 }

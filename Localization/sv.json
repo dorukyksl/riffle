@@ -285,5 +285,10 @@
   "Close window": "Stäng fönster",
   "Minimize": "Minimera",
   "Restore": "Återställ",
-  "Exit full screen": "Lämna helskärmsläge"
+  "Exit full screen": "Lämna helskärmsläge",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "Om Riffle inte finns i listan klickar du på + under den, väljer Riffle i Program och slår på det.",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Tillåt det för alla appar, inte bara valda: Riffle måste nå varje fönster.",
+  "Allow it for all apps in System Settings": "Tillåt det för alla appar i Systeminställningar",
+  "Riffle Reaches Only Some Apps": "Riffle når bara vissa appar",
+  "Show Riffle in Finder": "Visa Riffle i Finder"
 }

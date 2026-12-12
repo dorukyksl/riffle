@@ -285,5 +285,10 @@
   "Close window": "ปิดหน้าต่าง",
   "Minimize": "ย่อ",
   "Restore": "เลิกย่อ",
-  "Exit full screen": "ออกจากโหมดเต็มหน้าจอ"
+  "Exit full screen": "ออกจากโหมดเต็มหน้าจอ",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "หากไม่มี Riffle ในรายการ ให้กด + ใต้รายการ เลือก Riffle จากแอปพลิเคชัน แล้วเปิดใช้",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "อนุญาตสำหรับทุกแอป ไม่ใช่เฉพาะแอปที่เลือก เพราะ Riffle ต้องเข้าถึงทุกหน้าต่าง",
+  "Allow it for all apps in System Settings": "อนุญาตสำหรับทุกแอปในการตั้งค่าระบบ",
+  "Riffle Reaches Only Some Apps": "Riffle เข้าถึงได้เพียงบางแอป",
+  "Show Riffle in Finder": "แสดง Riffle ใน Finder"
 }

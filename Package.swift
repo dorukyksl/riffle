@@ -10,7 +10,7 @@ let package = Package(
     dependencies: [
         // Updates: checks appriffle.com/updates/appcast.xml, installs what Riffle's key signed. Scripts/build.sh puts
         // the framework in the app.
-        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.0"),
+        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1"),
     ],
     targets: [
         .executableTarget(

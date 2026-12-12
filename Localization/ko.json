@@ -285,5 +285,10 @@
   "Close window": "윈도우 닫기",
   "Minimize": "최소화",
   "Restore": "복원",
-  "Exit full screen": "전체 화면 종료"
+  "Exit full screen": "전체 화면 종료",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "목록에 Riffle이 없으면 목록 아래의 +를 누르고 응용 프로그램에서 Riffle을 선택한 다음 켜세요.",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "선택한 앱만이 아니라 모든 앱에 허용하세요. Riffle은 모든 윈도우에 접근해야 합니다.",
+  "Allow it for all apps in System Settings": "시스템 설정에서 모든 앱에 허용하세요",
+  "Riffle Reaches Only Some Apps": "Riffle이 일부 앱에만 접근할 수 있음",
+  "Show Riffle in Finder": "Finder에서 Riffle 보기"
 }

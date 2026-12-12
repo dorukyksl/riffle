@@ -285,5 +285,10 @@
   "Close window": "關閉視窗",
   "Minimize": "縮到最小",
   "Restore": "回復",
-  "Exit full screen": "離開全螢幕"
+  "Exit full screen": "離開全螢幕",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "如果列表中沒有 Riffle，請按一下列表下方的「+」，從「應用程式」中選擇 Riffle 並將其開啟。",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "請允許所有 App，而不只是所選 App：Riffle 需要存取每一個視窗。",
+  "Allow it for all apps in System Settings": "在「系統設定」中允許所有 App",
+  "Riffle Reaches Only Some Apps": "Riffle 只能存取部分 App",
+  "Show Riffle in Finder": "在 Finder 中顯示 Riffle"
 }

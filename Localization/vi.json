@@ -285,5 +285,10 @@
   "Close window": "Đóng cửa sổ",
   "Minimize": "Thu nhỏ",
   "Restore": "Khôi phục",
-  "Exit full screen": "Thoát toàn màn hình"
+  "Exit full screen": "Thoát toàn màn hình",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "Nếu Riffle không có trong danh sách, hãy nhấn + bên dưới, chọn Riffle trong Ứng dụng rồi bật lên.",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "Hãy cho phép với mọi ứng dụng, không chỉ các ứng dụng được chọn: Riffle cần truy cập mọi cửa sổ.",
+  "Allow it for all apps in System Settings": "Cho phép với mọi ứng dụng trong Cài đặt hệ thống",
+  "Riffle Reaches Only Some Apps": "Riffle chỉ truy cập được một số ứng dụng",
+  "Show Riffle in Finder": "Hiển thị Riffle trong Finder"
 }

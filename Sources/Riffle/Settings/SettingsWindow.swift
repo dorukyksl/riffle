@@ -428,11 +428,12 @@ enum AppLookup {
 
 private struct PermissionSettings: View {
     @StateObject private var state = PermissionState()
+    @ObservedObject private var monitor = PermissionMonitor.shared
 
     var body: some View {
         Form {
             Section {
-                PermissionStatusRow(title: L.t("Erişilebilirlik", "Accessibility"),
+                PermissionStatusRow(title: PermissionText.controlPane,
                                     detail: L.t("Pencereleri bulmak, öne getirmek ve ⌥'nin bırakılmasını algılamak için gerekli.",
                                                 "Required to find and focus windows and to notice when ⌥ is released."),
                                     granted: state.accessibility) {
@@ -440,7 +441,14 @@ private struct PermissionSettings: View {
                     Permissions.openAccessibilitySettings()
                 }
                 .settingsAnchor(SettingsAnchor.accessibility)
-                PermissionStatusRow(title: L.t("Ekran ve Sistem Sesi Kaydı", "Screen & System Audio Recording"),
+                if !state.accessibility {
+                    AddByHand()
+                } else if monitor.reachesOnlySomeApps {
+                    Label(PermissionText.allowAllApps, systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                PermissionStatusRow(title: PermissionText.screenPane,
                                     detail: L.t("Canlı önizlemeler için. Görüntüler yalnızca bellekte tutulur; hiçbir şey kaydedilmez ya da gönderilmez.",
                                                 "For live thumbnails. Images stay in memory only; nothing is saved or sent."),
                                     granted: state.screenRecording) {

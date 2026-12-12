@@ -56,6 +56,32 @@ enum PermissionText {
     static var restartForPreviews: String {
         L.t("Önizlemeler, Riffle yeniden başlayınca açılır.", "Previews turn on once Riffle restarts.")
     }
+
+    /// The two panes as System Settings names them on this Mac, or in Riffle's own words.
+    static var controlPane: String { SettingsPane.control.name ?? L.t("Erişilebilirlik", "Accessibility") }
+    static var screenPane: String { SettingsPane.screen.name ?? L.t("Ekran ve Sistem Sesi Kaydı", "Screen & System Audio Recording") }
+
+    /// What to do when Grant… adds nothing to the list (from macOS 27.3 it may not).
+    static var addByHand: String {
+        L.t("Riffle listede yoksa listenin altındaki +'ya bas, Uygulamalar'dan Riffle'ı seç ve aç.",
+            "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.")
+    }
+
+    /// macOS 27.3 can limit the permission to chosen apps; a switcher needs them all.
+    static var allowAllApps: String {
+        L.t("Yalnızca seçili uygulamalar için değil, tüm uygulamalar için izin ver: Riffle'ın her pencereye ulaşması gerekir.",
+            "Allow it for all apps, not only chosen ones: Riffle has to reach every window.")
+    }
+
+    static var allowAllAppsShort: String {
+        L.t("Sistem Ayarları'nda tüm uygulamalar için izin ver", "Allow it for all apps in System Settings")
+    }
+
+    static var reachesOnlySomeApps: String {
+        L.t("Riffle Yalnızca Bazı Uygulamalara Ulaşabiliyor", "Riffle Reaches Only Some Apps")
+    }
+
+    static var showInFinder: String { L.t("Riffle'ı Finder'da Göster", "Show Riffle in Finder") }
 }
 
 final class OnboardingWindow: NSObject, NSWindowDelegate {
@@ -177,15 +203,16 @@ private struct OnboardingView: View {
 
             VStack(spacing: 10) {
                 PermissionRow(symbol: "hand.raised.fill", tint: .blue,
-                              title: L.t("Erişilebilirlik", "Accessibility"),
+                              title: PermissionText.controlPane,
                               detail: L.t("Pencereleri bulmak, öne getirmek ve kısayol tuşunun bırakıldığını anlamak için.",
                                           "To find windows, bring them forward and notice when you let go of the shortcut."),
                               granted: state.accessibility) {
                     Permissions.requestAccessibility()
                     Permissions.openAccessibilitySettings()
                 }
+                if !state.accessibility { AddByHand() }
                 PermissionRow(symbol: "rectangle.inset.filled.on.rectangle", tint: .purple,
-                              title: L.t("Ekran ve Sistem Sesi Kaydı", "Screen & System Audio Recording"),
+                              title: PermissionText.screenPane,
                               detail: L.t("Canlı pencere önizlemeleri için. Ses kaydedilmez, hiçbir görüntü saklanmaz ya da gönderilmez.",
                                           "For live window thumbnails. No audio is recorded; nothing is saved or sent."),
                               granted: state.screenRecording) {
@@ -256,6 +283,22 @@ private struct OnboardingView: View {
         .padding(.top, 8)
         .frame(width: 560)
         .localized(prefs.language)
+    }
+}
+
+/// The way in when Grant… adds nothing: + under the list, or Riffle dragged in from Finder; and from macOS 27.3, all apps.
+struct AddByHand: View {
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(Permissions.addsByHand ? L.sentences([PermissionText.addByHand, PermissionText.allowAllApps]) : PermissionText.addByHand)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button(PermissionText.showInFinder) { Permissions.revealInFinder() }
+                .controlSize(.small)
+                .fixedSize()
+        }
     }
 }
 

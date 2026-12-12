@@ -237,12 +237,15 @@ enum SettingsSearch {
         }
 
         // Permissions
-        add(.permissions, L.t("Erişilebilirlik", "Accessibility"), SettingsAnchor.accessibility, [
+        add(.permissions, PermissionText.controlPane, SettingsAnchor.accessibility, [
+            // Found by the old name too, and by the new one where System Settings uses it.
+            L.t("Erişilebilirlik", "Accessibility"),
             L.t("Pencereleri bulmak, öne getirmek ve ⌥'nin bırakılmasını algılamak için gerekli.",
                 "Required to find and focus windows and to notice when ⌥ is released."),
-            L.t("İzin Ver…", "Grant…"),
+            L.t("İzin Ver…", "Grant…"), PermissionText.addByHand, PermissionText.allowAllApps,
         ])
-        add(.permissions, L.t("Ekran ve Sistem Sesi Kaydı", "Screen & System Audio Recording"), SettingsAnchor.screenRecording, [
+        add(.permissions, PermissionText.screenPane, SettingsAnchor.screenRecording, [
+            L.t("Ekran ve Sistem Sesi Kaydı", "Screen & System Audio Recording"),
             L.t("Canlı önizlemeler için. Görüntüler yalnızca bellekte tutulur; hiçbir şey kaydedilmez ya da gönderilmez.",
                 "For live thumbnails. Images stay in memory only; nothing is saved or sent."),
             L.t("İzin Ver…", "Grant…"), PermissionText.previewsNeed, PermissionText.howToTurnOn,

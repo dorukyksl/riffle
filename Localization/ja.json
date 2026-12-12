@@ -285,5 +285,10 @@
   "Close window": "ウインドウを閉じる",
   "Minimize": "しまう",
   "Restore": "復元",
-  "Exit full screen": "フルスクリーンを解除"
+  "Exit full screen": "フルスクリーンを解除",
+  "If Riffle isn't in the list, press + under it, choose Riffle from Applications and switch it on.": "Riffleがリストにない場合は、リストの下の＋を押し、“アプリケーション”からRiffleを選んでオンにしてください。",
+  "Allow it for all apps, not only chosen ones: Riffle has to reach every window.": "選択したアプリだけでなく、すべてのアプリに許可してください。Riffleはすべてのウインドウにアクセスする必要があります。",
+  "Allow it for all apps in System Settings": "“システム設定”ですべてのアプリに許可してください",
+  "Riffle Reaches Only Some Apps": "Riffleは一部のアプリにしかアクセスできません",
+  "Show Riffle in Finder": "RiffleをFinderに表示"
 }

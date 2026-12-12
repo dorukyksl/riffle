@@ -96,6 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         LoginItem.restoreIfWanted()
         let permissions = PermissionMonitor.shared
         permissions.onChange = { [weak self] effects in self?.permissionsChanged(effects) }
+        permissions.onReachChange = { [weak self] in self?.updateStatusItem() }
         updateStatusItem()
         observePrefs()
         registerHotkeys()
@@ -337,7 +338,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     }
 
     private func updateStatusItem() {
-        let needsAccessibility = PermissionMonitor.shared.tracker.needsAccessibility
+        // Accessibility missing, or reaching only some apps: either way the switcher can't list what it should.
+        let needsAccessibility = PermissionMonitor.shared.tracker.needsAccessibility || PermissionMonitor.shared.reachesOnlySomeApps
         // Hidden on purpose, it still shows while Riffle can't switch: nothing else would say why.
         guard Prefs.shared.showMenuBarIcon || needsAccessibility else {
             // Not while its menu is open: that happens once it closes.
@@ -394,7 +396,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             restart.subtitle = PermissionText.restartForPreviews
             menu.addItem(restart)
         }
-        if permissions.needsAccessibility || permissions.needsRestart { menu.addItem(.separator()) }
+        let limited = !permissions.needsAccessibility && PermissionMonitor.shared.reachesOnlySomeApps
+        if limited {
+            let allow = NSMenuItem(title: PermissionText.reachesOnlySomeApps, action: #selector(grantAccessibility), keyEquivalent: "")
+            allow.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: nil)
+            allow.subtitle = PermissionText.allowAllAppsShort
+            menu.addItem(allow)
+        }
+        if permissions.needsAccessibility || permissions.needsRestart || limited { menu.addItem(.separator()) }
         let shortcut = Prefs.shared.profiles.first?.description ?? "⌥⇥"
         let show = NSMenuItem(title: L.t("Pencereleri Göster", "Show Windows") + "  (\(shortcut))", action: #selector(showSwitcher), keyEquivalent: "")
         menu.addItem(show)
