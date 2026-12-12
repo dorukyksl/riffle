@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "Mũi tên xuống",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "Mọi màn hình",
         "Exact": "Chính xác",
         "Exceptions": "Ngoại lệ",
         "Exceptions: %1$@ → %2$@": "Ngoại lệ: %1$@ → %2$@",

@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "Pijl omlaag",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "Elk scherm",
         "Exact": "Exact",
         "Exceptions": "Uitzonderingen",
         "Exceptions: %1$@ → %2$@": "Uitzonderingen: %1$@ → %2$@",

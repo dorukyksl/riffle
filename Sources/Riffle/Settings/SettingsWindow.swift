@@ -251,6 +251,7 @@ private struct GeneralSettings: View {
                     Text(L.t("Farenin olduğu ekran", "Screen with the mouse")).tag(ScreenChoice.mouse)
                     Text(L.t("Aktif pencerenin ekranı", "Screen with the active window")).tag(ScreenChoice.activeWindow)
                     Text(L.t("Ana ekran", "Main screen")).tag(ScreenChoice.main)
+                    Text(L.t("Her ekran", "Every screen")).tag(ScreenChoice.everyScreen)
                 }
                 .settingsAnchor(SettingsAnchor.screen)
             } header: {

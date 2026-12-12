@@ -18,7 +18,11 @@ enum SwitcherSize: String, Codable, CaseIterable {
 }
 enum ThemeMode: String, Codable, CaseIterable { case system, dark, light }
 enum GlassStyle: String, Codable, CaseIterable { case regular, clear }
-enum ScreenChoice: String, Codable, CaseIterable { case mouse, activeWindow, main }
+enum ScreenChoice: String, Codable, CaseIterable {
+    case mouse, activeWindow, main
+    /// On every display at once: the keyboard and search on the one with the pointer, the same cards mirrored on the rest.
+    case everyScreen
+}
 
 /// Whose windows and where in one setting, as older versions saved it (now `AppScope` and `PlaceScope`).
 enum WindowScope: String, Codable, CaseIterable {

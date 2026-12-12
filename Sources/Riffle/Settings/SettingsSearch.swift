@@ -100,7 +100,7 @@ enum SettingsSearch {
         add(.general, L.t("Görünme gecikmesi", "Appearance delay"), SettingsAnchor.delay, [AppearanceDelay.caption(for: Prefs.shared.profiles)])
         add(.general, L.t("Panelin gösterileceği ekran", "Show the switcher on"), SettingsAnchor.screen, [
             L.t("Farenin olduğu ekran", "Screen with the mouse"), L.t("Aktif pencerenin ekranı", "Screen with the active window"),
-            L.t("Ana ekran", "Main screen"),
+            L.t("Ana ekran", "Main screen"), L.t("Her ekran", "Every screen"),
         ])
         add(.general, L.t("Etkileşim", "Interaction"), SettingsAnchor.hover)
         add(.general, L.t("Fareyle üzerine gelince seç", "Select on mouse hover"), SettingsAnchor.hover)

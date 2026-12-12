@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "ลูกศรลง",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "ทุกหน้าจอ",
         "Exact": "ตรงทั้งหมด",
         "Exceptions": "ข้อยกเว้น",
         "Exceptions: %1$@ → %2$@": "ข้อยกเว้น: %1$@ → %2$@",

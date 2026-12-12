@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "Nedåtpil",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "Varje skärm",
         "Exact": "Exakt",
         "Exceptions": "Undantag",
         "Exceptions: %1$@ → %2$@": "Undantag: %1$@ → %2$@",

@@ -16,7 +16,10 @@ protocol SwitcherUIDelegate: AnyObject {
 /// Floats above everything, on every Space and over fullscreen apps, and takes keyboard focus without
 /// activating Riffle, so the app you're leaving keeps its menu bar and active state.
 final class SwitcherPanel: NSPanel {
-    override var canBecomeKey: Bool { true }
+    /// A copy of the switcher on another display: it takes clicks and the pointer but never the keyboard, which stays
+    /// with the switcher it mirrors (a mirror becoming key would close that one).
+    var isMirror = false
+    override var canBecomeKey: Bool { !isMirror }
     override var canBecomeMain: Bool { false }
 
     convenience init() {
@@ -300,8 +303,11 @@ final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindo
                       height: (usable.height * 0.86 - 2 * padding - searchHeight).rounded())
     }
 
-    override init() {
+    /// `mirror`: a copy shown on another display (see `SwitcherPanel.isMirror`).
+    init(mirror: Bool = false) {
         super.init()
+        panel.isMirror = mirror
+        if mirror { searchBar.field.isEditable = false }
         glass.cornerRadius = SwitcherUI.cornerRadius
         root.wantsLayer = true
         glass.contentView = root

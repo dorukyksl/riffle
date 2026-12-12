@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "下箭头",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "每个屏幕",
         "Exact": "完全匹配",
         "Exceptions": "例外",
         "Exceptions: %1$@ → %2$@": "例外：%1$@项 → %2$@项",

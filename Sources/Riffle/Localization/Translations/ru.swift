@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "Стрелка вниз",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "Каждый экран",
         "Exact": "Точный",
         "Exceptions": "Исключения",
         "Exceptions: %1$@ → %2$@": "Исключения: %1$@ → %2$@",

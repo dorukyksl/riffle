@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "سهم إلى أسفل",
         "End": "النهاية",
         "Escape": "Esc",
+        "Every screen": "كل الشاشات",
         "Exact": "مطابقة تامة",
         "Exceptions": "الاستثناءات",
         "Exceptions: %1$@ → %2$@": "الاستثناءات: من %1$@ إلى %2$@",

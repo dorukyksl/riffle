@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "Freccia giù",
         "End": "Fine",
         "Escape": "Esc",
+        "Every screen": "Ogni schermo",
         "Exact": "Esatto",
         "Exceptions": "Eccezioni",
         "Exceptions: %1$@ → %2$@": "Eccezioni: %1$@ → %2$@",

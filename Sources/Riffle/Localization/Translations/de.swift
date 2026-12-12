@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "Abwärtspfeil",
         "End": "Ende",
         "Escape": "esc-Taste",
+        "Every screen": "Jeder Bildschirm",
         "Exact": "Exakt",
         "Exceptions": "Ausnahmen",
         "Exceptions: %1$@ → %2$@": "Ausnahmen: %1$@ → %2$@",

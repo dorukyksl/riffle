@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "Panah bawah",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "Setiap layar",
         "Exact": "Persis",
         "Exceptions": "Pengecualian",
         "Exceptions: %1$@ → %2$@": "Pengecualian: %1$@ → %2$@",

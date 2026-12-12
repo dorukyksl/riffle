@@ -596,3 +596,28 @@ final class PanelScrollTests: XCTestCase {
         XCTAssertEqual(steps, [])
     }
 }
+
+/// A copy of the switcher for another display: the same cards, the pointer and clicks, never the keyboard.
+final class SwitcherMirrorTests: XCTestCase {
+    func testAMirrorNeverTakesTheKeyboard() {
+        _ = NSApplication.shared
+        let mirror = SwitcherUI(mirror: true)
+        XCTAssertFalse(mirror.panel.canBecomeKey)
+        XCTAssertFalse(mirror.searchBar.field.isEditable)
+        let original = SwitcherUI()
+        XCTAssertTrue(original.panel.canBecomeKey)
+        XCTAssertTrue(original.searchBar.field.isEditable)
+    }
+
+    func testAMirrorLaysOutTheSameCards() throws {
+        _ = NSApplication.shared
+        Prefs.persists = false
+        let screen = try XCTUnwrap(NSScreen.main ?? NSScreen.screens.first)
+        let items = MockRender.items(MockRender.samples, language: .en, firstWID: 40_000, thumbnailWidth: 320).items
+        let dark = NSAppearance(named: .darkAqua)!
+        let original = SwitcherUI(), mirror = SwitcherUI(mirror: true)
+        original.prepareOffscreen(items: items, selected: 1, searching: false, query: "", screen: screen, appearance: dark)
+        mirror.prepareOffscreen(items: items, selected: 1, searching: false, query: "", screen: screen, appearance: dark)
+        XCTAssertEqual(mirror.layout?.frames, original.layout?.frames)
+    }
+}

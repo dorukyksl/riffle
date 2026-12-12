@@ -75,6 +75,7 @@ extension Translations {
         "Down Arrow": "아래쪽 화살표",
         "End": "End",
         "Escape": "Escape",
+        "Every screen": "모든 화면",
         "Exact": "완전 일치",
         "Exceptions": "예외",
         "Exceptions: %1$@ → %2$@": "예외: %1$@개 → %2$@개",

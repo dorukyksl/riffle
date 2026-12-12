@@ -45,6 +45,11 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     static let shared = SwitcherController()
 
     let ui = SwitcherUI()
+    /// Copies of the switcher on the other displays, when it shows on every one (Settings → General). Kept between
+    /// summons, like `ui`, so their cards are reused; `mirrorScreens` are this session's, in the same order.
+    private var mirrors: [SwitcherUI] = []
+    private var mirrorScreens: [NSScreen] = []
+    private var activeMirrors: [(ui: SwitcherUI, screen: NSScreen)] { Array(zip(mirrors, mirrorScreens)) }
     private(set) var session: SwitcherSession?
     private let preview = PreviewOverlay()
     private var keyMonitor: Any?
@@ -59,6 +64,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         WindowStore.shared.onChange = { [weak self] in self?.storeChanged() }
         ThumbnailService.shared.addListener { [weak self] wid in
             self?.ui.updateThumbnail(wid)
+            self?.activeMirrors.forEach { $0.ui.updateThumbnail(wid) }
             self?.preview.thumbnailUpdated(wid)
         }
     }
@@ -136,6 +142,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         }
         ui.present(items: session.items, selected: session.selectedIndex, searching: session.isSearching, query: "", screen: screen,
                    total: session.allItems.count)
+        presentMirrors(session, around: screen)
         presentedSignature = signature(session.items)
         let delay = session.isSticky ? 0 : Double(Prefs.shared.showDelayMs) / 1000
         if delay <= 0 {
@@ -152,14 +159,52 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         DockBadges.refresh { [weak self, weak session] badges in
             guard let self, let session, self.session === session else { return }
             self.ui.updateDockBadges(badges)
+            self.activeMirrors.forEach { $0.ui.updateDockBadges(badges) }
         }
         // Read what needs reading in the background (usually a few apps or nothing); `storeChanged` folds in any difference.
         WindowStore.shared.refreshForSummon()
     }
 
+    /// The same cards on every other display, when Settings asks for it; none otherwise.
+    private func presentMirrors(_ session: SwitcherSession, around screen: NSScreen) {
+        let others = Prefs.shared.screen == .everyScreen ? NSScreen.screens.filter { $0.frame != screen.frame } : []
+        while mirrors.count < others.count {
+            let mirror = SwitcherUI(mirror: true)
+            mirror.delegate = self
+            mirrors.append(mirror)
+        }
+        // Displays that went away since: their copies go too.
+        mirrors[others.count...].forEach { $0.orderOut() }
+        mirrorScreens = others
+        for (mirror, display) in activeMirrors {
+            mirror.styleOverride = session.profile.style
+            mirror.present(items: session.items, selected: session.selectedIndex, searching: session.isSearching, query: session.query,
+                           screen: display, total: session.allItems.count)
+        }
+    }
+
+    /// Every copy shows the same rows: after a search or a change that reorders them.
+    private func reloadMirrors(_ session: SwitcherSession) {
+        for (mirror, display) in activeMirrors {
+            mirror.reload(items: session.items, selected: session.selectedIndex, searching: session.isSearching, query: session.query,
+                          screen: display, total: session.allItems.count)
+        }
+    }
+
+    private func select(_ index: Int, animated: Bool) {
+        ui.select(index, animated: animated)
+        activeMirrors.forEach { $0.ui.select(index, animated: animated) }
+    }
+
+    private func orderOutMirrors() {
+        activeMirrors.forEach { $0.ui.orderOut() }
+        mirrorScreens = []
+    }
+
     private func reveal() {
         // The panel decides what animates: Reduce Motion stops movement there, not fades.
         ui.reveal(animated: true)
+        activeMirrors.forEach { $0.ui.reveal(animated: true) }
         updatePreview()
         startLiveRefresh()
     }
@@ -176,6 +221,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
                 ThumbnailService.shared.refresh([.init(wid: wid, frame: window.frame, isMinimized: false)], freshness: 0.9)
             } else {
                 self.ui.requestHeroImage()
+                self.activeMirrors.forEach { $0.ui.requestHeroImage() }
             }
         }
         RunLoop.main.add(timer, forMode: .common)
@@ -214,7 +260,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
 
     private func selectionChanged(animated: Bool = true) {
         guard let session else { return }
-        ui.select(session.selectedIndex, animated: animated)
+        select(session.selectedIndex, animated: animated)
         if Prefs.shared.hapticFeedback {
             NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
         }
@@ -292,6 +338,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         removeKeyMonitor()
         ModifierMonitor.shared.stopPolling()
         preview.hide()
+        orderOutMirrors()
         if keepPanel { ui.fadeOutImmediately() } else { ui.orderOut() }
     }
 
@@ -399,7 +446,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         if let digit = SwitcherController.digitKeys[code] {
             if digit <= session.items.count {
                 session.selectedIndex = digit - 1
-                ui.select(session.selectedIndex, animated: false)
+                select(session.selectedIndex, animated: false)
                 commit()
             }
             return true
@@ -424,6 +471,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         session.revealWork?.cancel()
         ui.reload(items: session.items, selected: session.selectedIndex, searching: true, query: session.query, screen: session.screen,
                   total: session.allItems.count)
+        reloadMirrors(session)
         presentedSignature = signature(session.items)
         reveal()
     }
@@ -443,6 +491,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         session.items = FuzzySearch.rank(session.allItems, query: query)
         session.selectedIndex = 0
         ui.reload(items: session.items, selected: 0, searching: true, query: query, screen: session.screen, total: session.allItems.count)
+        reloadMirrors(session)
         presentedSignature = signature(session.items)
         requestThumbnails()
         updatePreview()
@@ -519,6 +568,10 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         // Same windows in the same places (a title or a state changed): update those tiles, leave the panel be.
         if ui.updateInPlace(items: rows.shown, selected: rows.selected) {
             adopt(rows, in: session)
+            for (mirror, _) in activeMirrors where !mirror.updateInPlace(items: rows.shown, selected: rows.selected) {
+                reloadMirrors(session)
+                break
+            }
             requestThumbnails()
             updatePreview()
             return
@@ -526,6 +579,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         // Something closed or quit: its card shrinks and fades out first, then the rest closes ranks. Until then the
         // session keeps the rows on screen, so a click, hover or key during the fade acts on the card it was aimed at.
         let remaining = Set(rows.shown.map(\.id))
+        activeMirrors.forEach { $0.ui.animateOut(where: { !remaining.contains($0.id) }) {} }
         ui.animateOut(where: { !remaining.contains($0.id) }) { [weak self, weak session] in
             guard let self, let session, self.session === session else { return }
             // The store may have moved on during the fade.
@@ -534,6 +588,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             self.presentedSignature = self.signature(rows.shown)
             self.ui.reload(items: session.items, selected: session.selectedIndex, searching: session.isSearching,
                            query: session.query, screen: session.screen, total: session.allItems.count)
+            self.reloadMirrors(session)
             self.requestThumbnails()
             self.updatePreview()
         }
@@ -603,7 +658,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     func switcherUIHovered(_ index: Int) {
         guard let session, index != session.selectedIndex, session.items.indices.contains(index) else { return }
         session.selectedIndex = index
-        ui.select(index, animated: true)
+        select(index, animated: true)
         updatePreview()
     }
 
@@ -621,7 +676,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         guard let session, session.items.indices.contains(index) else { return }
         if index != session.selectedIndex {
             session.selectedIndex = index
-            ui.select(index, animated: true)
+            select(index, animated: true)
         }
         perform(action)
     }
@@ -663,6 +718,9 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             return screen
         case .main:
             return NSScreen.screens.first ?? fallback
+        case .everyScreen:
+            // The keyboard and search go where the pointer is; the other displays get copies.
+            return fallback
         }
     }
 }
