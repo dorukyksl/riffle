@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "시스템 설정에서 모든 앱에 허용하세요",
   "Riffle Reaches Only Some Apps": "Riffle이 일부 앱에만 접근할 수 있음",
   "Show Riffle in Finder": "Finder에서 Riffle 보기",
-  "Only when the window is on another display": "윈도우가 다른 디스플레이에 있을 때만"
+  "Only when the window is on another display": "윈도우가 다른 디스플레이에 있을 때만",
+  "Only other desktops": "다른 데스크탑만",
+  "Windows on other desktops": "다른 데스크탑의 윈도우",
+  " · other desktops": " · 다른 데스크탑",
+  "Windows whose title doesn't contain…": "제목에 다음이 없는 윈도우…"
 }

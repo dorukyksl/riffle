@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "Tillåt det för alla appar i Systeminställningar",
   "Riffle Reaches Only Some Apps": "Riffle når bara vissa appar",
   "Show Riffle in Finder": "Visa Riffle i Finder",
-  "Only when the window is on another display": "Bara när fönstret är på en annan skärm"
+  "Only when the window is on another display": "Bara när fönstret är på en annan skärm",
+  "Only other desktops": "Bara andra skrivbord",
+  "Windows on other desktops": "Fönster på andra skrivbord",
+  " · other desktops": " · andra skrivbord",
+  "Windows whose title doesn't contain…": "Fönster vars titel inte innehåller …"
 }

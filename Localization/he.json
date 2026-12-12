@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "אפשרו זאת לכל היישומים בהגדרות המערכת",
   "Riffle Reaches Only Some Apps": "Riffle מגיע רק לחלק מהיישומים",
   "Show Riffle in Finder": "הצגת Riffle ב‑Finder",
-  "Only when the window is on another display": "רק כשהחלון נמצא במסך אחר"
+  "Only when the window is on another display": "רק כשהחלון נמצא במסך אחר",
+  "Only other desktops": "רק שולחנות עבודה אחרים",
+  "Windows on other desktops": "חלונות בשולחנות עבודה אחרים",
+  " · other desktops": " · שולחנות עבודה אחרים",
+  "Windows whose title doesn't contain…": "חלונות שהכותרת שלהם אינה מכילה…"
 }

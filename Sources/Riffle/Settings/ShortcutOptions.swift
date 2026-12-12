@@ -12,6 +12,8 @@ enum AppScope: String, Codable, CaseIterable {
 /// Where those windows may be.
 enum PlaceScope: String, Codable, CaseIterable {
     case allDesktops, thisDesktop, thisScreen
+    /// Everything but this desktop: the windows a glance at the screen doesn't show.
+    case otherDesktops
 
     init(from decoder: Decoder) throws {
         self = PlaceScope(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .allDesktops
@@ -78,7 +80,7 @@ extension ShortcutProfile {
         get {
             if apps == .activeApp { return .activeApp }
             switch place {
-            case .allDesktops: return .allWindows
+            case .allDesktops, .otherDesktops: return .allWindows
             case .thisDesktop: return .currentSpace
             case .thisScreen: return .currentScreen
             }

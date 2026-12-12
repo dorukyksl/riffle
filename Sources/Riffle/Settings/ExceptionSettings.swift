@@ -126,9 +126,10 @@ private struct ExceptionSection: View {
                 Text(L.t("Tüm pencerelerini", "All its windows")).tag(AppException.Hiding.allWindows)
                 Text(L.t("Penceresi yokken uygulamayı", "The app while it has no windows")).tag(AppException.Hiding.whenWindowless)
                 Text(L.t("Başlığında şu geçen pencereleri…", "Windows whose title contains…")).tag(AppException.Hiding.titleContains)
+                Text(L.t("Başlığında şu geçmeyen pencereleri…", "Windows whose title doesn't contain…")).tag(AppException.Hiding.titleLacks)
             }
             .settingsAnchor(SettingsAnchor.exception(exception.id, "hiding"))
-            if exception.hiding == .titleContains {
+            if exception.hiding == .titleContains || exception.hiding == .titleLacks {
                 TextField(L.t("Başlıkta geçen metin", "Text in the title"), text: $exception.titleText)
             }
             Picker(L.t("Öndeyken Riffle'ın kısayollarını yok say", "Ignore Riffle's shortcuts while this app is in front"),

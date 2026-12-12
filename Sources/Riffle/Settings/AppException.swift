@@ -9,6 +9,8 @@ struct AppException: Codable, Equatable, Identifiable {
         /// The app itself, while it has no windows.
         case whenWindowless
         case titleContains
+        /// Every window but those whose title has the text: one window of an app, found by its title.
+        case titleLacks
     }
 
     /// When Riffle lets go of its shortcuts while the app is in front.
@@ -46,9 +48,10 @@ struct AppException: Codable, Equatable, Identifiable {
         switch hiding {
         case .allWindows:
             return true
-        case .titleContains:
+        case .titleContains, .titleLacks:
             let text = AppException.folded(titleText.trimmingCharacters(in: .whitespacesAndNewlines))
-            return !text.isEmpty && AppException.folded(title).contains(text)
+            guard !text.isEmpty else { return false }
+            return AppException.folded(title).contains(text) == (hiding == .titleContains)
         case .nothing, .whenWindowless:
             return false
         }

@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "Sta het toe voor alle apps in Systeeminstellingen",
   "Riffle Reaches Only Some Apps": "Riffle bereikt maar een paar apps",
   "Show Riffle in Finder": "Toon Riffle in Finder",
-  "Only when the window is on another display": "Alleen als het venster op een ander scherm staat"
+  "Only when the window is on another display": "Alleen als het venster op een ander scherm staat",
+  "Only other desktops": "Alleen andere bureaubladen",
+  "Windows on other desktops": "Vensters op andere bureaubladen",
+  " · other desktops": " · andere bureaubladen",
+  "Windows whose title doesn't contain…": "Vensters waarvan de titel niet bevat…"
 }

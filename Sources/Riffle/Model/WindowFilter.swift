@@ -137,6 +137,9 @@ enum WindowFilter {
         case .thisScreen:
             guard let screen = context.screenRect else { return true }
             return !window.frame.isEmpty && screen.intersects(window.frame)
+        case .otherDesktops:
+            guard !context.visibleSpaceIDs.isEmpty else { return true }
+            return !isInPlace(window, .thisDesktop, context)
         }
     }
 

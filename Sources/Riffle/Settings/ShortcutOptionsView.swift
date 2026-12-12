@@ -16,6 +16,7 @@ struct ShortcutOptionsView: View {
             Text(L.t("Tüm masaüstleri", "All desktops")).tag(PlaceScope.allDesktops)
             Text(L.t("Yalnızca bu masaüstü", "Only this desktop")).tag(PlaceScope.thisDesktop)
             Text(L.t("Yalnızca bu ekran", "Only this screen")).tag(PlaceScope.thisScreen)
+            Text(L.t("Yalnızca diğer masaüstleri", "Only other desktops")).tag(PlaceScope.otherDesktops)
         }
         .settingsAnchor(SettingsAnchor.shortcut(profile.id, "place"))
         Picker(L.t("Sıralama", "Order"), selection: $profile.order) {
@@ -69,6 +70,7 @@ struct ShortcutOptionsView: View {
             case .allDesktops: title = L.t("Tüm pencereler", "All windows")
             case .thisDesktop: title = L.t("Bu masaüstündeki pencereler", "Windows on this desktop")
             case .thisScreen: title = L.t("Bu ekrandaki pencereler", "Windows on this screen")
+            case .otherDesktops: title = L.t("Diğer masaüstlerindeki pencereler", "Windows on other desktops")
             }
         }
         if profile.apps != .allApps {
@@ -76,6 +78,7 @@ struct ShortcutOptionsView: View {
             case .allDesktops: break
             case .thisDesktop: title += L.t(" · bu masaüstü", " · this desktop")
             case .thisScreen: title += L.t(" · bu ekran", " · this screen")
+            case .otherDesktops: title += L.t(" · diğer masaüstleri", " · other desktops")
             }
         }
         return profile.startInSearch ? title + L.t(" · arama", " · search") : title

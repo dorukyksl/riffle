@@ -47,7 +47,7 @@ final class SettingsSearchTests: XCTestCase {
         "Riffle Settings", "Search Settings", "No Results",
         "Press a key…", "Press the keys…", "Press a key: ⌫ removes it, ⎋ cancels", "No key",
         "Shortcut key: %1$@", "Keys to hold: %1$@", "Key for “%1$@”: %2$@",
-        "%1$@ of %2$@", " · this desktop", " · this screen", " · search",
+        "%1$@ of %2$@", " · this desktop", " · this screen", " · other desktops", " · search",
         "Another Riffle shortcut already uses these keys, so this one doesn't work. Pick other keys.",
         "Another app already uses this shortcut (%1$@).",
         "%1$@ no longer does “%2$@”; you can give that command another key.",

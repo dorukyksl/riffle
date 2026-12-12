@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "在“系统设置”中允许所有 App",
   "Riffle Reaches Only Some Apps": "Riffle 只能访问部分 App",
   "Show Riffle in Finder": "在访达中显示 Riffle",
-  "Only when the window is on another display": "仅当窗口在另一台显示器上时"
+  "Only when the window is on another display": "仅当窗口在另一台显示器上时",
+  "Only other desktops": "仅其他桌面",
+  "Windows on other desktops": "其他桌面上的窗口",
+  " · other desktops": " · 其他桌面",
+  "Windows whose title doesn't contain…": "标题不包含以下内容的窗口…"
 }

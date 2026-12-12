@@ -138,6 +138,27 @@ final class WindowFilterTests: XCTestCase {
         XCTAssertEqual(rows(profile { $0.place = .thisDesktop }, windows: windows, context: context), ["w1", "w4", "w6", "w8"])
     }
 
+    func testOtherDesktopsListsWhatThisDesktopLeavesOut() {
+        var context = WindowFilter.Context()
+        context.visibleSpaceIDs = [100]
+        let windows = [
+            Window(wid: 1, pid: 1, spaceIDs: [100], focusStamp: 9),
+            Window(wid: 2, pid: 1, spaceIDs: [200], focusStamp: 8),
+            Window(wid: 3, pid: 2, isMinimized: true, spaceIDs: [200], focusStamp: 7),
+            Window(wid: 4, pid: 2, isMinimized: true, spaceIDs: [100], focusStamp: 6),
+            Window(wid: 6, pid: 3, spaceIDs: [], isOnScreen: true, focusStamp: 4),
+            Window(wid: 7, pid: 3, spaceIDs: [], isOnScreen: false, focusStamp: 3),
+            // On every desktop, so on this one too: out.
+            Window(wid: 8, pid: 4, spaceIDs: [200, 100], focusStamp: 2),
+        ]
+        XCTAssertEqual(rows(profile { $0.place = .otherDesktops }, windows: windows, context: context), ["w2", "w3", "w7"])
+    }
+
+    func testOtherDesktopsWithoutAnyPictureOfTheSpacesListsEverything() {
+        let windows = [Window(wid: 1, pid: 1, spaceIDs: [200], focusStamp: 2), Window(wid: 2, pid: 1, spaceIDs: [], focusStamp: 1)]
+        XCTAssertEqual(rows(profile { $0.place = .otherDesktops }, windows: windows), ["w1", "w2"])
+    }
+
     func testThisDesktopWithoutAnyPictureOfTheSpacesListsEverything() {
         let windows = [Window(wid: 1, pid: 1, spaceIDs: [200], focusStamp: 2), Window(wid: 2, pid: 1, spaceIDs: [], focusStamp: 1)]
         XCTAssertEqual(rows(profile { $0.place = .thisDesktop }, windows: windows), ["w1", "w2"])

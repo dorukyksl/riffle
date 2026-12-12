@@ -52,6 +52,16 @@ final class AppExceptionTests: XCTestCase {
         XCTAssertFalse(AppException(bundleID: "a", hiding: .titleContains, titleText: "  ").hidesWindow(titled: "Anything"))
     }
 
+    func testTitleLacksHidesEveryWindowButTheOnesWithTheText() {
+        let only = AppException(bundleID: "a", hiding: .titleLacks, titleText: "Inbox")
+        XCTAssertFalse(only.hidesWindow(titled: "Inbox (3) — Mail"))
+        XCTAssertFalse(only.hidesWindow(titled: "INBOX"))
+        XCTAssertTrue(only.hidesWindow(titled: "Drafts"))
+        XCTAssertFalse(only.hidesWindowlessApp)
+        // No text: it hides nothing rather than everything.
+        XCTAssertFalse(AppException(bundleID: "a", hiding: .titleLacks, titleText: " ").hidesWindow(titled: "Anything"))
+    }
+
     func testTheStrictestShortcutRuleWins() {
         let exceptions = [
             AppException(bundleID: "com.parallels", matchesPrefix: true, hiding: .nothing, ignoresShortcuts: .whileFullscreen),

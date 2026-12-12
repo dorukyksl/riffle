@@ -133,6 +133,8 @@ enum SettingsSearch {
             ])
             row("place", L.t("Konum", "Where"), [
                 L.t("Tüm masaüstleri", "All desktops"), L.t("Yalnızca bu masaüstü", "Only this desktop"), L.t("Yalnızca bu ekran", "Only this screen"),
+                L.t("Yalnızca diğer masaüstleri", "Only other desktops"),
+                L.t("Diğer masaüstlerindeki pencereler", "Windows on other desktops"),
             ])
             row("order", L.t("Sıralama", "Order"), [
                 L.t("Son kullanılan önce", "Recently used first"), L.t("Uygulamaların açılış sırası", "App launch order"),
@@ -230,6 +232,7 @@ enum SettingsSearch {
                 L.t("Hiçbir şeyi", "Nothing"), L.t("Tüm pencerelerini", "All its windows"),
                 L.t("Penceresi yokken uygulamayı", "The app while it has no windows"),
                 L.t("Başlığında şu geçen pencereleri…", "Windows whose title contains…"), L.t("Başlıkta geçen metin", "Text in the title"),
+                L.t("Başlığında şu geçmeyen pencereleri…", "Windows whose title doesn't contain…"),
             ])
             row("shortcuts", L.t("Öndeyken Riffle'ın kısayollarını yok say", "Ignore Riffle's shortcuts while this app is in front"), [
                 L.t("Hiçbir zaman", "Never"), L.t("Her zaman", "Always"), L.t("Yalnızca tam ekrandayken", "Only in full screen"),

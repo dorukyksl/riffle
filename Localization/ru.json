@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "Разрешите доступ ко всем приложениям в Системных настройках",
   "Riffle Reaches Only Some Apps": "Riffle видит только некоторые приложения",
   "Show Riffle in Finder": "Показать Riffle в Finder",
-  "Only when the window is on another display": "Только если окно на другом дисплее"
+  "Only when the window is on another display": "Только если окно на другом дисплее",
+  "Only other desktops": "Только другие рабочие столы",
+  "Windows on other desktops": "Окна на других рабочих столах",
+  " · other desktops": " · другие рабочие столы",
+  "Windows whose title doesn't contain…": "Окна, в заголовке которых нет…"
 }

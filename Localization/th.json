@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "อนุญาตสำหรับทุกแอปในการตั้งค่าระบบ",
   "Riffle Reaches Only Some Apps": "Riffle เข้าถึงได้เพียงบางแอป",
   "Show Riffle in Finder": "แสดง Riffle ใน Finder",
-  "Only when the window is on another display": "เฉพาะเมื่อหน้าต่างอยู่บนจอภาพอื่น"
+  "Only when the window is on another display": "เฉพาะเมื่อหน้าต่างอยู่บนจอภาพอื่น",
+  "Only other desktops": "เฉพาะเดสก์ท็อปอื่น",
+  "Windows on other desktops": "หน้าต่างบนเดสก์ท็อปอื่น",
+  " · other desktops": " · เดสก์ท็อปอื่น",
+  "Windows whose title doesn't contain…": "หน้าต่างที่ชื่อไม่มีคำว่า…"
 }

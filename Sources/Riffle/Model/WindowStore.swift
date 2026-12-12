@@ -920,7 +920,7 @@ final class WindowStore {
         context.exceptions = Prefs.shared.appExceptions
         // Windows whose Space no scan saw (often minimized before Riffle started) when the shortcut cares about desktops:
         // ask the WindowServer for it, and failing that whether the window is on screen.
-        let needsSpaces = profile.place == .thisDesktop || profile.order == .byDesktop
+        let needsSpaces = profile.place == .thisDesktop || profile.place == .otherDesktops || profile.order == .byDesktop
         var foundSpaces = [CGWindowID: [CGSSpaceID]]()
         var onScreen = [CGWindowID: Bool]()
         if needsSpaces {

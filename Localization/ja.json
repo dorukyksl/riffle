@@ -291,5 +291,9 @@
   "Allow it for all apps in System Settings": "“システム設定”ですべてのアプリに許可してください",
   "Riffle Reaches Only Some Apps": "Riffleは一部のアプリにしかアクセスできません",
   "Show Riffle in Finder": "RiffleをFinderに表示",
-  "Only when the window is on another display": "ウインドウが別のディスプレイにあるときだけ"
+  "Only when the window is on another display": "ウインドウが別のディスプレイにあるときだけ",
+  "Only other desktops": "ほかのデスクトップだけ",
+  "Windows on other desktops": "ほかのデスクトップのウインドウ",
+  " · other desktops": " · ほかのデスクトップ",
+  "Windows whose title doesn't contain…": "タイトルに次を含まないウインドウ…"
 }
