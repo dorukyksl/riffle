@@ -2889,10 +2889,10 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Switcher/HeroView.swift:238",
-      "Sources/Riffle/Switcher/SelectionChip.swift:27",
+      "Sources/Riffle/Switcher/SelectionChip.swift:28",
       "Sources/Riffle/Switcher/TileView.swift:537",
       "Sources/Riffle/Switcher/TileView.swift:579",
-      "Sources/Riffle/Switcher/TileView.swift:806",
+      "Sources/Riffle/Switcher/TileView.swift:808",
       "Sources/Riffle/Switcher/TitleFormat.swift:97"
     ],
     "code": "result.append(Chip(symbol: \"arrow.up.left.and.arrow.down.right\", text: L.t(\"Tam ekran\", \"Full screen\"), rightToLeft: rightToLeft))"
@@ -2903,7 +2903,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Switcher/HeroView.swift:240",
-      "Sources/Riffle/Switcher/SelectionChip.swift:25",
+      "Sources/Riffle/Switcher/SelectionChip.swift:26",
       "Sources/Riffle/Switcher/TileView.swift:535",
       "Sources/Riffle/Switcher/TileView.swift:577",
       "Sources/Riffle/Switcher/TitleFormat.swift:95"
@@ -2916,7 +2916,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Switcher/HeroView.swift:241",
-      "Sources/Riffle/Switcher/SelectionChip.swift:26",
+      "Sources/Riffle/Switcher/SelectionChip.swift:27",
       "Sources/Riffle/Switcher/TileView.swift:536",
       "Sources/Riffle/Switcher/TitleFormat.swift:96"
     ],
@@ -2954,7 +2954,7 @@
     "tr": "Açık pencere yok",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/SelectionChip.swift:24",
+      "Sources/Riffle/Switcher/SelectionChip.swift:25",
       "Sources/Riffle/Switcher/SwitcherUI.swift:681",
       "Sources/Riffle/Switcher/TileView.swift:575",
       "Sources/Riffle/Switcher/TileView.swift:748",
@@ -2968,7 +2968,7 @@
     "tr": "%1$@. masaüstünde",
     "format": true,
     "uses": [
-      "Sources/Riffle/Switcher/SelectionChip.swift:28",
+      "Sources/Riffle/Switcher/SelectionChip.swift:29",
       "Sources/Riffle/Switcher/TileView.swift:539",
       "Sources/Riffle/Switcher/TileView.swift:581",
       "Sources/Riffle/Switcher/TitleFormat.swift:98"
@@ -3035,7 +3035,7 @@
     "tr": "Uygulamadan çık",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:801",
+      "Sources/Riffle/Switcher/TileView.swift:803",
       "Sources/Riffle/Input/PanelKeys.swift:47"
     ],
     "code": "let quit = unquittable ? [] : [CardButton(.quit, label: L.t(\"Uygulamadan çık\", \"Quit app\"))]"
@@ -3045,7 +3045,7 @@
     "tr": "Pencereyi kapat",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:802",
+      "Sources/Riffle/Switcher/TileView.swift:804",
       "Sources/Riffle/Input/PanelKeys.swift:43"
     ],
     "code": "var buttons = item.isWindowless ? quit : quit + [CardButton(.close, label: L.t(\"Pencereyi kapat\", \"Close window\")),"
@@ -3055,7 +3055,7 @@
     "tr": "Küçült",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:803"
+      "Sources/Riffle/Switcher/TileView.swift:805"
     ],
     "code": "CardButton(.minimize, label: item.isMinimized ? L.t(\"Geri getir\", \"Restore\") : L.t(\"Küçült\", \"Minimize\")),"
   },
@@ -3064,7 +3064,7 @@
     "tr": "Geri getir",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:803"
+      "Sources/Riffle/Switcher/TileView.swift:805"
     ],
     "code": "CardButton(.minimize, label: item.isMinimized ? L.t(\"Geri getir\", \"Restore\") : L.t(\"Küçült\", \"Minimize\")),"
   },
@@ -3073,7 +3073,7 @@
     "tr": "Tam ekrandan çık",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/TileView.swift:805"
+      "Sources/Riffle/Switcher/TileView.swift:807"
     ],
     "code": "? CardButton(.fullscreen, label: L.t(\"Tam ekrandan çık\", \"Exit full screen\"), undo: true)"
   },
