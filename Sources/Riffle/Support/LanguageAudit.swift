@@ -58,9 +58,9 @@ enum LanguageAudit {
                     prefs.style = style
                     let (items, badges) = MockRender.items(MockRender.samples, language: language)
                     let tabs = [
-                        BrowserTab(ref: .init(pid: 99_901, window: "1", index: 2), bundleID: "com.apple.Safari",
+                        BrowserTab(ref: .init(pid: 99_901, window: 1, index: 2), bundleID: "com.apple.Safari",
                                    title: "Documentation: Swift", url: "https://developer.apple.com/documentation/swift"),
-                        BrowserTab(ref: .init(pid: 99_902, window: "8", index: 4), bundleID: "com.google.Chrome",
+                        BrowserTab(ref: .init(pid: 99_902, window: 8, index: 4), bundleID: "com.google.Chrome",
                                    title: "Design review notes", url: "https://docs.google.com/document/d/1"),
                     ].map(SwitcherItem.tab)
                     let shown = FuzzySearch.rank(items + tabs, query: "doc")

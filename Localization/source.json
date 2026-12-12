@@ -4,8 +4,8 @@
     "tr": "Riffle'dan Çık",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:371",
-      "Sources/Riffle/App/AppDelegate.swift:474"
+      "Sources/Riffle/App/AppDelegate.swift:375",
+      "Sources/Riffle/App/AppDelegate.swift:478"
     ],
     "code": "appMenu.addItem(withTitle: L.t(\"Riffle'dan Çık\", \"Quit Riffle\"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: \"q\")"
   },
@@ -14,7 +14,7 @@
     "tr": "Riffle'ın Erişilebilirlik iznine ihtiyacı var",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:410"
+      "Sources/Riffle/App/AppDelegate.swift:414"
     ],
     "code": "item.button?.toolTip = needsAccessibility ? L.t(\"Riffle'ın Erişilebilirlik iznine ihtiyacı var\", \"Riffle needs Accessibility\") : \"Riffle\""
   },
@@ -23,7 +23,7 @@
     "tr": "Güncelleme Mevcut…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:432"
+      "Sources/Riffle/App/AppDelegate.swift:436"
     ],
     "code": "let update = NSMenuItem(title: L.t(\"Güncelleme Mevcut…\", \"Update Available…\"), action: #selector(checkForUpdates), keyEquivalent: \"\")"
   },
@@ -32,7 +32,7 @@
     "tr": "Erişilebilirlik İzni Ver…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:440"
+      "Sources/Riffle/App/AppDelegate.swift:444"
     ],
     "code": "let grant = NSMenuItem(title: L.t(\"Erişilebilirlik İzni Ver…\", \"Grant Accessibility…\"), action: #selector(grantAccessibility), keyEquivalent: \"\")"
   },
@@ -41,7 +41,7 @@
     "tr": "Riffle bu izin olmadan pencere değiştiremez",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:442"
+      "Sources/Riffle/App/AppDelegate.swift:446"
     ],
     "code": "grant.subtitle = L.t(\"Riffle bu izin olmadan pencere değiştiremez\", \"Riffle can't switch windows without it\")"
   },
@@ -50,7 +50,7 @@
     "tr": "Pencereleri Göster",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:460"
+      "Sources/Riffle/App/AppDelegate.swift:464"
     ],
     "code": "let show = NSMenuItem(title: L.t(\"Pencereleri Göster\", \"Show Windows\") + \"  (\\(shortcut))\", action: #selector(showSwitcher), keyEquivalent: \"\")"
   },
@@ -59,7 +59,7 @@
     "tr": "Pencerelerde Ara…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:462"
+      "Sources/Riffle/App/AppDelegate.swift:466"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"Pencerelerde Ara…\", \"Search Windows…\"), action: #selector(showSearch), keyEquivalent: \"\"))"
   },
@@ -68,7 +68,7 @@
     "tr": "Ayarlar…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:464"
+      "Sources/Riffle/App/AppDelegate.swift:468"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"Ayarlar…\", \"Settings…\"), action: #selector(openSettings), keyEquivalent: \",\"))"
   },
@@ -77,7 +77,7 @@
     "tr": "İzinler ve Kurulum…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:465"
+      "Sources/Riffle/App/AppDelegate.swift:469"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"İzinler ve Kurulum…\", \"Permissions & Setup…\"), action: #selector(openOnboarding), keyEquivalent: \"\"))"
   },
@@ -86,7 +86,7 @@
     "tr": "Kısayolları Sürdür",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:467"
+      "Sources/Riffle/App/AppDelegate.swift:471"
     ],
     "code": "menu.addItem(NSMenuItem(title: paused ? L.t(\"Kısayolları Sürdür\", \"Resume Shortcuts\") : L.t(\"Kısayolları Duraklat\", \"Pause Shortcuts\"),"
   },
@@ -95,7 +95,7 @@
     "tr": "Riffle Hakkında",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:470"
+      "Sources/Riffle/App/AppDelegate.swift:474"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"Riffle Hakkında\", \"About Riffle\"), action: #selector(openAbout), keyEquivalent: \"\"))"
   },
@@ -539,7 +539,7 @@
     "tr": "Aramada tarayıcı sekmelerini de bul",
     "format": false,
     "uses": [
-      "Sources/Riffle/Platform/BrowserTabs.swift:27"
+      "Sources/Riffle/Platform/BrowserTabs.swift:29"
     ],
     "code": "static var title: String { L.t(\"Aramada tarayıcı sekmelerini de bul\", \"Find browser tabs in search\") }"
   },
@@ -548,7 +548,7 @@
     "tr": "%1$@ için izin yok. Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon'da Riffle'ın altından açabilirsin.",
     "format": true,
     "uses": [
-      "Sources/Riffle/Platform/BrowserTabs.swift:29"
+      "Sources/Riffle/Platform/BrowserTabs.swift:31"
     ],
     "code": "L.f(\"%1$@ için izin yok. Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon'da Riffle'ın altından açabilirsin.\","
   },
@@ -557,7 +557,7 @@
     "tr": "Otomasyon ayarlarını aç",
     "format": false,
     "uses": [
-      "Sources/Riffle/Platform/BrowserTabs.swift:32"
+      "Sources/Riffle/Platform/BrowserTabs.swift:34"
     ],
     "code": "static var openAutomation: String { L.t(\"Otomasyon ayarlarını aç\", \"Open Automation Settings\") }"
   },
@@ -566,7 +566,7 @@
     "tr": "Safari, Chrome, Edge, Brave ve Vivaldi'nin arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Platform/BrowserTabs.swift:34"
+      "Sources/Riffle/Platform/BrowserTabs.swift:36"
     ],
     "code": "L.t(\"Safari, Chrome, Edge, Brave ve Vivaldi'nin arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.\","
   },
@@ -2106,7 +2106,7 @@
       "Sources/Riffle/Settings/SettingsSearch.swift:268",
       "Sources/Riffle/Settings/SettingsWindow.swift:487",
       "Sources/Riffle/Settings/SettingsWindow.swift:490",
-      "Sources/Riffle/App/AppDelegate.swift:446",
+      "Sources/Riffle/App/AppDelegate.swift:450",
       "Sources/Riffle/Onboarding/OnboardingWindow.swift:269"
     ],
     "code": "add(.permissions, L.t(\"Riffle'ı Yeniden Başlat\", \"Restart Riffle\"), SettingsAnchor.screenRecording, [PermissionText.restartForPreviews])"
@@ -2581,7 +2581,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsTransfer.swift:226",
-      "Sources/Riffle/App/AppDelegate.swift:467"
+      "Sources/Riffle/App/AppDelegate.swift:471"
     ],
     "code": "case \"shortcutsPaused\": return L.t(\"Kısayolları Duraklat\", \"Pause Shortcuts\")"
   },

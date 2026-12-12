@@ -8,8 +8,10 @@ import SwiftUI
 struct BrowserTab: Equatable {
     struct Ref: Equatable, Hashable {
         let pid: pid_t
-        /// The browser's own id for the window (a number in Safari, text in Chromium), and the tab's place in it, from 1.
-        let window: String
+        /// The browser's own id for the window, and the tab's place in it, counted from 1. Safari's id is a number,
+        /// Chromium's a text of digits, kept as a number here: a reference made only of numbers keeps SwitcherItem.Kind a
+        /// plain value, which Swift 6.3's optimizer needs (it crashed on a Kind holding a String, "Found ownership error").
+        let window: Int
         let index: Int
     }
 
@@ -90,8 +92,8 @@ enum BrowserTabs {
     static func parse(_ output: String, pid: pid_t, bundleID: String) -> [BrowserTab] {
         output.split(separator: rowSeparator).compactMap { row in
             let fields = row.split(separator: fieldSeparator, maxSplits: 3, omittingEmptySubsequences: false).map(String.init)
-            let window = fields.first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            guard fields.count == 4, !window.isEmpty, let index = Int(fields[1]) else { return nil }
+            guard fields.count == 4, let window = Int(fields[0].trimmingCharacters(in: .whitespacesAndNewlines)),
+                  let index = Int(fields[1]) else { return nil }
             let title = fields[2].trimmingCharacters(in: .whitespacesAndNewlines)
             let url = fields[3].trimmingCharacters(in: .whitespacesAndNewlines)
             guard !title.isEmpty || !url.isEmpty else { return nil }
@@ -102,7 +104,8 @@ enum BrowserTabs {
 
     /// The script that brings one tab forward: shown in its window, the window in front, the browser active.
     static func selectScript(_ tab: BrowserTab, family: Family) -> String {
-        let id = family == .safari ? String(Int(tab.ref.window) ?? 0) : quoted(tab.ref.window)
+        // Chromium compares its window ids as text.
+        let id = family == .safari ? String(tab.ref.window) : quoted(String(tab.ref.window))
         let window = "(first window whose id is \(id))"
         let show = family == .safari
             ? "set current tab of \(window) to tab \(tab.ref.index) of \(window)"

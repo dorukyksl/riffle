@@ -542,7 +542,7 @@ final class BrowserTabTests: XCTestCase {
             + "4172" + fs + "5" + fs + "" + fs + "https://appriffle.com/" + rs + "\n"
         let tabs = BrowserTabs.parse(output, pid: 77, bundleID: "com.google.Chrome")
         XCTAssertEqual(tabs.count, 2)
-        XCTAssertEqual(tabs[0].ref, BrowserTab.Ref(pid: 77, window: "4172", index: 2))
+        XCTAssertEqual(tabs[0].ref, BrowserTab.Ref(pid: 77, window: 4172, index: 2))
         XCTAssertEqual(tabs[0].title, "Riffle on GitHub")
         XCTAssertEqual(tabs[0].host, "github.com")
         // No title: its address stands in.
@@ -550,31 +550,41 @@ final class BrowserTabTests: XCTestCase {
     }
 
     func testBrokenRowsAreSkipped() {
-        let output = "" + fs + "1" + fs + "a" + fs + "b" + rs + "12" + fs + "x" + fs + "a" + fs + "b" + rs + "12" + fs + "3" + rs + rs
+        // No window id, a window id that isn't a number, a tab index that isn't one, too few fields.
+        let output = "" + fs + "1" + fs + "a" + fs + "b" + rs + "w1" + fs + "1" + fs + "a" + fs + "b" + rs
+            + "12" + fs + "x" + fs + "a" + fs + "b" + rs + "12" + fs + "3" + rs + rs
         XCTAssertEqual(BrowserTabs.parse(output, pid: 1, bundleID: "com.apple.Safari"), [])
         XCTAssertEqual(BrowserTabs.parse("", pid: 1, bundleID: "com.apple.Safari"), [])
+    }
+
+    /// Swift 6.3's optimizer (Xcode 26, what CI builds with) crashes on SwitcherUI when SwitcherItem.Kind holds anything
+    /// that needs reference counting, such as a String: a tab's reference must stay plain numbers.
+    func testARowsKindStaysAPlainValue() {
+        XCTAssertTrue(_isPOD(SwitcherItem.Kind.self))
+        XCTAssertTrue(_isPOD(BrowserTab.Ref.self))
     }
 
     func testScriptsNeverStartABrowser() {
         for (id, family) in BrowserTabs.browsers {
             XCTAssertTrue(BrowserTabs.listScript(bundleID: id, family: family).hasPrefix("if application id \"\(id)\" is running then"))
-            let tab = BrowserTab(ref: .init(pid: 1, window: "9", index: 3), bundleID: id, title: "t", url: "u")
+            let tab = BrowserTab(ref: .init(pid: 1, window: 9, index: 3), bundleID: id, title: "t", url: "u")
             XCTAssertTrue(BrowserTabs.selectScript(tab, family: family).hasPrefix("if application id \"\(id)\" is running then"))
         }
     }
 
     func testTheWindowIsNamedTheWayEachBrowserKeepsIt() {
-        let safari = BrowserTab(ref: .init(pid: 1, window: "9", index: 3), bundleID: "com.apple.Safari", title: "t", url: "u")
+        let safari = BrowserTab(ref: .init(pid: 1, window: 9, index: 3), bundleID: "com.apple.Safari", title: "t", url: "u")
         XCTAssertTrue(BrowserTabs.selectScript(safari, family: .safari).contains("first window whose id is 9)"))
         XCTAssertTrue(BrowserTabs.selectScript(safari, family: .safari).contains("set current tab of"))
-        // Chromium keeps window ids as text; anything odd in one stays inside the string.
-        let chrome = BrowserTab(ref: .init(pid: 1, window: "12\"x", index: 3), bundleID: "com.google.Chrome", title: "t", url: "u")
-        XCTAssertTrue(BrowserTabs.selectScript(chrome, family: .chromium).contains("first window whose id is \"12\\\"x\")"))
+        // Chromium compares its window ids as text.
+        let chrome = BrowserTab(ref: .init(pid: 1, window: 12, index: 3), bundleID: "com.google.Chrome", title: "t", url: "u")
+        XCTAssertTrue(BrowserTabs.selectScript(chrome, family: .chromium).contains("first window whose id is \"12\")"))
+        XCTAssertEqual(BrowserTabs.quoted("a\"b\\c"), "\"a\\\"b\\\\c\"")
         XCTAssertTrue(BrowserTabs.selectScript(chrome, family: .chromium).contains("set active tab index of"))
     }
 
     private func tab(_ title: String, _ url: String, browser: String = "com.google.Chrome", index: Int = 2) -> SwitcherItem {
-        SwitcherItem.tab(BrowserTab(ref: .init(pid: 99_901, window: "7", index: index), bundleID: browser, title: title, url: url))
+        SwitcherItem.tab(BrowserTab(ref: .init(pid: 99_901, window: 7, index: index), bundleID: browser, title: title, url: url))
     }
 
     func testATabIsFoundByItsAddressNotItsBrowsersName() {
@@ -604,14 +614,14 @@ final class BrowserTabTests: XCTestCase {
         _ = NSApplication.shared
         let screen = try XCTUnwrap(NSScreen.main ?? NSScreen.screens.first)
         let session = SwitcherSession(profile: ShortcutProfile.defaults[0], hold: .option, items: [], screen: screen, searching: true, sticky: true)
-        let tab = SwitcherItem.tab(BrowserTab(ref: .init(pid: 1, window: "9", index: 3), bundleID: "com.apple.Safari", title: "Docs", url: "https://x.org"))
+        let tab = SwitcherItem.tab(BrowserTab(ref: .init(pid: 1, window: 9, index: 3), bundleID: "com.apple.Safari", title: "Docs", url: "https://x.org"))
         session.tabs = [tab]
         XCTAssertTrue(session.searchPool(for: "").isEmpty)
         XCTAssertTrue(session.searchPool(for: "  ").isEmpty)
         XCTAssertEqual(session.searchPool(for: "do").map(\.id), [tab.id])
         session.query = "do"
         XCTAssertEqual(session.searchTotal, 1)
-        XCTAssertEqual(tab.browserTab?.ref, BrowserTab.Ref(pid: 1, window: "9", index: 3))
+        XCTAssertEqual(tab.browserTab?.ref, BrowserTab.Ref(pid: 1, window: 9, index: 3))
         XCTAssertTrue(tab.isTab)
         XCTAssertNil(tab.wid)
         XCTAssertFalse(tab.isWindowless)
