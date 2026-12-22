@@ -317,5 +317,7 @@
   "Open Automation Settings": "「オートメーション」設定を開く",
   "Browser tab: press ↩ to bring it forward": "ブラウザのタブ：↩ で手前に表示",
   "Only the preview, no panel": "プレビューのみ（パネルなし）",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "切り替え中は選択したウインドウだけがその場所に表示され、名前は画面下部に出ます。検索するとパネルが開きます。"
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "切り替え中は選択したウインドウだけがその場所に表示され、名前は画面下部に出ます。検索するとパネルが開きます。",
+  "Still open": "開いたまま",
+  "Still open: it may be asking you something": "まだ開いています：確認を求めている可能性があります"
 }

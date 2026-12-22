@@ -317,5 +317,7 @@
   "Open Automation Settings": "Otwórz ustawienia automatyzacji",
   "Browser tab: press ↩ to bring it forward": "Karta przeglądarki: naciśnij ↩, aby ją przenieść na wierzch",
   "Only the preview, no panel": "Tylko podgląd, bez panelu",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Podczas przełączania widać tylko wybrane okno, na jego miejscu, z nazwą na dole ekranu. Wyszukiwanie nadal otwiera panel."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Podczas przełączania widać tylko wybrane okno, na jego miejscu, z nazwą na dole ekranu. Wyszukiwanie nadal otwiera panel.",
+  "Still open": "Nadal otwarte",
+  "Still open: it may be asking you something": "Nadal otwarte: może czekać na odpowiedź"
 }

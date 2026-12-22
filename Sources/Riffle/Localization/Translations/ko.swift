@@ -247,6 +247,8 @@ extension Translations {
         "Space": "스페이스",
         "Stage": "스테이지",
         "Start Riffle when you log in": "로그인 시 Riffle 열기",
+        "Still open": "아직 열려 있음",
+        "Still open: it may be asking you something": "아직 열려 있음: 응답을 기다리는 중일 수 있습니다",
         "Style": "스타일",
         "Subtle haptic feedback on selection": "선택이 바뀔 때 가벼운 햅틱 피드백",
         "Swipe on the trackpad": "트랙패드에서 쓸어넘기기",

@@ -139,7 +139,9 @@ final class WindowStore {
         }
         let gone = windows.values.filter { $0.pid == pid }.map(\.wid)
         gone.forEach(removeWindow)
-        quitting[pid] = nil
+        if let asked = departures.forget(.app(pid)) {
+            Log.info("quit: \(Log.app(app.bundleID, pid: pid)) was gone after \(String(format: "%.1f", Self.now - asked)) s")
+        }
         scanNeeds[pid] = nil
         examined[pid] = nil
         // Always: an app whose windows had already closed (most apps close them before exiting) is still on screen as an
@@ -164,19 +166,61 @@ final class WindowStore {
         }
     }
 
-    /// Apps asked to quit from the switcher, and when. While they wind down they aren't shown as apps without windows:
-    /// most close their windows first and exit a moment later.
-    private var quitting = [pid_t: TimeInterval]()
+    /// Apps asked to quit and windows asked to close from the switcher, until they're gone or have been visited.
+    private var departures = Departures()
+    private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
 
-    func markQuitting(_ pid: pid_t) {
-        quitting[pid] = ProcessInfo.processInfo.systemUptime
+    /// Call before quitting an app. False: it was asked a moment ago, don't ask again.
+    func willQuit(_ pid: pid_t) -> Bool {
+        let now = Self.now
+        guard let app = apps[pid] else { return true }
+        guard departures.ask(.app(pid), at: now) else { return false }
         notifyChange()
+        DispatchQueue.main.asyncAfter(deadline: .now() + Departures.patience) { [weak self, weak app] in
+            guard let self, let app, self.apps[pid] === app, !app.running.isTerminated else { return }
+            self.logWhatStayed("quit: \(Log.app(app.bundleID, pid: pid)) is still open after \(Departures.patience) s", app: app)
+            if self.departures.ranOut(.app(pid), askedAt: now, at: Self.now) { self.notifyChange() }
+        }
+        // By now it's listed again even without windows.
+        DispatchQueue.main.asyncAfter(deadline: .now() + Departures.windowlessPatience + 0.05) { [weak self] in self?.notifyChange() }
+        return true
     }
 
-    private func isQuitting(_ pid: pid_t) -> Bool {
-        guard let since = quitting[pid] else { return false }
-        // An app that asked to save, or refused, is back after a while.
-        return ProcessInfo.processInfo.systemUptime - since < 10
+    /// Call before closing a window. False: it was asked a moment ago, don't ask again.
+    func willClose(_ window: TrackedWindow) -> Bool {
+        let now = Self.now, wid = window.wid
+        let patience = window.isFullscreen ? Departures.fullscreenPatience : Departures.patience
+        guard departures.ask(.window(wid), patience: patience, at: now) else { return false }
+        DispatchQueue.main.asyncAfter(deadline: .now() + patience) { [weak self] in
+            // Closed windows can linger in the model until the next check; the WindowServer knows. One on another desktop
+            // isn't on screen either way: nothing is claimed about it.
+            guard let self, let window = self.windows[wid], let app = window.app,
+                  window.isMinimized || WindowServerInfo.describe([wid])[wid]?.isOnScreen == true else {
+                self?.departures.forget(.window(wid))
+                return
+            }
+            self.logWhatStayed("close: \(Log.app(app.bundleID, pid: app.pid)) #\(wid) is still open after \(patience) s", app: app)
+            if self.departures.ranOut(.window(wid), askedAt: now, at: Self.now) { self.notifyChange() }
+        }
+        return true
+    }
+
+    /// With what the app has in front, which says whether it's asking something (a sheet, a dialog).
+    private func logWhatStayed(_ message: String, app: TrackedApp) {
+        let element = app.element
+        limiter.submit(pid: app.pid, priority: .normal) {
+            // A window with a sheet on it is reported as either of the two.
+            let front = AXReader.focusedWindow(ofApp: element).map { window in
+                let asks = window.elements(kAXChildrenAttribute).contains { $0.string(kAXRoleAttribute) == kAXSheetRole }
+                return "\(window.string(kAXRoleAttribute) ?? "-")/\(window.string(kAXSubroleAttribute) ?? "-")\(asks ? " with a sheet" : "")"
+            }
+            Log.info("\(message), in front: \(front ?? "nothing")")
+        }
+    }
+
+    private func isStillOpen(_ pid: pid_t, _ wid: CGWindowID? = nil) -> Bool {
+        let now = Self.now
+        return departures.hasStayed(.app(pid), at: now) || wid.map { departures.hasStayed(.window($0), at: now) } ?? false
     }
 
     // MARK: - Scans
@@ -532,6 +576,7 @@ final class WindowStore {
         if let element = window.element { elementIndex[AXElementKey(element: element)] = nil }
         window.app?.observedWindows.remove(wid)
         if lastFocusedWID == wid { lastFocusedWID = nil }
+        departures.forget(.window(wid))
         onWindowRemoved?(wid)
     }
 
@@ -550,11 +595,15 @@ final class WindowStore {
         guard let window = windows[wid] else { return }
         window.focusStamp = nextStamp()
         window.app?.activationStamp = window.focusStamp
+        // The user is going there: whatever it has to say is in front of them.
+        departures.forget(.window(wid))
+        departures.forget(.app(window.pid))
         becameFocused(wid, stamp: window.focusStamp)
     }
 
     func markActivated(pid: pid_t) {
         apps[pid]?.activationStamp = nextStamp()
+        departures.forget(.app(pid))
     }
 
     /// `reserved` was taken when the event arrived: answers come back from a concurrent queue in any order, and an
@@ -642,6 +691,7 @@ final class WindowStore {
             return
         }
         app.activationStamp = nextStamp()
+        departures.appCameForward(app.pid)
         // An app that wasn't ready when it launched gets another chance to tell us about its windows.
         if app.observer == nil, !app.isAttachingObserver { attachObserver(app) }
         let pid = app.pid
@@ -943,7 +993,7 @@ final class WindowStore {
             WindowFilter.App(pid: app.pid, bundleID: app.bundleID, name: app.name, isHidden: app.isHidden,
                              activationStamp: app.activationStamp, launchDate: app.running.launchDate,
                              canListWithoutWindows: app.running.activationPolicy == .regular && !app.running.isTerminated
-                                 && !app.isFinder && !isQuitting(app.pid))
+                                 && !app.isFinder && !departures.isLeavingWithoutWindows(app.pid, at: Self.now))
         }
         // Riffle's own windows (Settings, welcome) are listed like any other app's.
         let own = ownWindows
@@ -978,13 +1028,13 @@ final class WindowStore {
         return SwitcherItem(kind: .window(window.wid), pid: window.pid, appName: app.name, title: window.title, icon: app.icon,
                             isMinimized: window.isMinimized, isHidden: app.isHidden, isFullscreen: window.isFullscreen,
                             otherSpaceIndex: spaceIndex, frame: window.frame, bundleID: app.bundleID,
-                            bundlePath: DockBadges.key(for: app.bundleURL))
+                            bundlePath: DockBadges.key(for: app.bundleURL), isStillOpen: isStillOpen(window.pid, window.wid))
     }
 
     private func makeItem(app: TrackedApp) -> SwitcherItem {
         SwitcherItem(kind: .app(app.pid), pid: app.pid, appName: app.name, title: "", icon: app.icon, isMinimized: false,
                      isHidden: app.isHidden, isFullscreen: false, otherSpaceIndex: nil, frame: .zero, bundleID: app.bundleID,
-                     bundlePath: DockBadges.key(for: app.bundleURL))
+                     bundlePath: DockBadges.key(for: app.bundleURL), isStillOpen: isStillOpen(app.pid))
     }
 
     private func makeItem(own window: NSWindow) -> SwitcherItem? {

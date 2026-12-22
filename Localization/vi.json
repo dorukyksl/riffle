@@ -317,5 +317,7 @@
   "Open Automation Settings": "Mở cài đặt Tự động hóa",
   "Browser tab: press ↩ to bring it forward": "Tab trình duyệt: nhấn ↩ để đưa lên trước",
   "Only the preview, no panel": "Chỉ xem trước, không hiện bảng",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Khi chuyển qua lại, chỉ cửa sổ được chọn hiện ra tại chỗ, kèm tên ở cuối màn hình. Tìm kiếm vẫn mở bảng."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Khi chuyển qua lại, chỉ cửa sổ được chọn hiện ra tại chỗ, kèm tên ở cuối màn hình. Tìm kiếm vẫn mở bảng.",
+  "Still open": "Vẫn mở",
+  "Still open: it may be asking you something": "Vẫn đang mở: có thể đang chờ bạn trả lời"
 }

@@ -28,6 +28,7 @@ struct TileBlueprint: Equatable {
     let isHidden: Bool
     let isFullscreen: Bool
     let otherSpaceIndex: Int?
+    let isStillOpen: Bool
 
     init(_ item: SwitcherItem, look: TileLook) {
         self.look = look
@@ -38,6 +39,7 @@ struct TileBlueprint: Equatable {
         isHidden = item.isHidden
         isFullscreen = item.isFullscreen
         otherSpaceIndex = item.otherSpaceIndex
+        isStillOpen = item.isStillOpen
     }
 }
 

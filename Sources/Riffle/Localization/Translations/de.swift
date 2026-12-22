@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Leertaste",
         "Stage": "Bühne",
         "Start Riffle when you log in": "Riffle bei der Anmeldung öffnen",
+        "Still open": "Noch geöffnet",
+        "Still open: it may be asking you something": "Noch geöffnet: wartet vielleicht auf eine Antwort",
         "Style": "Stil",
         "Subtle haptic feedback on selection": "Dezentes haptisches Feedback bei der Auswahl",
         "Swipe on the trackpad": "Auf dem Trackpad streichen",

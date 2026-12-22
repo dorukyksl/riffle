@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Spacja",
         "Stage": "Scena",
         "Start Riffle when you log in": "Otwieraj Riffle podczas logowania",
+        "Still open": "Nadal otwarte",
+        "Still open: it may be asking you something": "Nadal otwarte: może czekać na odpowiedź",
         "Style": "Styl",
         "Subtle haptic feedback on selection": "Delikatna odpowiedź haptyczna przy zmianie zaznaczenia",
         "Swipe on the trackpad": "Przesuń na gładziku",

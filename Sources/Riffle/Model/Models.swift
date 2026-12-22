@@ -110,6 +110,8 @@ struct SwitcherItem {
     var appNameMatches: [Int] = []
     /// Bundle path, to match the app's Dock badge.
     var bundlePath: String? = nil
+    /// Asked to quit or close from the switcher, and still there: it may be asking something, or won't go.
+    var isStillOpen = false
     /// A tab's address, and the characters of its host a search matched.
     var url: String? = nil
     var hostMatches: [Int] = []

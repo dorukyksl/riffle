@@ -317,5 +317,7 @@
   "Open Automation Settings": "Открыть настройки автоматизации",
   "Browser tab: press ↩ to bring it forward": "Вкладка браузера: нажмите ↩, чтобы вывести ее вперед",
   "Only the preview, no panel": "Только предпросмотр, без панели",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "При переключении видно только выбранное окно на своем месте, а его название внизу экрана. Поиск по-прежнему открывает панель."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "При переключении видно только выбранное окно на своем месте, а его название внизу экрана. Поиск по-прежнему открывает панель.",
+  "Still open": "Всё ещё открыто",
+  "Still open: it may be asking you something": "Всё ещё открыто: возможно, ждёт вашего ответа"
 }

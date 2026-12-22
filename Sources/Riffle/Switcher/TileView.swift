@@ -299,7 +299,7 @@ final class TileView: NSView {
         case .list: buildListRow()
         }
         // Deck cells show their status in the header instead.
-        if Prefs.shared.showBadges, style != .deck { buildBadges() }
+        if style != .deck { buildBadges() }
         layoutContents()
         updateTitle()
         updateNumber()
@@ -342,7 +342,7 @@ final class TileView: NSView {
         iconLayer.frame = mirrored(icon)
         var right = bounds.width - inset
         if !statusLabel.isHidden {
-            let width = min(ceil(statusLabel.fittingSize.width) + 2, bounds.width * 0.4)
+            let width = min(ceil(statusLabel.fittingSize.width) + 2, bounds.width * (item.isStillOpen ? 0.55 : 0.4))
             let status = CGRect(x: right - width, y: inset + ((side - 18) / 2).rounded(), width: width, height: 18)
             statusLabel.frame = mirrored(status)
             right = status.minX - 6
@@ -538,16 +538,21 @@ final class TileView: NSView {
         if Prefs.shared.showSpaceNumbers, let space = item.otherSpaceIndex {
             parts.append(("square.on.square", "\(space)", L.f("%1$@. masaüstünde", "On desktop %1$@", space)))
         }
-        guard Prefs.shared.showBadges, !parts.isEmpty else { return nil }
+        if !Prefs.shared.showBadges { parts = [] }
+        // It answers something the user just did: it shows with the status symbols turned off too, and it has the header's
+        // little room to itself.
+        if item.isStillOpen { parts = [(stillOpenSymbol, TitleFormat.stillOpenWord, TitleFormat.stillOpenHint)] }
+        guard !parts.isEmpty else { return nil }
         let result = NSMutableAttributedString()
         let font = NSFont.systemFont(ofSize: max(size - 2, 11), weight: .semibold)
         for (offset, part) in parts.enumerated() {
+            let color: NSColor = part.0 == stillOpenSymbol ? .systemOrange : .secondaryLabelColor
             if offset > 0 { result.append(NSAttributedString(string: "  ", attributes: [.font: font])) }
             if let symbol = NSImage(systemSymbolName: part.0, accessibilityDescription: part.2)?
                 .withSymbolConfiguration(.init(pointSize: max(size - 3, 10), weight: .semibold)) {
                 let tinted = NSImage(size: symbol.size, flipped: false) { rect in
                     symbol.draw(in: rect)
-                    NSColor.secondaryLabelColor.set()
+                    color.set()
                     rect.fill(using: .sourceAtop)
                     return true
                 }
@@ -557,7 +562,7 @@ final class TileView: NSView {
                 result.append(NSAttributedString(attachment: attachment))
             }
             if let text = part.1 {
-                result.append(NSAttributedString(string: " " + text, attributes: [.font: font, .foregroundColor: NSColor.secondaryLabelColor]))
+                result.append(NSAttributedString(string: " " + text, attributes: [.font: font, .foregroundColor: color]))
             }
         }
         if rightToLeft {
@@ -570,6 +575,8 @@ final class TileView: NSView {
         return result
     }
 
+    private static let stillOpenSymbol = "exclamationmark.circle.fill"
+
     private func buildBadges() {
         var specs = [(String?, String?, String)]()
         if item.isWindowless { specs.append(("moon.zzz.fill", nil, L.t("Açık pencere yok", "No open windows"))) }
@@ -579,6 +586,11 @@ final class TileView: NSView {
         if item.isFullscreen { specs.append(("arrow.up.left.and.arrow.down.right", nil, L.t("Tam ekran", "Full screen"))) }
         if Prefs.shared.showSpaceNumbers, let space = item.otherSpaceIndex {
             specs.append(("square.on.square", "\(space)", L.f("%1$@. masaüstünde", "On desktop %1$@", space)))
+        }
+        if !Prefs.shared.showBadges { specs = [] }
+        // By itself, as in the deck's header; an icon tile has room for the symbol only.
+        if item.isStillOpen {
+            specs = [(TileView.stillOpenSymbol, style == .appIcons ? nil : TitleFormat.stillOpenWord, TitleFormat.stillOpenHint)]
         }
         guard !specs.isEmpty else { return }
         badges = specs.map { BadgeView(symbol: $0.0, text: $0.1, tooltip: $0.2, rightToLeft: layout.isRightToLeft) }
@@ -620,6 +632,13 @@ final class TileView: NSView {
                 var title = mirrored(titleLabel.frame)
                 title.size.width = max(x - 4 - title.minX, 10)
                 titleLabel.frame = mirrored(title)
+            } else {
+                for label in [titleLabel, subtitleLabel] {
+                    var frame = mirrored(label.frame)
+                    guard frame.maxX > x - 4 else { continue }
+                    frame.size.width = max(x - 4 - frame.minX, 10)
+                    label.frame = mirrored(frame)
+                }
             }
         }
     }

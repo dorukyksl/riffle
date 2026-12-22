@@ -155,7 +155,7 @@ enum QuitTest {
             switcherListener?()
             let items = store.items(for: Prefs.shared.profiles[0], screen: NSScreen.main).filter { $0.pid == pid }
             var entry: [String: Any] = ["t": now(), "event": "change notification",
-                                        "appItems": items.map { $0.isWindowless ? "app without windows" : "window #\($0.wid ?? 0)" }]
+                                        "appItems": items.map { ($0.isWindowless ? "app without windows" : "window #\($0.wid ?? 0)") + ($0.isStillOpen ? ", still open" : "") }]
             if SwitcherController.shared.session != nil {
                 entry["misdirectedCards"] = misdirectedCards()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
@@ -178,7 +178,10 @@ enum QuitTest {
                     pid = app.processIdentifier
                     timeline.append(["t": now(), "event": "launched"])
                     // With RIFFLE_QUIT_TEST_PANEL set, the real switcher is open while it quits: count its cards for the app.
-                    let withPanel = ProcessInfo.processInfo.environment["RIFFLE_QUIT_TEST_PANEL"] != nil
+                    // Its value can name a layout ("list"); any other keeps the one in Settings.
+                    let layout = ProcessInfo.processInfo.environment["RIFFLE_QUIT_TEST_PANEL"]
+                    let withPanel = layout != nil
+                    if let style = layout.flatMap(SwitcherStyle.init(rawValue:)) { Prefs.shared.style = style }
                     func cardsShown() -> Int { SwitcherController.shared.ui.tiles.filter { $0.item.pid == pid }.count }
                     // A moment for Riffle to notice it (and its window, if it opens one), then quit it.
                     DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
@@ -190,7 +193,7 @@ enum QuitTest {
                         DispatchQueue.main.asyncAfter(deadline: .now() + (withPanel ? 0.6 : 0)) {
                             timeline.append(["t": now(), "event": "quit requested"])
                             // Exactly what the switcher's quit button and Q key do.
-                            WindowStore.shared.markQuitting(pid)
+                            _ = WindowStore.shared.willQuit(pid)
                             WindowActions.quit(pid: pid)
                             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
                                 let listed = store.items(for: Prefs.shared.profiles[0], screen: NSScreen.main).contains { $0.pid == pid }
@@ -198,6 +201,8 @@ enum QuitTest {
                                                             "listedIfSummonedNow": listed]
                                 if withPanel {
                                     entry["cardsStillInOpenPanel"] = cardsShown()
+                                    entry["cardsSayingStillOpen"] = SwitcherController.shared.ui.tiles.filter { $0.item.pid == pid && $0.item.isStillOpen }.count
+                                    entry["misdirectedCards"] = misdirectedCards()
                                     SwitcherController.shared.cancel()
                                 }
                                 timeline.append(entry)
@@ -221,7 +226,8 @@ enum QuitTest {
 }
 
 /// `Riffle --diag-close <folder> <path>`: opens <path> (a folder opens a Finder window), then closes the new window the
-/// way the switcher's close button does, and reports whether it really went away, to <folder>/close.json.
+/// way the switcher's close button does, and reports whether it really went away, to <folder>/close.json. For an app, only
+/// a window of that app: never one the user happens to open meanwhile.
 enum CloseTest {
     static func run(outputDirectory: String, path: String) {
         Prefs.persists = false
@@ -239,9 +245,12 @@ enum CloseTest {
         }
         store.start {
             let before = Set(store.windows.keys)
+            let onlyApp = path.hasSuffix(".app") ? Bundle(path: path)?.bundleIdentifier : nil
             NSWorkspace.shared.open(URL(fileURLWithPath: path))
             func waitForWindow(_ attempt: Int) {
-                if let window = store.windows.values.first(where: { !before.contains($0.wid) }) {
+                if let window = store.windows.values.first(where: {
+                    !before.contains($0.wid) && (onlyApp == nil || $0.app?.bundleID == onlyApp)
+                }) {
                     report["window"] = "\(DiagnosticRecord.app(window.app, pid: window.pid)) #\(window.wid) frontmost=\(NSWorkspace.shared.frontmostApplication?.processIdentifier == window.pid)"
                     // Look at the close button and press it directly, recording every answer.
                     let button = window.element?.element(kAXCloseButtonAttribute)
@@ -255,7 +264,10 @@ enum CloseTest {
                         report["buttonEnabled"] = button.bool(kAXEnabledAttribute).map { "\($0)" } ?? "-"
                     }
                     // Exactly the switcher's close; then up to 3 s for it to leave the screen (Finder animates out).
-                    WindowActions.close(window.element, isFullscreen: window.isFullscreen)
+                    _ = store.willClose(window)
+                    // With RIFFLE_CLOSE_TEST_LOST set, without the element Riffle kept: the window has to be found again by its id.
+                    let lost = ProcessInfo.processInfo.environment["RIFFLE_CLOSE_TEST_LOST"] != nil
+                    WindowActions.close(lost ? nil : window.element, wid: window.wid, pid: window.pid, isFullscreen: window.isFullscreen)
                     func check(_ tries: Int) {
                         let description = WindowServerInfo.describe([window.wid])[window.wid]
                         if description == nil || description?.isOnScreen == false {
@@ -264,6 +276,8 @@ enum CloseTest {
                         }
                         guard tries < 12 else {
                             report["closedAfterSeconds"] = "still open after 3 s"
+                            report["markedStillOpen"] = store.items(for: Prefs.shared.profiles[0], screen: NSScreen.main)
+                                .first { $0.wid == window.wid }?.isStillOpen ?? false
                             return finish()
                         }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { check(tries + 1) }

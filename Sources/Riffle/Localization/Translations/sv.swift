@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Mellanslag",
         "Stage": "Scen",
         "Start Riffle when you log in": "Öppna Riffle när du loggar in",
+        "Still open": "Ännu öppet",
+        "Still open: it may be asking you something": "Fortfarande öppet: väntar kanske på ditt svar",
         "Style": "Stil",
         "Subtle haptic feedback on selection": "Diskret haptisk feedback när markeringen ändras",
         "Swipe on the trackpad": "Svep på styrplattan",

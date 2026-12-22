@@ -317,5 +317,7 @@
   "Open Automation Settings": "Öppna inställningar för automatisering",
   "Browser tab: press ↩ to bring it forward": "Webbläsarflik: tryck på ↩ för att ta fram den",
   "Only the preview, no panel": "Bara förhandsvisningen, ingen panel",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Medan du bläddrar syns bara det markerade fönstret, på sin plats, med namnet längst ned på skärmen. Sökningen öppnar fortfarande panelen."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Medan du bläddrar syns bara det markerade fönstret, på sin plats, med namnet längst ned på skärmen. Sökningen öppnar fortfarande panelen.",
+  "Still open": "Ännu öppet",
+  "Still open: it may be asking you something": "Fortfarande öppet: väntar kanske på ditt svar"
 }

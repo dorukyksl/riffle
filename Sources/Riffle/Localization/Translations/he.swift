@@ -247,6 +247,8 @@ extension Translations {
         "Space": "רווח",
         "Stage": "במה",
         "Start Riffle when you log in": "הפעלת Riffle בעת ההתחברות",
+        "Still open": "עדיין פתוח",
+        "Still open: it may be asking you something": "עדיין פתוח: ייתכן שמחכה לתשובה ממך",
         "Style": "סגנון",
         "Subtle haptic feedback on selection": "משוב הפטי עדין בעת בחירה",
         "Swipe on the trackpad": "החלקה על משטח המגע",

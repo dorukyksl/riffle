@@ -507,7 +507,8 @@ final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindo
         for (index, item) in newItems.enumerated() {
             let old = items[index]
             guard old.title != item.title || old.isMinimized != item.isMinimized || old.isHidden != item.isHidden
-                    || old.isFullscreen != item.isFullscreen || old.otherSpaceIndex != item.otherSpaceIndex else { continue }
+                    || old.isFullscreen != item.isFullscreen || old.otherSpaceIndex != item.otherSpaceIndex
+                    || old.isStillOpen != item.isStillOpen else { continue }
             let replaced = tiles[index]
             let blueprint = TileBlueprint(item, look: look)
             let tile: TileView

@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Пробел",
         "Stage": "Сцена",
         "Start Riffle when you log in": "Открывать Riffle при входе",
+        "Still open": "Всё ещё открыто",
+        "Still open: it may be asking you something": "Всё ещё открыто: возможно, ждёт вашего ответа",
         "Style": "Стиль",
         "Subtle haptic feedback on selection": "Легкий тактильный отклик при выборе",
         "Swipe on the trackpad": "Смахивание на трекпаде",

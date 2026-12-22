@@ -48,10 +48,14 @@ enum WindowActions {
     }
 
     fileprivate static func findElement(_ target: FocusTarget) -> AXUIElement? {
-        let app = AXUIElementCreateApplication(target.pid)
+        findElement(wid: target.wid, pid: target.pid)
+    }
+
+    private static func findElement(wid: CGWindowID, pid: pid_t) -> AXUIElement? {
+        let app = AXUIElementCreateApplication(pid)
         app.setMessagingTimeout(0.5)
         guard case .windows(let elements) = AXReader.windows(ofApp: app) else { return nil }
-        return elements.first { $0.windowID == target.wid }
+        return elements.first { $0.windowID == wid }
     }
 
     /// Occasionally every step reports success and another window still ends up on top, or the app doesn't come
@@ -105,29 +109,40 @@ enum WindowActions {
         }
     }
 
-    static func close(_ element: AXUIElement?, isFullscreen: Bool) {
-        guard let element else {
-            Log.warn("close: the window has no accessibility element yet")
-            return NSSound.beep()
-        }
+    static func close(_ element: AXUIElement?, wid: CGWindowID, pid: pid_t, isFullscreen: Bool) {
         func press() {
-            guard let button = element.element(kAXCloseButtonAttribute) else {
-                Log.warn("close: the window has no close button")
-                return DispatchQueue.main.async { NSSound.beep() }
-            }
-            let result = button.perform(kAXPressAction)
-            if result != .success { Log.warn("close: pressing the close button failed (\(result.rawValue))") }
+            var window = element
+            let answer = CloseSequence.run(
+                kept: { element.map(pressCloseButton) ?? .failed(.invalidUIElement) },
+                found: {
+                    guard let fresh = findElement(wid: wid, pid: pid) else { return nil }
+                    window = fresh
+                    return pressCloseButton(of: fresh)
+                },
+                cancel: { window?.element(kAXCancelButtonAttribute).map { CloseAnswer.pressing($0.perform(kAXPressAction)) } == .pressed })
+            guard answer != .pressed else { return }
+            let name = Log.app(NSRunningApplication(processIdentifier: pid)?.bundleIdentifier, pid: pid)
+            Log.warn("close: \(name) #\(wid) \(answer == .noButton ? "has no close button" : "couldn't be closed (\(answer))")")
+            DispatchQueue.main.async { NSSound.beep() }
         }
-        let lane = lane(for: element)
+        let lane = lanes.queue(for: pid)
         lane.async {
             if isFullscreen {
-                element.set(kAXFullScreenAttribute, kCFBooleanFalse)
+                element?.set(kAXFullScreenAttribute, kCFBooleanFalse)
                 // AX ignores the close button while the window animates out of fullscreen.
                 lane.asyncAfter(deadline: .now() + 1.0) { press() }
             } else {
                 press()
             }
         }
+    }
+
+    private static func pressCloseButton(of window: AXUIElement) -> CloseAnswer {
+        var raw: CFTypeRef?
+        let read = AXUIElementCopyAttributeValue(window, kAXCloseButtonAttribute as CFString, &raw)
+        if let answer = CloseAnswer.reading(read) { return answer }
+        guard let raw, CFGetTypeID(raw) == AXUIElementGetTypeID() else { return .noButton }
+        return .pressing((raw as! AXUIElement).perform(kAXPressAction))
     }
 
     static func toggleMinimized(_ element: AXUIElement?, isMinimized: Bool, isFullscreen: Bool) {
@@ -155,6 +170,7 @@ enum WindowActions {
         guard let running = NSRunningApplication(processIdentifier: pid), running.bundleIdentifier != "com.apple.finder" else {
             return NSSound.beep()
         }
+        // True only means it was asked: `Departures` sees whether it went.
         if !running.terminate() { Log.warn("quit: \(Log.app(running.bundleIdentifier, pid: pid)) refused to terminate") }
     }
 

@@ -41,6 +41,20 @@ enum LanguageAudit {
                     if let image = ui.captureOffscreen() { MockRender.write(image, folder.appendingPathComponent("switcher-\(name).png")) }
                 }
             }
+            // Asked to quit, and still open: the selected card and the smallest one say so, in every layout.
+            for (name, style) in [("still-open-deck", SwitcherStyle.deck), ("still-open-stage", .stage), ("still-open-icons", .appIcons),
+                                  ("still-open-list", .list), ("still-open-titles", .titles)] {
+                steps.append {
+                    prefs.style = style
+                    var (items, badges) = MockRender.items(MockRender.samples, language: language)
+                    for index in [1, 3] where items.indices.contains(index) { items[index].isStillOpen = true }
+                    ui.prepareOffscreen(items: items, selected: 1, searching: false, query: "", screen: screen,
+                                        appearance: NSAppearance(named: .darkAqua)!, badges: badges, total: items.count)
+                }
+                steps.append {
+                    if let image = ui.captureOffscreen() { MockRender.write(image, folder.appendingPathComponent("switcher-\(name).png")) }
+                }
+            }
             // "Only the preview": the chip that stands in for the panel, on a minimized window on another desktop.
             let chip = SelectionChip()
             steps.append {

@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Spasi",
         "Stage": "Panggung",
         "Start Riffle when you log in": "Buka Riffle saat masuk",
+        "Still open": "Masih terbuka",
+        "Still open: it may be asking you something": "Masih terbuka: mungkin sedang menanyakan sesuatu",
         "Style": "Gaya",
         "Subtle haptic feedback on selection": "Umpan balik haptik halus saat pilihan berubah",
         "Swipe on the trackpad": "Gesek di trackpad",

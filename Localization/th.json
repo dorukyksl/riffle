@@ -317,5 +317,7 @@
   "Open Automation Settings": "เปิดการตั้งค่าการทำงานอัตโนมัติ",
   "Browser tab: press ↩ to bring it forward": "แท็บเบราว์เซอร์: กด ↩ เพื่อนำมาด้านหน้า",
   "Only the preview, no panel": "แสดงเฉพาะตัวอย่าง ไม่แสดงแผง",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "ระหว่างสลับ จะเห็นเฉพาะหน้าต่างที่เลือก ณ ตำแหน่งจริง พร้อมชื่อที่ด้านล่างของหน้าจอ การค้นหายังคงเปิดแผง"
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "ระหว่างสลับ จะเห็นเฉพาะหน้าต่างที่เลือก ณ ตำแหน่งจริง พร้อมชื่อที่ด้านล่างของหน้าจอ การค้นหายังคงเปิดแผง",
+  "Still open": "ยังเปิดอยู่",
+  "Still open: it may be asking you something": "ยังเปิดอยู่: อาจกำลังรอคำตอบจากคุณ"
 }

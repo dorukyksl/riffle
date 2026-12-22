@@ -317,5 +317,7 @@
   "Open Automation Settings": "פתיחת הגדרות האוטומציה",
   "Browser tab: press ↩ to bring it forward": "כרטיסיית דפדפן: הקש ↩ כדי להביא אותה לקדמה",
   "Only the preview, no panel": "תצוגה מקדימה בלבד, בלי לוח",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "בזמן המעבר מוצג רק החלון הנבחר, במקומו, ושמו בתחתית המסך. החיפוש עדיין פותח את הלוח."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "בזמן המעבר מוצג רק החלון הנבחר, במקומו, ושמו בתחתית המסך. החיפוש עדיין פותח את הלוח.",
+  "Still open": "עדיין פתוח",
+  "Still open: it may be asking you something": "עדיין פתוח: ייתכן שמחכה לתשובה ממך"
 }

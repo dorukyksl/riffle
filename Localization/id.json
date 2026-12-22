@@ -317,5 +317,7 @@
   "Open Automation Settings": "Buka pengaturan Otomatisasi",
   "Browser tab: press ↩ to bring it forward": "Tab browser: tekan ↩ untuk membawanya ke depan",
   "Only the preview, no panel": "Hanya pratinjau, tanpa panel",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Saat berpindah, hanya jendela terpilih yang tampil di tempatnya, dengan namanya di bagian bawah layar. Pencarian tetap membuka panel."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Saat berpindah, hanya jendela terpilih yang tampil di tempatnya, dengan namanya di bagian bawah layar. Pencarian tetap membuka panel.",
+  "Still open": "Masih terbuka",
+  "Still open: it may be asking you something": "Masih terbuka: mungkin sedang menanyakan sesuatu"
 }

@@ -546,7 +546,9 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             return true
         }
         // The one-key commands go by the physical key (Settings → Shortcuts), whatever modifiers are down with it.
-        switch PanelKeyMap.current(Prefs.shared.panelKeys).command(for: UInt32(code)) {
+        let command = PanelKeyMap.current(Prefs.shared.panelKeys).command(for: UInt32(code))
+        if event.isARepeat, command?.repeats == false { return true }
+        switch command {
         case .search?: enterSearch()
         case .perform(let action)?: perform(action)
         case .move(let direction)?: move(direction)
@@ -614,7 +616,8 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         switch action {
         case .close:
             guard let window else { return NSSound.beep() }
-            WindowActions.close(window.element, isFullscreen: window.isFullscreen)
+            guard WindowStore.shared.willClose(window) else { return }
+            WindowActions.close(window.element, wid: window.wid, pid: window.pid, isFullscreen: window.isFullscreen)
         case .minimize:
             guard let window else { return NSSound.beep() }
             WindowActions.toggleMinimized(window.element, isMinimized: window.isMinimized, isFullscreen: window.isFullscreen)
@@ -624,7 +627,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         case .hide:
             WindowActions.toggleHidden(pid: item.pid)
         case .quit:
-            WindowStore.shared.markQuitting(item.pid)
+            guard WindowStore.shared.willQuit(item.pid) else { return }
             WindowActions.quit(pid: item.pid)
         }
     }
@@ -693,7 +696,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     }
 
     private func signature(_ items: [SwitcherItem]) -> String {
-        items.map { "\($0.id)|\($0.title)|\($0.isMinimized)|\($0.isHidden)|\($0.isFullscreen)|\($0.otherSpaceIndex ?? 0)" }
+        items.map { "\($0.id)|\($0.title)|\($0.isMinimized)|\($0.isHidden)|\($0.isFullscreen)|\($0.otherSpaceIndex ?? 0)|\($0.isStillOpen)" }
             .joined(separator: "\n")
     }
 

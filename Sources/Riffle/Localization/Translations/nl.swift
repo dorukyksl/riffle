@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Spatie",
         "Stage": "Podium",
         "Start Riffle when you log in": "Open Riffle bij inloggen",
+        "Still open": "Nog open",
+        "Still open: it may be asking you something": "Nog open: wacht misschien op je antwoord",
         "Style": "Stijl",
         "Subtle haptic feedback on selection": "Subtiele haptische feedback bij selectie",
         "Swipe on the trackpad": "Veeg op het trackpad",

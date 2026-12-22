@@ -317,5 +317,7 @@
   "Open Automation Settings": "فتح إعدادات الأتمتة",
   "Browser tab: press ↩ to bring it forward": "علامة تبويب في المتصفح: اضغط ↩ لإحضارها إلى المقدمة",
   "Only the preview, no panel": "المعاينة فقط، بدون اللوحة",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "أثناء التنقل تظهر النافذة المحددة فقط في مكانها، واسمها أسفل الشاشة. البحث لا يزال يفتح اللوحة."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "أثناء التنقل تظهر النافذة المحددة فقط في مكانها، واسمها أسفل الشاشة. البحث لا يزال يفتح اللوحة.",
+  "Still open": "لا يزال مفتوحًا",
+  "Still open: it may be asking you something": "لا يزال مفتوحًا: قد يكون بانتظار إجابتك"
 }

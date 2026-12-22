@@ -247,6 +247,8 @@ extension Translations {
         "Space": "空白鍵",
         "Stage": "舞台",
         "Start Riffle when you log in": "在登入時打開Riffle",
+        "Still open": "仍未關閉",
+        "Still open: it may be asking you something": "仍然開啟：可能正在等待你的回應",
         "Style": "樣式",
         "Subtle haptic feedback on selection": "選取項目變更時提供輕微的觸覺回饋",
         "Swipe on the trackpad": "在觸控式軌跡板上滑動",

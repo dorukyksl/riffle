@@ -81,6 +81,10 @@ enum TitleFormat {
     /// A browser tab, as a badge and VoiceOver say it.
     static var tabWord: String { L.t("Tarayıcı sekmesi", "Browser tab") }
 
+    /// Asked to quit or close, and still there: on the card, and as its tooltip and VoiceOver say it.
+    static var stillOpenWord: String { L.t("Hâlâ açık", "Still open") }
+    static var stillOpenHint: String { L.t("Hâlâ açık: bir şey soruyor olabilir", "Still open: it may be asking you something") }
+
     /// What VoiceOver reads for a row: its label first, as the card shows it, then what the label leaves out (the app's
     /// name or the window's title), then its state ("Inbox, Mail, minimized, Dock badge: 3").
     static func spokenDescription(of item: SwitcherItem, showing content: TitleContent = Prefs.shared.titleContent,
@@ -92,6 +96,7 @@ enum TitleFormat {
             parts = content == .windowTitle ? [item.title, item.appName] : [item.appName, item.title]
         }
         if item.isTab { parts.append(tabWord) }
+        if item.isStillOpen { parts.append(stillOpenHint) }
         if item.isMinimized { parts.append(L.t("Küçültülmüş", "Minimized")) }
         if item.isHidden { parts.append(L.t("Gizli", "Hidden")) }
         if item.isFullscreen { parts.append(L.t("Tam ekran", "Full screen")) }

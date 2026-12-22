@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Spazio",
         "Stage": "Palco",
         "Start Riffle when you log in": "Apri Riffle al login",
+        "Still open": "Ancora aperto",
+        "Still open: it may be asking you something": "Ancora aperto: forse attende una risposta",
         "Style": "Stile",
         "Subtle haptic feedback on selection": "Feedback aptico leggero alla selezione",
         "Swipe on the trackpad": "Scorri sul trackpad",

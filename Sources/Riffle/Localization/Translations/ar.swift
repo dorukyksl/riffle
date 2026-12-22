@@ -247,6 +247,8 @@ extension Translations {
         "Space": "مسافة",
         "Stage": "مسرح",
         "Start Riffle when you log in": "تشغيل Riffle عند تسجيل الدخول",
+        "Still open": "لا يزال مفتوحًا",
+        "Still open: it may be asking you something": "لا يزال مفتوحًا: قد يكون بانتظار إجابتك",
         "Style": "النمط",
         "Subtle haptic feedback on selection": "استجابة لمسية خفيفة عند التحديد",
         "Swipe on the trackpad": "التمرير على لوحة التعقب",

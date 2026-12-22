@@ -21,10 +21,9 @@ enum Permissions {
     }
 
     static func openAccessibilitySettings() {
-        // From macOS 27.3 the pane this names is another one, and the link may lead nowhere: Privacy & Security itself,
-        // where the new pane is the first thing to look for.
-        open(addsByHand ? "x-apple.systempreferences:com.apple.preference.security"
-                        : "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+        // On macOS 27.3 this opens System & App Protection Override, where Riffle is listed (the new Accessibility pane is
+        // Privacy_AccessibilityApps).
+        open("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
     }
 
     /// macOS 27.3 moved apps like Riffle to System & App Protection Override, and there the prompt may add nothing to the

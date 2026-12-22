@@ -247,6 +247,8 @@ extension Translations {
         "Space": "เว้นวรรค",
         "Stage": "เวที",
         "Start Riffle when you log in": "เปิด Riffle เมื่อเข้าสู่ระบบ",
+        "Still open": "ยังเปิดอยู่",
+        "Still open: it may be asking you something": "ยังเปิดอยู่: อาจกำลังรอคำตอบจากคุณ",
         "Style": "รูปแบบ",
         "Subtle haptic feedback on selection": "การตอบสนองแบบสัมผัสเบาๆ เมื่อเลือก",
         "Swipe on the trackpad": "ปัดบนแทร็คแพด",

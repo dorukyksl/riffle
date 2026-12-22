@@ -317,5 +317,7 @@
   "Open Automation Settings": "打开“自动化”设置",
   "Browser tab: press ↩ to bring it forward": "浏览器标签页：按 ↩ 将其带到最前面",
   "Only the preview, no panel": "仅预览，不显示面板",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "切换时只在原位显示所选窗口，名称显示在屏幕底部。搜索时仍会打开面板。"
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "切换时只在原位显示所选窗口，名称显示在屏幕底部。搜索时仍会打开面板。",
+  "Still open": "仍未关闭",
+  "Still open: it may be asking you something": "仍处于打开状态：可能正在等待你的回应"
 }

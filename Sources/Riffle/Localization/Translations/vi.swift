@@ -247,6 +247,8 @@ extension Translations {
         "Space": "Dấu cách",
         "Stage": "Sân khấu",
         "Start Riffle when you log in": "Mở Riffle khi đăng nhập",
+        "Still open": "Vẫn mở",
+        "Still open: it may be asking you something": "Vẫn đang mở: có thể đang chờ bạn trả lời",
         "Style": "Kiểu",
         "Subtle haptic feedback on selection": "Phản hồi xúc giác nhẹ khi chọn",
         "Swipe on the trackpad": "Vuốt trên bàn di chuột",

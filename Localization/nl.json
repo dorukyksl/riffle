@@ -317,5 +317,7 @@
   "Open Automation Settings": "Open Automatisering-instellingen",
   "Browser tab: press ↩ to bring it forward": "Browsertabblad: druk op ↩ om het naar voren te halen",
   "Only the preview, no panel": "Alleen de voorvertoning, geen paneel",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Tijdens het doorlopen zie je alleen het geselecteerde venster, op zijn plek, met de naam onderaan het scherm. Zoeken opent nog steeds het paneel."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Tijdens het doorlopen zie je alleen het geselecteerde venster, op zijn plek, met de naam onderaan het scherm. Zoeken opent nog steeds het paneel.",
+  "Still open": "Nog open",
+  "Still open: it may be asking you something": "Nog open: wacht misschien op je antwoord"
 }

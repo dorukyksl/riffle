@@ -317,5 +317,7 @@
   "Open Automation Settings": "Ouvrir les réglages d’automatisation",
   "Browser tab: press ↩ to bring it forward": "Onglet du navigateur : appuie sur ↩ pour l’amener au premier plan",
   "Only the preview, no panel": "Seulement l’aperçu, sans panneau",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Pendant que tu parcours, seule la fenêtre sélectionnée apparaît, à sa place, avec son nom en bas de l’écran. La recherche ouvre toujours le panneau."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Pendant que tu parcours, seule la fenêtre sélectionnée apparaît, à sa place, avec son nom en bas de l’écran. La recherche ouvre toujours le panneau.",
+  "Still open": "Encore ouvert",
+  "Still open: it may be asking you something": "Toujours ouvert : attend peut-être une réponse"
 }

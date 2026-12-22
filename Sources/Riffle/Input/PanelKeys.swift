@@ -6,6 +6,13 @@ enum PanelCommand: Equatable {
     case search
     case perform(SwitcherAction)
     case move(TileLayout.Move)
+
+    /// Whether holding the key down does it over and over. Moving does; an action doesn't: a W held a moment too long would
+    /// close the next window too, and an H would hide the app and bring it back.
+    var repeats: Bool {
+        if case .move = self { return true }
+        return false
+    }
 }
 
 /// A key the switcher listens for that can be changed in Settings. Search has two (S and /).

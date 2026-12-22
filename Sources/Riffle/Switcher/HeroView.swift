@@ -231,6 +231,9 @@ final class HeroView: FlippedView {
 
     static func chips(for item: SwitcherItem, rightToLeft: Bool = false) -> [NSView] {
         var result = [NSView]()
+        if item.isStillOpen {
+            result.append(Chip(symbol: "exclamationmark.circle.fill", text: TitleFormat.stillOpenWord, tint: .systemOrange, rightToLeft: rightToLeft))
+        }
         if let space = item.otherSpaceIndex, Prefs.shared.showSpaceNumbers {
             result.append(Chip(symbol: "square.on.square", text: L.f("Masaüstü %1$@", "Desktop %1$@", space), rightToLeft: rightToLeft))
         }

@@ -317,5 +317,7 @@
   "Open Automation Settings": "자동화 설정 열기",
   "Browser tab: press ↩ to bring it forward": "브라우저 탭: ↩ 키로 앞으로 가져오기",
   "Only the preview, no panel": "미리보기만, 패널 없이",
-  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "전환하는 동안 선택한 윈도우만 제자리에 보이고, 이름은 화면 아래쪽에 표시됩니다. 검색하면 패널이 열립니다."
+  "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "전환하는 동안 선택한 윈도우만 제자리에 보이고, 이름은 화면 아래쪽에 표시됩니다. 검색하면 패널이 열립니다.",
+  "Still open": "아직 열려 있음",
+  "Still open: it may be asking you something": "아직 열려 있음: 응답을 기다리는 중일 수 있습니다"
 }
