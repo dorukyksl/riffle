@@ -1,8 +1,36 @@
+<div align="center">
+
+<img src="website/img/icon-256.png" width="112" height="112" alt="">
+
 # Riffle
 
-A window switcher for macOS. Hold ⌥ and press Tab to flip through **every window on every desktop**, like riffling through a deck of cards. Written in Swift for macOS 26 and its Liquid Glass design.
+A window switcher for macOS: hold ⌥, press Tab, and flip through **every window on every desktop**.
 
-![Riffle's deck: windows with their icons, titles and live previews](docs/deck-dark.png)
+<a href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><img src="docs/download.svg" width="232" height="52" alt="Download Riffle"></a>
+
+**macOS 26 or later, Apple silicon and Intel.** Free and open source ([GPL-3.0](LICENSE)).
+
+</div>
+
+![Holding ⌥ and pressing Tab opens Riffle over the desktop; the selection moves along to Mail. Then S and a few letters, typo included, find a Safari window.](docs/riffle.webp)
+
+<sub>Drawn from sample windows with the project's own tools (`Marketing/film`), not a recording of anyone's screen.</sub>
+
+Riffle shows windows, not just apps, including the ones on other desktops, in full screen, minimized or hidden, and you go through them like a deck of cards. Let go to switch, or press `S` and type a few letters to find one. It's written in Swift for macOS 26 and its Liquid Glass design.
+
+## Install
+
+1. [Download Riffle.dmg](https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg), open it and drag Riffle onto Applications. It's signed and notarized by Apple.
+2. Open Riffle and give it **Accessibility**, which it needs to find your windows and switch to them. **Screen Recording** is optional: it draws the live previews, and without it you see app icons.
+3. Hold ⌥ and press Tab.
+
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask dorukyksl/riffle/riffle
+```
+
+Riffle keeps itself up to date, asking before it installs anything. Questions are answered on the [help page](https://appriffle.com/help).
 
 ## Layouts
 
@@ -17,9 +45,15 @@ A window switcher for macOS. Hold ⌥ and press Tab to flip through **every wind
 - **Titles**: a compact list with an icon and a title per row, as wide as the longest title. The lightest layout: no thumbnails are captured.
 - **List**: the windows on the left, a large preview of the selected one on the right.
 
+![The Deck layout, dark: windows with their icons, titles and live previews](docs/deck-dark.png)
+
+![The List layout: seven windows on the left, a large preview of the selected one on the right](docs/list.png)
+
 Every layout works in dark and light mode. The size is **Automatic** (default), extra small, small, medium, large or extra large. Automatic sizes the deck by the number of windows: a few show large, and as more open the cells shrink until all of them fit on screen (past the smallest readable size the deck scrolls).
 
 ## Features
+
+![Search: "kyoto" typed, one of 13 windows found, on another desktop and in full screen](docs/search.png)
 
 | | |
 |---|---|
@@ -44,6 +78,29 @@ Every layout works in dark and light mode. The size is **Automatic** (default), 
 | **Fast and steady** | Windows are tracked through accessibility notifications with small targeted scans, not a full rescan on every press; reopening the panel reuses its cards and takes about a millisecond. Questions to other apps are capped and time out, so one frozen app can't hold up switching. |
 | **Updates** | Once a day Riffle reads its update feed at appriffle.com (Settings → About turns that off) and offers a new version, never installing one without asking. Found just after launch or after the Mac sat idle, it comes up in Sparkle's window; found while someone is busy, it waits in the menu bar menu. **Check for Updates…** is in that menu and in Settings → About, next to the support address, help@appriffle.com. |
 | **Private** | Nothing Riffle sees leaves the Mac. Previews live in memory only. The log never contains window titles and names apps only by bundle identifier. The update check is its only connection, and says no more than which version is asking (`Riffle/<version> Sparkle/<version>`) and, like any web request, the preferred language. |
+
+## Riffle and AltTab
+
+[AltTab](https://alt-tab.app) is the window switcher many Mac users already know, and a good one. It's free and open source too, with an optional paid Pro. The two overlap a lot; here is how they compare.
+
+| | Riffle | AltTab |
+|---|---|---|
+| Price | Free | Free, with an optional Pro: $9.99 once (updates for the current major version) or $24.99 for life |
+| License | GPL-3.0 | GPL-3.0 |
+| Runs on | **macOS 26 or later** | **macOS 12 or later** |
+| Around since | 2026 | 2018 |
+| Every window on every desktop, minimized and hidden ones too | Yes | Yes |
+| Live previews | Yes | Yes |
+| Search by typing | Yes | Pro |
+| App icons or titles instead of previews | Yes | Pro |
+| Previews sized to how many windows there are | Yes | Pro |
+| Up to 9 shortcuts | Yes | Pro |
+
+Every new AltTab install has all of Pro for its first 14 days.
+
+**Choose AltTab** if your Mac runs anything older than macOS 26, or if you'd rather have the switcher with years of use and fixes behind it. If its free version already does what you need, there's no reason to change. **Try Riffle** if you're on macOS 26 or later and want search, the other layouts or several shortcuts without paying. It's young, so bug reports help a lot: [open an issue](https://github.com/dorukyksl/riffle/issues) (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+AltTab's details are from [its site](https://alt-tab.app) and [pricing page](https://alt-tab.app/pricing), read on 26 December 2026. Its prices are the ones for the US; they differ by country.
 
 ## Building
 
@@ -109,7 +166,7 @@ When a string is added, `check` lists the missing translations, and the unit tes
 
 ## Website
 
-`website/` holds a static site that needs no build: the landing page and a help page (`help.html`) with the install steps and the questions.
+`website/` holds a static site that needs no build: the landing page, a help page (`help.html`) with the install steps and the questions, and a comparison with AltTab (`alttab-alternative.html`). `sitemap.xml` lists them for search engines (the Worker's `robots.txt` points to it) and `llms.txt` sums them up for AI assistants.
 
 ```bash
 python3 -m http.server 8737 --directory website   # http://127.0.0.1:8737
@@ -128,7 +185,7 @@ The page has one look whatever the Mac's appearance: the app icon's dusk at the 
 
 All of them run a copy of the switcher written for the page, with the app's order, badges and search ranking, on sample windows. To check that copy against the app, `./Scripts/site-images.sh --reference <folder>` has Riffle draw the same windows in every layout.
 
-Every download button links `download/Riffle.dmg`, made by `Scripts/make-dmg.sh`. Opened, the image shows one small window the way Mac apps are installed: Riffle and a link to Applications on the icon's dusk with an arrow between them, and the volume wears Riffle's icon. `Scripts/dmg-layout.py` lays that window out by writing Finder's `.DS_Store` directly (standard library only, no Finder scripting); its picture is `Resources/dmg/background.png` and `background@2x.png`, drawn from `background.html` by `Scripts/dmg-background.sh`. After packing, the script mounts the image and checks both architectures, the signature, the version, the window's files, and that macOS resolves the picture's alias (`Scripts/check-alias.swift`). The folder is in `.gitignore`, so the image never enters the history; the deploy uploads it from there. Signed with a Developer ID (which `Scripts/build.sh` picks over Apple Development, with a secure timestamp), the app and then the image are sent to Apple's notary and the tickets stapled to both, so they open without a warning, offline too, and the check ends with Gatekeeper's own verdict. The notary's credentials go in the keychain once: `xcrun notarytool store-credentials riffle-notary --apple-id <Apple ID> --team-id <team ID>` (it asks for an app-specific password).
+Every download button links the newest GitHub release's `Riffle.dmg` (`https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg`), so downloads are counted in one place. The same image stays on the site as `download/Riffle.dmg`, for links made before that. `Scripts/make-dmg.sh` makes it. Opened, the image shows one small window the way Mac apps are installed: Riffle and a link to Applications on the icon's dusk with an arrow between them, and the volume wears Riffle's icon. `Scripts/dmg-layout.py` lays that window out by writing Finder's `.DS_Store` directly (standard library only, no Finder scripting); its picture is `Resources/dmg/background.png` and `background@2x.png`, drawn from `background.html` by `Scripts/dmg-background.sh`. After packing, the script mounts the image and checks both architectures, the signature, the version, the window's files, and that macOS resolves the picture's alias (`Scripts/check-alias.swift`). The folder is in `.gitignore`, so the image never enters the history; the deploy uploads it from there. Signed with a Developer ID (which `Scripts/build.sh` picks over Apple Development, with a secure timestamp), the app and then the image are sent to Apple's notary and the tickets stapled to both, so they open without a warning, offline too, and the check ends with Gatekeeper's own verdict. The notary's credentials go in the keychain once: `xcrun notarytool store-credentials riffle-notary --apple-id <Apple ID> --team-id <team ID>` (it asks for an app-specific password).
 
 ### Releasing an update
 
@@ -136,7 +193,14 @@ Installed copies update themselves through [Sparkle](https://sparkle-project.org
 
 1. Raise `VERSION` in `Scripts/build.sh`, and write what changed in `ReleaseNotes/<version>.md` if you like (Markdown, shown in the update window).
 2. `./Scripts/make-dmg.sh`: besides `download/Riffle.dmg` it puts the same notarized image in `website/updates/` as `Riffle-<version>-<build>.dmg` and writes `website/updates/appcast.xml` to list it, signing both the image and the feed with Riffle's update key.
-3. Deploy (below), then commit `appcast.xml`: the next release writes it again from this one.
+3. Commit `appcast.xml` (the next release writes it again from this one) and push.
+4. Make the GitHub release from the same image, before deploying: the site's download buttons link to it, always under the name `Riffle.dmg`.
+
+   ```bash
+   gh release create v<version> website/download/Riffle.dmg --title "Riffle <version>" --notes-file ReleaseNotes/<version>.md
+   ```
+5. Deploy (below), from the folder `make-dmg.sh` ran in: `website/download/` and the image in `website/updates/` aren't in the repository, and a deploy from a fresh clone would take them off the site.
+6. Raise `version` and `sha256` in the Homebrew tap's `Casks/riffle.rb`.
 
 Installed copies check `https://appriffle.com/updates/appcast.xml` (`SUFeedURL`), and accept only an image signed with the private half of `SUPublicEDKey` (`UPDATE_KEY` in `Scripts/build.sh`), carrying an app signed with the same Developer ID, from a feed that's signed too (`SUVerifyUpdateBeforeExtraction`, `SURequireSignedFeed`). Never edit the feed by hand: run the script again. The private key is in the login keychain as "Private key for signing Sparkle updates", account `riffle`. It can't be recovered, so keep a copy somewhere safe, such as a password manager: `.build/artifacts/sparkle/Sparkle/bin/generate_keys --account riffle -x <file>` writes it to a file; put it away and delete the file. Without it, a new key can only reach installed copies through an image signed with the same Developer ID. Riffle 1.0.0 predates all of this, so its users download a new version by hand once.
 
@@ -146,10 +210,14 @@ Mail to help@appriffle.com reaches the owner's inbox through Cloudflare Email Ro
 
 The site is published at appriffle.com by a Cloudflare Worker (`Cloudflare/worker.js`, configured in `Cloudflare/wrangler.jsonc`) that serves `website/` and sends www to the bare domain. With `INVITE_SHA256` empty the site is public. With the SHA-256 of an invite code there, it's shared by invitation, as it was while friends tried Riffle: the link `https://appriffle.com/?invite=<code>` opens the site and leaves a cookie for 90 days, anyone else gets one page saying the site is invite-only, and nothing is indexed; a new hash and a deploy close the old link. `/updates/` stays open either way, so installed copies keep finding their updates.
 
+The moving picture at the top of this README is `node Marketing/film/render.cjs --loop`, drawn from the same sample windows. The pictures of the List layout and of search are the app's own drawing of them (`--site-images`), set on the icon's sunset.
+
 No picture on the site shows a real window. The sample windows are HTML mockups in `website/mock-windows`, photographed by Chrome in headless mode; the app icons are macOS's own, read from the apps' bundles (`Scripts/site-assets.sh`, which needs Google Chrome). The logo at the top is the app icon in its parts, drawn by `Scripts/make-icon.swift --layers`, so its cards can fan out. Both scripts need cwebp (`brew install webp`). The fonts are Bricolage Grotesque and Geist (SIL OFL) and the symbols Phosphor (MIT); their licenses are in their folders.
 
 ## License
 
 Copyright © 2026 Riffle. Riffle is free software under the GNU General Public License, version 3 ([LICENSE](LICENSE)): you can use, study, change and share it, and anything built from it is shared under the same terms.
 
-Not covered by that license: Sparkle (MIT), which Swift Package Manager fetches; the website's fonts Bricolage Grotesque and Geist (SIL OFL) and its Phosphor symbols (MIT), whose licenses are in `website/fonts` and `website/icons`; and the other makers' app icons the website's sample windows show, which aren't in the repository: `Scripts/site-assets.sh` reads them from the Mac's own apps into `website/img/apps`.
+Not covered by that license: Sparkle (MIT), which Swift Package Manager fetches; the website's fonts Bricolage Grotesque and Geist (SIL OFL) and its Phosphor symbols (MIT), whose licenses are in `website/fonts` and `website/icons`; and the other makers' app icons the website's sample windows show, which aren't in the repository: `Scripts/site-assets.sh` reads them from the Mac's own apps into `website/img/apps`. Icons that appear in the pictures in `docs/` belong to their makers too.
+
+From the same developer: [Lunille](https://lunille.com/?ref=riffle-readme), a little moon that lives in your MacBook's notch. It's a separate app: Luni is free, and the tools around it are $14.99 once, after 14 days with everything open.

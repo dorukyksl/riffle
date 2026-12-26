@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="52" viewBox="0 0 232 52" role="img" aria-label="Download Riffle">
+  <rect width="232" height="52" rx="26" fill="#cf3564"/>
+  <!-- Phosphor Icons (MIT): website/icons/LICENSE-phosphor.txt -->
+  <path fill="#fff" transform="translate(36 16) scale(0.078125)" d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/>
+  <text x="65" y="32" fill="#fff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Download Riffle</text>
+</svg>
