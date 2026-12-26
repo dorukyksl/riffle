@@ -3,6 +3,8 @@
 
      node Marketing/film/render.cjs --stills 2.5,8,15      → PNG stills at those seconds, to check a frame quickly
      node Marketing/film/render.cjs                        → the whole film, 1080p60: master and web versions + poster
+     node Marketing/film/render.cjs --loop                 → docs/riffle.webp, the README's moving picture (needs
+                                                             img2webp: brew install webp); with --stills, its frames
 
    Frames are photographed at twice the size and scaled down, so edges and text come out smooth. Several pages draw
    different stretches of the film at once; each stretch is encoded on the fly and the stretches are joined. Nothing
@@ -48,8 +50,8 @@ function serve() {
   return new Promise(done => server.listen(0, '127.0.0.1', () => done(server)));
 }
 
-async function openPage(browser, url) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: SCALE });
+async function openPage(browser, url, size = { width: 1920, height: 1080 }, scale = SCALE) {
+  const page = await browser.newPage({ viewport: size, deviceScaleFactor: scale });
   const problems = [];
   page.on('pageerror', e => problems.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/status of 404/.test(m.text())) problems.push(m.text()); });
@@ -60,8 +62,8 @@ async function openPage(browser, url) {
   return page;
 }
 
-async function frameAt(page, t, type) {
-  await page.evaluate(t => window.film.render(t), t);
+async function frameAt(page, t, type, loop) {
+  await page.evaluate(([t, loop]) => (loop ? window.film.loop : window.film).render(t), [t, !!loop]);
   return page.screenshot({ type, quality: type === 'jpeg' ? 100 : undefined, animations: 'disabled', caret: 'initial' });
 }
 
@@ -80,13 +82,32 @@ async function main() {
     args: ['--force-color-profile=srgb', '--hide-scrollbars', '--disable-lcd-text'] });
   try {
     const stills = arg('--stills');
+    const looping = args.includes('--loop');
+    const LOOP_SIZE = { width: 1440, height: 900 };
+    if (looping && !stills) {
+      // Frames that come out the same cost next to nothing: img2webp keeps the first and shows it longer.
+      const page = await openPage(browser, url, LOOP_SIZE, 1);
+      const fps = 25, total = Math.round(await page.evaluate(() => window.film.loop.duration) * fps);
+      const dir = path.join(WORK, 'loop');
+      fs.rmSync(dir, { recursive: true, force: true });
+      fs.mkdirSync(dir, { recursive: true });
+      const frames = [];
+      for (let f = 0; f < total; f++) {
+        frames.push(path.join(dir, `frame-${String(f).padStart(3, '0')}.png`));
+        fs.writeFileSync(frames[f], await frameAt(page, f / fps, 'png', true));
+      }
+      const file = arg('--out', path.join(ROOT, 'docs/riffle.webp'));
+      execFileSync('img2webp', ['-loop', '0', '-min_size', '-lossy', '-q', arg('--quality', '80'), '-m', '6', '-d', String(1000 / fps), ...frames, '-o', file]);
+      console.log(`${file}: ${total} frames, ${(fs.statSync(file).size / 1048576).toFixed(1)} MB`);
+      return;
+    }
     if (stills) {
-      const page = await openPage(browser, url);
+      const page = looping ? await openPage(browser, url, LOOP_SIZE, 1) : await openPage(browser, url);
       const dir = arg('--dir', path.join(WORK, 'stills'));
       fs.mkdirSync(dir, { recursive: true });
       for (const s of stills.split(',').map(Number)) {
         const file = path.join(dir, `still-${s.toFixed(2)}.png`);
-        fs.writeFileSync(file, await frameAt(page, s, 'png'));
+        fs.writeFileSync(file, await frameAt(page, s, 'png', looping));
         console.log(file);
       }
       return;

@@ -848,6 +848,81 @@
     fine.style.transform = 'translateY(' + (1 - fn) * 12 + 'px)';
   }
 
+  // ------------------------------------------------------------------ the README's loop
+  // Seven and a half seconds with no words, only the keys: ⌥ Tab along to Mail, then ⌥ Tab, S and a typo to find the
+  // sourdough page. The Mac's screen fills the picture (film.css, body.loop), and the last frame leads into the first.
+  var LOOP = 7.6;
+  var loopKeys = null, loopCopy = null;
+  var LOOP1 = pick(['safari-sourdough', 'safari-lisbon', 'xcode-sketchpad', 'mail-inbox', 'notes-weekend', 'terminal-build', 'chrome-kyoto', 'finder-downloads']);
+  var LOOP2 = pick(['mail-inbox', 'safari-sourdough', 'safari-lisbon', 'xcode-sketchpad', 'notes-weekend', 'terminal-build', 'chrome-kyoto', 'finder-downloads']);
+  var LOOP_TYPED = [[3.62, '']].concat(Array.from('surdough').map(function (c, i, all) { return [4.0 + i * 0.12, all.slice(0, i + 1).join('')]; }));
+  // In the app a few windows show large, and while searching the panel fits what's found, its top edge still.
+  function loopState(rows, searching) {
+    var n = rows.length;
+    return { rows: rows, layout: 'deck', dark: true, font: 23, most: Math.min(4, n), cell: n <= 2 ? 21 : 12.4, searching: searching, total: LOOP2.length };
+  }
+  function startLoop() {
+    document.body.classList.add('loop');
+    loopKeys = layer('keys', screen);
+    ['option ⌥', 'tab ⇥', 'S', 'return ↩'].forEach(function (k) {
+      var parts = k.split(' ');
+      loopKeys.appendChild(key(parts[0], parts[1], parts[0] === 'tab' || parts[0] === 'return'));
+    });
+    loopCopy = desk['safari-lisbon'].cloneNode(true);
+    screenIn.appendChild(loopCopy);
+    // The switcher doesn't list this one here, so it isn't on the desktop either.
+    desk['notes-books'].style.display = 'none';
+  }
+  function renderLoop(t) {
+    if (!loopKeys) startLoop();
+    set(screen, 1, 'none');
+    set(keys1, 0);
+    screenIn.style.transform = 'none';
+
+    // The desktop: the sourdough page in front, then Mail once it's chosen, then the sourdough page again.
+    var toMail = 2.45, toPage = 5.95;
+    if (t < toMail) stackDesk(['safari-sourdough', 'safari-lisbon', 'xcode-sketchpad', 'mail-inbox', 'terminal-build', 'finder-downloads']);
+    else if (t < toPage) stackDesk(['mail-inbox', 'safari-sourdough', 'safari-lisbon', 'xcode-sketchpad', 'terminal-build', 'finder-downloads'], 'mail-inbox', seg(t, toMail, toMail + 0.5));
+    else stackDesk(['safari-sourdough', 'mail-inbox', 'safari-lisbon', 'xcode-sketchpad', 'terminal-build', 'finder-downloads'], 'safari-sourdough', seg(t, toPage, toPage + 0.5));
+    menu(t >= toMail && t < toPage ? 'Mail' : 'Safari');
+    // At the very end Safari's other window comes back over Mail, as it was in the first frame.
+    loopCopy.style.zIndex = 150;
+    set(loopCopy, E.inOut(seg(t, LOOP - 0.4, LOOP)));
+
+    // The keys: held, tapped, let go.
+    var down = [[[0.45, toMail], [3.0, 3.86]], [[0.65, 0.78], [1.2, 1.33], [1.75, 1.88], [3.15, 3.28]], [[3.62, 3.76]], [[toPage - 0.08, toPage + 0.08]]];
+    Array.prototype.forEach.call(loopKeys.children, function (el, i) {
+      el.classList.toggle('is-down', down[i].some(function (d) { return t >= d[0] && t < d[1]; }));
+    });
+
+    // The switcher, twice.
+    var second = t >= 3.0, from = second ? 3.15 : 0.65, to = second ? toPage : toMail;
+    var show = E.out(seg(t, from, from + 0.17)) * (1 - seg(t, to, to + 0.15));
+    // The panel fades, not the layer it's in: inside a half-clear layer its glass would have nothing behind it to blur.
+    set(deskHost, show > 0 ? 1 : 0, 'scale(' + (0.965 + 0.035 * show) + ')');
+    deskSw.el.style.opacity = show;
+    if (show <= 0) return;
+    if (!second) {
+      deskSw.state(loopState(plain(LOOP1), false));
+      deskSw.el.style.translate = '';
+      var sel = timeline([[0.65, 1], [1.2, 2], [1.75, 3]], t, 0.26), p = E.glide(sel.p);
+      deskSw.select(p < 0.5 ? sel.before : sel.value, lerpRect(deskSw.rects[sel.before], deskSw.rects[sel.value], p));
+      return;
+    }
+    if (t < LOOP_TYPED[0][0]) {
+      deskSw.state(loopState(plain(LOOP2), false));
+      deskSw.el.style.translate = '';
+      deskSw.select(1, deskSw.rects[1]);
+      return;
+    }
+    var q = timeline(LOOP_TYPED, t, 0.2);
+    var whole = snapshotOf(deskSw, loopState(plain(LOOP2), true));
+    deskSw.state(loopState(rank(LOOP2, q.value), true));
+    deskSw.el.style.translate = '0 ' + (deskSw.h - whole.h) / 2 + 'px';
+    deskSw.select(q.i ? 0 : 1, deskSw.rects[q.i ? 0 : 1]);
+    deskSw.typed(q.value, t < 5.2 || Math.floor((t - 5.2) / 0.5) % 2 === 1, false);
+  }
+
   // ------------------------------------------------------------------ ready: fonts in, every picture decoded
   function settle() {
     var imgs = Array.prototype.slice.call(document.images);
@@ -881,6 +956,14 @@
     render: function (t) {
       render(t);
       return settle();
+    },
+    // The README's loop, drawn the same way (render.cjs --loop).
+    loop: {
+      duration: LOOP,
+      render: function (t) {
+        renderLoop(t);
+        return settle();
+      }
     },
     rank: rank
   };

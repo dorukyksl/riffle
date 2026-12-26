@@ -154,3 +154,12 @@ body { font: 500 16px/1.4 var(--font-text); color: #fff; }
 .sw__ghost { position: absolute; z-index: 2; pointer-events: none; }
 .sw__big { position: relative; }
 .sw__big > img.next { position: absolute; }
+
+/* ------------------------------------------------------------------ the README's loop: the Mac's screen, edge to edge */
+body.loop, .loop #frame { width: 1440px; height: 900px; }
+.loop #frame > .layer, .loop .bg, .loop .vignette, .loop .cap { display: none; }
+.loop .screen { left: 0; top: 0; border-radius: 0; box-shadow: none; }
+.loop .desk-sw { inset: 32px 0 132px; }
+.loop .screen .keys { left: 0; right: 0; bottom: 30px; justify-content: center; z-index: 1100; }
+.loop .kc { width: 118px; }
+.loop .kc--wide { width: 160px; }
