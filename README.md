@@ -221,3 +221,5 @@ Copyright © 2026 Riffle. Riffle is free software under the GNU General Public L
 Not covered by that license: Sparkle (MIT), which Swift Package Manager fetches; the website's fonts Bricolage Grotesque and Geist (SIL OFL) and its Phosphor symbols (MIT), whose licenses are in `website/fonts` and `website/icons`; and the other makers' app icons the website's sample windows show, which aren't in the repository: `Scripts/site-assets.sh` reads them from the Mac's own apps into `website/img/apps`. Icons that appear in the pictures in `docs/` belong to their makers too.
 
 From the same developer: [Lunille](https://lunille.com/?ref=riffle-readme), a little moon that lives in your MacBook's notch. It's a separate app: Luni is free, and the tools around it are $14.99 once, after 14 days with everything open.
+
+[![As seen on Open Source Alternatives](website/img/badges/opensourcealternatives.svg)](https://www.opensourcealternatives.to)
