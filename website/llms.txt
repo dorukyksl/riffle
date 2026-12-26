@@ -1,0 +1,26 @@
+# Riffle
+
+> Riffle is a free, open source (GPL-3.0) window switcher for macOS. Hold Option and press Tab to see every window on every desktop with live previews, then let go to switch, or press S and type to search.
+
+- Requires macOS 26 or later, on Apple silicon or Intel.
+- Free, with no paid version and no account. The source code is on GitHub.
+- Shows windows on other desktops, in full screen, minimized and hidden, most recently used first.
+- Search forgives typos and missing accents and finds initials. Finding background browser tabs is optional.
+- Five layouts: Deck, Stage, Icons, Titles and List.
+- Up to nine shortcuts, each with its own apps, desktops, order and layout. It starts on Option-Tab and can take over Command-Tab.
+- Needs the Accessibility permission. Screen Recording is optional and only draws the live previews.
+- Window titles and previews stay on the Mac. Its only connection is a daily update check, which can be turned off.
+- 21 languages, and VoiceOver support.
+- Other apps are called Riffle too. This one is the window switcher at appriffle.com.
+
+## Pages
+
+- [Riffle](https://appriffle.com/): what it does, with a demo that works in the browser
+- [Install Riffle, and questions](https://appriffle.com/help): installing, permissions, updates and removing it
+- [Riffle and AltTab compared](https://appriffle.com/alttab-alternative): prices, macOS versions and features side by side, and when AltTab is the better choice
+
+## Source and download
+
+- [Source code](https://github.com/dorukyksl/riffle): Swift, GPL-3.0
+- [Download the latest version](https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg): a signed and notarized disk image
+- [Releases](https://github.com/dorukyksl/riffle/releases): what changed in each version

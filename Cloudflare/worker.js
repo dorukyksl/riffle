@@ -26,7 +26,7 @@ export default {
     }
     const gated = String(env.INVITE_SHA256 || '').trim() !== '';
     if (url.pathname === '/robots.txt') {
-      return new Response(gated ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n',
+      return new Response(gated ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n\nSitemap: https://appriffle.com/sitemap.xml\n',
         { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
     if (!gated || OPEN.has(url.pathname) || url.pathname.startsWith(OPEN_FOLDER)) return env.ASSETS.fetch(request);

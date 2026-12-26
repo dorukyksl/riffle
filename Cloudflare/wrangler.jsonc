@@ -1,7 +1,7 @@
 // Riffle's site on Cloudflare: the static files in website/ (the disk image too), served by a Worker (worker.js) that
 // sends www to the bare domain and can share the site by invitation instead of publicly. From the repository's root:
 //
-//   ./Scripts/make-dmg.sh                                     the disk image the download buttons link
+//   ./Scripts/make-dmg.sh                                     the disk image, also for the GitHub release
 //   npx wrangler@4 deploy --config Cloudflare/wrangler.jsonc  publishes website/ at appriffle.com
 //
 // INVITE_SHA256 empty: the site is public. To share it by invitation again, put the SHA-256 of a code there and
