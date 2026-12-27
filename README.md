@@ -166,7 +166,7 @@ When a string is added, `check` lists the missing translations, and the unit tes
 
 ## Website
 
-`website/` holds a static site that needs no build: the landing page, a help page (`help.html`) with the install steps and the questions, and a comparison with AltTab (`alttab-alternative.html`). `sitemap.xml` lists them for search engines (the Worker's `robots.txt` points to it) and `llms.txt` sums them up for AI assistants.
+`website/` holds a static site that needs no build: the landing page, a help page (`help.html`) with the install steps and the questions, a comparison with AltTab (`alttab-alternative.html`) and four guides (`alt-tab-on-mac.html`, `switch-windows-same-app-mac.html`, `cmd-tab-minimized-windows-mac.html`, `best-window-switchers-mac.html`). `sitemap.xml` lists them for search engines (the Worker's `robots.txt` points to it) and `llms.txt` sums them up for AI assistants.
 
 ```bash
 python3 -m http.server 8737 --directory website   # http://127.0.0.1:8737

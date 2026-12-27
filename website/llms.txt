@@ -19,6 +19,13 @@
 - [Install Riffle, and questions](https://appriffle.com/help): installing, permissions, updates and removing it
 - [Riffle and AltTab compared](https://appriffle.com/alttab-alternative): prices, macOS versions and features side by side, and when AltTab is the better choice
 
+## Guides
+
+- [Alt+Tab on a Mac](https://appriffle.com/alt-tab-on-mac): what Command-Tab, Command-`, Mission Control and App Exposé each do, and how to get an Alt+Tab that goes through windows
+- [Switch between windows of the same app](https://appriffle.com/switch-windows-same-app-mac): the shortcut, which key it is on other keyboards, how to change it, and the other ways
+- [Command-Tab and minimized windows](https://appriffle.com/cmd-tab-minimized-windows-mac): why they stay in the Dock and how to bring one back with the keyboard
+- [The best window switchers for Mac](https://appriffle.com/best-window-switchers-mac): macOS's own keys, AltTab, BetterCmdTab, Contexts, Witch and Riffle compared, written by the maker of Riffle
+
 ## Source and download
 
 - [Source code](https://github.com/dorukyksl/riffle): Swift, GPL-3.0

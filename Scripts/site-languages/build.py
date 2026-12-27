@@ -12,6 +12,10 @@
   python3 Scripts/site-languages/build.py check        everything: every language's words and pages, hreflang and links
   python3 Scripts/site-languages/build.py words        after a change to the English site: brings words/en.json up to date
 
+A language can lack a guide (the pages after the first two in PAGES): while words/<language>.json has none of the texts
+only that page has, the language simply doesn't get the page, a line for it in hreflang or a link to it in the footer.
+From the first one on, the page's other texts are asked for too.
+
 There is no second template. A page is the English page itself with each text looked up in words/<language>.json, English
 to translated, the way Localization/*.json does it for the app. So a change to an English page reaches the others with a
 build, and a changed text has no translation until somebody writes one: check and build say so and stop.
@@ -27,6 +31,7 @@ letters fit (a Chinese, Japanese or Korean one counts as two). In a translation:
 
 Python's standard library only.
 """
+import functools
 import html
 import json
 import os
@@ -42,8 +47,10 @@ SITE = HERE.parent.parent / "website"
 URL = "https://appriffle.com/"
 
 # The English pages that are translated. help.html can join: add it here, put the two "languages" marks in it (see the
-# others), then run "words".
-PAGES = ["index.html", "alttab-alternative.html"]
+# others), then run "words". Every language has the first two; the guides only where somebody has translated them.
+ALWAYS = ["index.html", "alttab-alternative.html"]
+PAGES = ALWAYS + ["alt-tab-on-mac.html", "switch-windows-same-app-mac.html", "cmd-tab-minimized-windows-mac.html",
+                  "best-window-switchers-mac.html"]
 
 # The language's address: lang and hreflang, og:locale, its own name.
 LANGS = {
@@ -73,13 +80,15 @@ PSEUDO = {"pseudo": ("en-XA", "en_US", "Pseudo"), "pseudo-rtl": ("ar-XB", "ar_AR
 RTL = {"ar", "he", "pseudo-rtl"}
 
 # Never translated, so never asked for.
-NAMES = {"Riffle", "AltTab", "Lunille", "GPL-3.0", "© 2026 Riffle", "⌥ Tab", "⌘ Tab"}
+NAMES = {"Riffle", "AltTab", "BetterCmdTab", "Contexts", "Witch", "Lunille", "GPL-3.0", "© 2026 Riffle", "⌥ Tab", "⌘ Tab",
+         "⌥&nbsp;Tab", "⌘&nbsp;Tab"}
 # Asked for, and right to leave as they are: what macOS or a keyboard calls something in many languages.
 MAY_STAY = {"Safari", "Mail", "Terminal", "Finder", "Preview", "Music", "Messages", "Notes", "option", "command", "tab",
             "Pro", "Lunille", "Featured on TryMacApps", "As seen on Open Source Alternatives"}
 
 START, END = "<!-- languages:start -->", "<!-- languages:end -->"
 BLOCK = re.compile(re.escape(START) + ".*?" + re.escape(END), re.S)
+GUIDES = re.compile(r"\n[ \t]*<!-- guides:start -->.*?<!-- guides:end -->", re.S)
 VOID = {"img", "br", "hr", "meta", "link", "input"}
 TAG = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)((?:\"[^\"]*\"|[^>\"])*)>")
 KEEP = "amp|lt|gt|nbsp"
@@ -232,15 +241,36 @@ def bare(page):
     return BLOCK.sub(START + END, page)
 
 
-def wanted():
-    """Every English text of the site once: {English: where it stands}."""
+def with_guides(page, pages):
+    """The footer's group of guides with only the ones in `pages`; without any, the whole group goes."""
+    def swap(m):
+        group = re.sub(r'<a href="([^"]+)"[^>]*>.*?</a>', lambda a: a[0] if a[1] in pages else "", m[0])
+        return group if "<a " in group else ""
+
+    return GUIDES.sub(swap, page)
+
+
+def wanted(pages=PAGES):
+    """Every English text of these pages and the demo once: {English: where it stands}."""
     out = {}
-    for name in PAGES:
-        for _, _, words, _, where in texts(bare(english_page(name))):
+    for name in pages:
+        for _, _, words, _, where in texts(with_guides(bare(english_page(name)), pages)):
             out.setdefault(words, f"{name}: {where}")
     for words in script_texts():
         out.setdefault(words, "site.js: the demo")
     return out
+
+
+@functools.cache
+def own_texts():
+    """What only that page says, for each guide: {page: its texts}."""
+    said = {name: {words for _, _, words, _, _ in texts(bare(english_page(name)))} for name in PAGES}
+    return {name: said[name].difference(*(said[other] for other in PAGES if other != name)) for name in PAGES if name not in ALWAYS}
+
+
+def pages_of(words):
+    """The pages a language has: a guide counts from the first of its own texts that's translated."""
+    return ALWAYS + [name for name, own in own_texts().items() if any(words.get(each) for each in own)]
 
 
 # ------------------------------------------------------------------ making the pages
@@ -281,7 +311,7 @@ def with_links(page, name, code, codes):
     return BLOCK.sub(lambda m: next(blocks), page)
 
 
-def readdressed(page, name, code):
+def readdressed(page, name, code, pages):
     """The page's own links from where it lives now: to the same language where there is a page, else to the English one."""
     root = "../" * place(name, code).count("/")
 
@@ -291,13 +321,13 @@ def readdressed(page, name, code):
         if not link or link[2].startswith("/"):
             return tag
         target = link[2]
-        path = place(target, code) if target in PAGES else target
+        path = place(target, code) if target in pages else target
         if target == name:
             new = place(name, code).split("/")[-1]
         else:
             new = root + path
         out = tag[: link.start(2)] + new + tag[link.end(2):]
-        if m[2] == "a" and target.endswith(".html") and target not in PAGES:
+        if m[2] == "a" and target.endswith(".html") and target not in pages:
             out = out[:-1] + ' hreflang="en">'
         return out
 
@@ -305,12 +335,14 @@ def readdressed(page, name, code):
 
 
 def translated(name, code, codes, words):
-    page = bare(english_page(name))
+    """One page in a language; `codes` are the languages that have this page."""
+    pages = pages_of(words)
+    page = with_guides(bare(english_page(name)), pages)
     say = lambda english: words.get(english) or english
     for start, end, english, tags, _ in reversed(texts(page)):
         new = html.escape(say(english)) if tags is None else whole(say(english), tags)
         page = page[:start] + new + page[end:]
-    page = readdressed(page, name, code)
+    page = readdressed(page, name, code, pages)
 
     def once(old, new):
         nonlocal page
@@ -337,7 +369,8 @@ def translated(name, code, codes, words):
 
 
 def sitemap(codes):
-    """The sitemap's own English addresses, each followed by the same page in the other languages."""
+    """The sitemap's own English addresses and any page of PAGES it lacks, each followed by the same page in the languages
+    that have it (`codes`: {page: languages})."""
     old = (SITE / "sitemap.xml").read_text(encoding="utf-8")
     names = {address(name, ""): name for name in PAGES}
     made = {address(name, c) for name in PAGES for c in LANGS}
@@ -347,18 +380,21 @@ def sitemap(codes):
             continue
         rows.append(url)
         if url in names:
-            rows += [address(names[url], c) for c in codes]
+            rows += [address(names[url], c) for c in codes[names[url]]]
+    for url, name in names.items():
+        if url not in rows:
+            rows += [url, *(address(name, c) for c in codes[name])]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"  <url><loc>{url}</loc></url>\n" for url in rows) + "</urlset>\n")
 
 
 def everything(tables):
     """Every file a build writes: {path in website/: text}."""
-    codes = list(tables)
-    out = {name: with_links(english_page(name), name, "", codes) for name in PAGES}
-    for code, words in tables.items():
-        for name in PAGES:
-            out[place(name, code)] = translated(name, code, codes, words)
+    codes = {name: [code for code, words in tables.items() if name in pages_of(words)] for name in PAGES}
+    out = {name: with_links(english_page(name), name, "", codes[name]) for name in PAGES}
+    for name in PAGES:
+        for code in codes[name]:
+            out[place(name, code)] = translated(name, code, codes[name], tables[code])
     out["sitemap.xml"] = sitemap(codes)
     return out
 
@@ -392,9 +428,9 @@ def marks(words):
     return {
         "tags": sorted(re.findall(r"</?[a-zA-Z][a-zA-Z0-9]*>", words)),
         "words in <b>": sorted(re.findall(r"<b>(.*?)</b>", words)),
-        "letter keys": sorted(re.findall(r"<kbd>([A-Z])</kbd>", words)),
+        "letter keys": sorted(re.findall(r"<kbd>(?:(?:[⌃⌥⇧⌘]|&nbsp;| )*)([A-Z])</kbd>", words)),
         "{places}": sorted(re.findall(r"\{\w*\}", words)),
-        "key symbols": sorted(set(re.findall(r"[⌥⌘⇥⇧]", words))),
+        "key symbols": sorted(set(re.findall(r"[⌃⌥⌘⇥⇧↑↓]", words))),
         "macOS versions": sorted(set(re.findall(r"macOS\D{0,3}(\d+)", words))),
     }
 
@@ -416,8 +452,9 @@ def width(words):
     return sum(0 if unicodedata.category(c) in ("Mn", "Me", "Cf") else 2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in plain)
 
 
-def judge(code, words, need):
+def judge(code, words):
     """What's wrong with a language's words, and what's only worth a look."""
+    need, every = wanted(pages_of(words)), wanted()
     wrong, look = [], []
     listed, spoken = notes(), set(script_texts())
     same = set(words.get("_same", []))
@@ -443,13 +480,13 @@ def judge(code, words, need):
             wrong.append(f"the demo's texts take plain characters, not &…; : {said}")
         if said != said.strip():
             wrong.append(f"a space at the start or end: {english}")
-        for name in ("Riffle", "AltTab", "Lunille", "Liquid Glass", "VoiceOver"):
+        for name in ("Riffle", "AltTab", "BetterCmdTab", "Contexts", "Witch", "Lunille", "Liquid Glass", "VoiceOver"):
             if re.search(name + "(?! through)", english) and name not in said:
                 look.append(f"{name} isn't in: {said}")
         room = listed.get(english, {}).get("max")
         if room and width(said) > room:
             look.append(f"long, {width(said)} letters where about {room} fit: {said}")
-    wrong += [f"not on the site any more: {key}" for key in words if key not in need and key != "_same"]
+    wrong += [f"not on the site any more: {key}" for key in words if key not in every and key != "_same"]
     wrong += [f'in "_same" but translated, or not on the site: {key}' for key in same if words.get(key) != key]
     return wrong, look
 
@@ -534,6 +571,14 @@ def report(title, wrong, look=()):
     return len(wrong)
 
 
+def untranslated(found):
+    """Says which guides which languages don't have yet: nothing is wrong with that."""
+    for name in own_texts():
+        lacking = [code for code, words in found.items() if name not in pages_of(words)]
+        if lacking:
+            print(f"Not translated yet, so not on the site: {name} ({' '.join(lacking)})")
+
+
 def check(code=None):
     need = wanted()
     bad = report("English", judge_english(need))
@@ -541,15 +586,19 @@ def check(code=None):
     if code:
         if code not in found:
             raise SystemExit(f'words/{code}.json isn\'t there: start it with "new {code}"')
-        return bad + report(code, *judge(code, found[code], need))
+        bad += report(code, *judge(code, found[code]))
+        untranslated({code: found[code]})
+        return bad
     words_fine = not bad
     for each in LANGS:
         if each not in found:
             bad += report(each, [f"no words/{each}.json, so no page"])
             continue
-        wrong, look = judge(each, found[each], need)
+        wrong, look = judge(each, found[each])
         words_fine = words_fine and not wrong
-        wrong += [f"no page: website/{place(name, each)} (run build)" for name in PAGES if not (SITE / place(name, each)).is_file()]
+        wrong += [f"no page: website/{place(name, each)} (run build)" for name in pages_of(found[each]) if not (SITE / place(name, each)).is_file()]
+        wrong += [f"left over, without words: website/{place(name, each)} (delete it)" for name in PAGES
+                  if name not in pages_of(found[each]) and (SITE / place(name, each)).is_file()]
         bad += report(each, wrong, look)
     stale = []
     if words_fine:
@@ -559,6 +608,7 @@ def check(code=None):
         stale = ["not compared with a fresh build: the words come first"]
     paths = PAGES + on_disk()
     bad += report("Pages", stale + judge_hreflang(SITE, paths) + judge_links(SITE, paths + ["help.html"]))
+    untranslated(found)
     return bad
 
 
@@ -566,7 +616,7 @@ def build():
     need, found = wanted(), tables()
     bad = report("English", judge_english(need))
     for code, words in found.items():
-        wrong, look = judge(code, words, need)
+        wrong, look = judge(code, words)
         if wrong or look:
             bad += report(code, wrong, look)
     if bad:
@@ -576,6 +626,7 @@ def build():
         (SITE / path).write_text(text, encoding="utf-8")
     left = [code for code in LANGS if code not in found]
     print(f"Built {len(found)} of {len(LANGS)} languages: {' '.join(found)}" + (f"\nNo words yet: {' '.join(left)}" if left else ""))
+    untranslated(found)
 
 
 def words():
@@ -614,7 +665,7 @@ def pseudo(need, rtl):
     spoken = set(script_texts())
 
     def turn(english):
-        parts = re.split(r"(<b>.*?</b>|<[^>]+>|\{\w+\}|&\w+;|Riffle|AltTab|macOS \d+)", english)
+        parts = re.split(r"(<b>.*?</b>|<[^>]+>|\{\w+\}|&\w+;|Riffle|AltTab|BetterCmdTab|Contexts|Witch|macOS \d+)", english)
         out = "".join(p if i % 2 else (p.lower().translate(arabic) if rtl else p.translate(latin)) for i, p in enumerate(parts))
         plain = re.sub(r"<[^>]*>|&\w+;", "", english)
         extra = max(1, round(len(plain) * 0.35)) if len(plain) > 3 else 0
@@ -632,7 +683,7 @@ def preview(code, folder):
         said = pseudo(need, code in RTL)
     elif code in LANGS and (WORDS / f"{code}.json").is_file():
         said = read(WORDS / f"{code}.json")
-        report(code, *judge(code, said, need))
+        report(code, *judge(code, said))
     else:
         raise SystemExit(f'words/{code}.json isn\'t there: start it with "new {code}"')
     out = Path(folder).resolve()

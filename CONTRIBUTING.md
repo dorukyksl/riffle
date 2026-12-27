@@ -59,7 +59,7 @@ python3 Scripts/site-languages/build.py preview sv /tmp/sv   # a copy of the sit
 python3 Scripts/site-languages/build.py build                # writes the pages in website/
 ```
 
-Use the words the app uses in `Localization/`. The pages in other languages are generated from the English ones, so don't edit them by hand; after a change to `index.html`, `alttab-alternative.html` or `site.js`, run `words`, give the new texts a note, and `check` lists what each language has to catch up on.
+Use the words the app uses in `Localization/`. The pages in other languages are generated from the English ones, so don't edit them by hand; after a change to `index.html`, `alttab-alternative.html`, one of the four guides or `site.js`, run `words`, give the new texts a note, and `check` lists what each language has to catch up on. A language can do without a guide: until one of its texts is translated, the page and its links are left out.
 
 ## License
 

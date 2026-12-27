@@ -89,6 +89,7 @@
 /* The page mirrors. What stands for a Mac (its screen, its keyboard, Riffle with the sample windows in it) stays left to
    right; a text inside it finds its own direction (dir="auto" in site.js). */
 [dir="rtl"] :is(.laptop, .sw, .keys__row, .yours__deck, .yours__pick) { direction: ltr; }
+[dir="rtl"] kbd { direction: ltr; }
 [dir="rtl"] kbd, [dir="rtl"] :is(.keys__say, .find__say) strong { unicode-bidi: isolate; }
 [dir="rtl"] .keys__reset, [dir="rtl"] .bigkey span, [dir="rtl"] .footer__inner > span:first-child { unicode-bidi: plaintext; }
 /* The dusk's dark side goes where the words are. */
