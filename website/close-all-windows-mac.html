@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Close all windows on a Mac and keep them closed</title>
+<meta name="description" content="Option-Command-W closes all windows of the app you're in. How to close every app's windows, and how to stop your Mac from reopening them.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Close all windows on a Mac, and keep them closed">
+<meta property="og:description" content="One app, all apps, and how to stop your Mac from reopening them after a restart.">
+<link rel="canonical" href="https://appriffle.com/close-all-windows-mac">
+<meta property="og:url" content="https://appriffle.com/close-all-windows-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="en_US">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Riffle, home">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#layouts">Layouts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Close all windows on a Mac, and keep them closed</h1>
+      <p class="help-hero__lede">Press <kbd>⌥&nbsp;⌘&nbsp;W</kbd> to close all windows of the app you're in. The app itself stays open. There's no key that closes the windows of every app at once, but logging out does it if you clear one checkbox.</p>
+    </div>
+  </section>
+
+  <section class="versus versus--auto" aria-label="Keys for closing and putting away windows">
+    <div class="versus__card">
+      <table>
+        <thead>
+          <tr><th scope="col">What you want</th><th scope="col">Keys</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Close this window</th><td><kbd>⌘&nbsp;W</kbd></td></tr>
+          <tr><th scope="row">Close all windows of this app</th><td><kbd>⌥&nbsp;⌘&nbsp;W</kbd></td></tr>
+          <tr><th scope="row">Quit this app, windows and all</th><td><kbd>⌘&nbsp;Q</kbd></td></tr>
+          <tr><th scope="row">Hide all other apps</th><td><kbd>⌥&nbsp;⌘&nbsp;H</kbd></td></tr>
+          <tr><th scope="row">Minimize all windows of this app</th><td><kbd>⌥&nbsp;⌘&nbsp;M</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="versus__note">All of them are in <a href="https://support.apple.com/en-us/102650">Apple's list of shortcuts</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="one-app">
+    <h2 class="title" id="one-app">All windows of one app</h2>
+    <p><strong>In an app with tabs, look first.</strong> There <kbd>⌘&nbsp;W</kbd> closes a tab, and <kbd>⌥&nbsp;⌘&nbsp;W</kbd> may close the other tabs instead of the windows. Open the File menu and hold <kbd>⌥</kbd>: you see what the keys do in this app, and can choose Close All if it's there.</p>
+    <p><strong>Your documents.</strong> By default, macOS saves changes when you close a document, in apps that save by themselves. If you'd rather be asked, turn on “Ask to keep changes when closing documents” in System Settings → Desktop &amp; Dock. Other apps ask you to save, one window at a time.</p>
+    <p><strong>All but one?</strong> macOS has no key for that. Minimize the one you want to keep with <kbd>⌘&nbsp;M</kbd>, close the rest one by one with <kbd>⌘&nbsp;W</kbd>, and click it in the Dock.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="all-apps">
+    <h2 class="title" id="all-apps">The windows of all apps</h2>
+    <p>Closing them all means quitting the apps. The quickest way is to log out, or to restart:</p>
+  </section>
+
+  <section class="steps" aria-label="Closing everything, step by step">
+    <ol class="steps__list">
+      <li><p>Save your work. Then choose <strong>Log Out</strong> or <strong>Restart</strong> from the Apple menu.</p></li>
+      <li><p>In the message that appears, clear the checkbox <strong>Reopen windows when logging back in</strong>. On macOS 27.3 it can read “Reopen windows when logging in”.</p></li>
+      <li><p>Confirm. Your apps quit, and their windows stay closed when you're back. Only apps set to open at login start again.</p></li>
+    </ol>
+    <p class="steps__done">If you only want to see less, <kbd>⌥&nbsp;⌘&nbsp;H</kbd> is faster. It hides every other app and closes nothing. <a href="windows-disappear-when-clicking-desktop-mac.html">How to bring hidden windows back</a></p>
+  </section>
+
+  <section class="choose" aria-labelledby="reopening">
+    <h2 class="title" id="reopening">Stop your Mac from reopening windows</h2>
+    <p><strong>After a restart.</strong> It's the same checkbox, and your Mac remembers your choice. It also uses that choice when you don't see the message: after a forced restart, or when you hold <kbd>⌥</kbd> while choosing Restart. All of this is in <a href="https://support.apple.com/en-us/102318">Apple's article on reopening windows</a>.</p>
+    <p><strong>When you open an app.</strong> Turn on “Close windows when quitting an application” in System Settings → Desktop &amp; Dock, under Windows. From then on, apps start without their old windows.</p>
+    <p><strong>Only this once.</strong> Hold <kbd>⇧</kbd> while you open the app. It forgets the windows from last time, and no setting changes.</p>
+    <p><strong>An app still opens by itself.</strong> Look in System Settings → General → <a href="https://support.apple.com/guide/mac-help/mh15189/27/mac/27">Login Items &amp; Extensions</a>. Select the app and click − to remove it from the list. Then look in the app's own settings: some have an option to open at login, and Safari has one for the windows it starts with.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Closing windows in Riffle</h2>
+    <p>Riffle is our own window switcher, free and for macOS 26 or later. It has no command that closes everything, and it doesn't change what macOS reopens.</p>
+    <p><strong>It's good for clearing out one by one.</strong> Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd> to see the windows of all your apps, on every desktop. Go to one you no longer need and press <kbd>W</kbd> to close it. <kbd>Q</kbd> quits its app. With a mouse, a middle click on a window's card closes it too.</p>
+    <p><strong>Or only one app's windows.</strong> Hold <kbd>⌥</kbd> and press the key above <kbd>Tab</kbd>. See also <a href="switch-windows-same-app-mac.html">switching between windows of the same app</a>.</p>
+    <p>You can <a href="index.html#try">try Riffle in your browser</a> or read <a href="help.html">how to install it</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download Riffle</a>
+    <p class="choose__fine">Free and <a href="https://github.com/dorukyksl/riffle">open source</a>. macOS 26 or later. Apple silicon and Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Footer"><a href="index.html#try">Try it</a><a href="index.html#layouts">Layouts</a><a href="help.html">Help</a><a href="alttab-alternative.html">Riffle and AltTab</a><a href="mailto:help@appriffle.com">Contact</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="Guides"><span>Guides</span><a href="alt-tab-on-mac.html">Alt+Tab on a Mac</a><a href="switch-windows-same-app-mac.html">Windows of the same app</a><a href="cmd-tab-minimized-windows-mac.html">⌘&nbsp;Tab and minimized windows</a><a href="best-window-switchers-mac.html">Window switchers compared</a><a href="guides.html">All guides</a></nav><!-- guides:end -->
+    <span class="footer__also">From the maker of Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, a little moon that lives in your MacBook&#8217;s notch.</span>
+    <nav class="footer__languages" aria-label="Languages"><!-- languages:start --><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

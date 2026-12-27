@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Move a window to another monitor on a Mac</title>
+<meta name="description" content="Drag the window across the edge where the screens meet, or choose Window → Move to. How to give that a shortcut, and what to do if it won't cross.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Move a window to another monitor on a Mac">
+<meta property="og:description" content="By dragging, from the Window menu, or with a shortcut you make yourself.">
+<link rel="canonical" href="https://appriffle.com/move-window-to-another-monitor-mac">
+<meta property="og:url" content="https://appriffle.com/move-window-to-another-monitor-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="en_US">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Riffle, home">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#layouts">Layouts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Move a window to another monitor on a Mac</h1>
+      <p class="help-hero__lede">Drag the window by its title bar across the edge where the two screens meet. Or choose <strong>Window → Move to</strong> with the name of the other display. macOS has no ready-made shortcut for it, but you can give that menu command one.</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="Making a shortcut for another display, step by step">
+    <ol class="steps__list">
+      <li><p>Click a window, open the <strong>Window</strong> menu and note the command exactly as it's written, for example “Move to” and the name of your display.</p></li>
+      <li><p>Open <strong>System Settings</strong>, click <strong>Keyboard</strong>, then <strong>Keyboard Shortcuts…</strong>, and choose <strong>App Shortcuts</strong>.</p></li>
+      <li><p>Click <strong>+</strong> and leave Application at <strong>All Applications</strong>.</p></li>
+      <li><p>Type the command as the menu title, with the same capitals and spaces.</p></li>
+      <li><p>Click the shortcut field, press the keys you want and click <strong>Done</strong>.</p></li>
+    </ol>
+    <p class="steps__done">You need one shortcut for each display, and one for the way back. It works only in apps that have the command in their Window menu. Apple explains the rest in <a href="https://support.apple.com/guide/mac-help/mchlp2271/27/mac/27">creating shortcuts for apps</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="without-dragging">
+    <h2 class="title" id="without-dragging">Without dragging far</h2>
+    <p><strong>Use the green button.</strong> Hold the pointer over it in the corner of the window. In many apps the menu that opens has the same “Move to” command.</p>
+    <p><strong>An iPad counts too.</strong> When it's connected as a second display, you can drag a window to it or use Window → “Move to”. To return it, choose <a href="https://support.apple.com/en-us/102597">Move Window Back to Mac</a> under the green button on the iPad.</p>
+    <p><strong>Tiling keys stay on one screen.</strong> <kbd>fn&nbsp;⌃&nbsp;←</kbd> and <kbd>fn&nbsp;⌃&nbsp;→</kbd> put a window in a half of the display it's on. They <a href="https://tidbits.com/2024/11/08/how-to-tame-sequoias-window-tiling/">don't take it to the next one</a>. Move it first, then <a href="snap-windows-mac.html">snap it into place</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="wont-cross">
+    <h2 class="title" id="wont-cross">When the window won't cross</h2>
+    <p><strong>Check how the displays are arranged.</strong> Open System Settings → Displays and click <strong>Arrange</strong>. Drag the pictures so that they stand as the screens do on your desk. The pointer crosses only where they touch, so a window dragged to the wrong side stops at the edge.</p>
+    <p><strong>Both show the same picture?</strong> Then the display is mirroring. Click it in Displays and choose the extended display under <a href="https://support.apple.com/guide/mac-help/mchlb5f905a1/27/mac/27">“Use as”</a>.</p>
+    <p><strong>The window is in full screen.</strong> Press <kbd>⌃&nbsp;⌘&nbsp;F</kbd> to leave full screen, move the window, and press it again on the other display.</p>
+    <p><strong>The display isn't in the list.</strong> Hold <kbd>⌥</kbd> in Displays: the Night Shift button turns into Detect Displays. Then check the cable, and that the display is switched on.</p>
+    <p><strong>It snaps to half the screen.</strong> You let go at the edge. Keep dragging until the pointer is on the other display.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="right-display">
+    <h2 class="title" id="right-display">Open an app on the display you want</h2>
+    <p><strong>Assign the app.</strong> Control-click its icon in the Dock and choose Options. With more than one display connected, there's an entry for each under Assign To, such as “Desktop on Display 2”.</p>
+    <p><strong>Make the other screen the main one.</strong> In System Settings → Displays, click the display and choose Main display under “Use as”.</p>
+    <p><strong>Unplugged, and the window is gone?</strong> See <a href="window-off-screen-mac.html">how to get a window back when it's off screen</a>. For desktops on the same display, see <a href="move-window-to-another-desktop-mac.html">moving a window to another desktop</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Several displays in Riffle</h2>
+    <p>Riffle is our own window switcher, free and for macOS 26 or later. It doesn't move windows between displays. It helps you get to a window that's already on the other one.</p>
+    <p><strong>Every display is in the list.</strong> Hold <kbd>⌥</kbd>, press <kbd>Tab</kbd> until you're on the window and let go. If you like, the pointer goes along to the middle of that window, always or only when it's on another display.</p>
+    <p><strong>You choose where the list opens:</strong> on the display with the pointer, on the one with the active window, on the main one or on all of them. A shortcut can also show only the windows on this screen.</p>
+    <p>You can <a href="index.html#try">try Riffle in your browser</a> or read <a href="help.html">how to install it</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download Riffle</a>
+    <p class="choose__fine">Free and <a href="https://github.com/dorukyksl/riffle">open source</a>. macOS 26 or later. Apple silicon and Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Footer"><a href="index.html#try">Try it</a><a href="index.html#layouts">Layouts</a><a href="help.html">Help</a><a href="alttab-alternative.html">Riffle and AltTab</a><a href="mailto:help@appriffle.com">Contact</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="Guides"><span>Guides</span><a href="alt-tab-on-mac.html">Alt+Tab on a Mac</a><a href="switch-windows-same-app-mac.html">Windows of the same app</a><a href="cmd-tab-minimized-windows-mac.html">⌘&nbsp;Tab and minimized windows</a><a href="best-window-switchers-mac.html">Window switchers compared</a><a href="guides.html">All guides</a></nav><!-- guides:end -->
+    <span class="footer__also">From the maker of Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, a little moon that lives in your MacBook&#8217;s notch.</span>
+    <nav class="footer__languages" aria-label="Languages"><!-- languages:start --><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

@@ -25,6 +25,19 @@
 - [Switch between windows of the same app](https://appriffle.com/switch-windows-same-app-mac): the shortcut, which key it is on other keyboards, how to change it, and the other ways
 - [Command-Tab and minimized windows](https://appriffle.com/cmd-tab-minimized-windows-mac): why they stay in the Dock and how to bring one back with the keyboard
 - [The best window switchers for Mac](https://appriffle.com/best-window-switchers-mac): macOS's own keys, AltTab, BetterCmdTab, Contexts, Witch and Riffle compared, written by the maker of Riffle
+- [⌘ Tab not working](https://appriffle.com/command-tab-not-working-mac): when the app icons don't appear, or they do but the window doesn't
+- [A window is off screen](https://appriffle.com/window-off-screen-mac): bring it back to the middle with one shortcut
+- [Windows disappear when you click the desktop](https://appriffle.com/windows-disappear-when-clicking-desktop-mac): nothing is closed. How to bring them back, and the setting that stops it
+- [Snap windows to halves and corners](https://appriffle.com/snap-windows-mac): the keys, the edges, and what to check when tiling doesn't work
+- [Move a window to another desktop](https://appriffle.com/move-window-to-another-desktop-mac): in Mission Control, with the keyboard, or by assigning the app
+- [Move a window to another monitor](https://appriffle.com/move-window-to-another-monitor-mac): a shortcut for it, and what to do when the window won't cross
+- [Close all windows](https://appriffle.com/close-all-windows-mac): of one app or of all, and how to stop your Mac from reopening them
+- [Mission Control not working](https://appriffle.com/mission-control-not-working-mac): the swipe, F3, ⌃ ↑, and what to do when it freezes
+- [App Exposé](https://appriffle.com/app-expose-mac): six ways to open it, and fixes when it fails or skips windows
+- [Switch between desktops](https://appriffle.com/switch-desktops-shortcut-mac): the shortcuts, a key for each desktop, and when the swipe fails
+- [Stage Manager](https://appriffle.com/stage-manager-mac): how to use it, turn it off, or give it a shortcut
+- [Hot corners not working](https://appriffle.com/hot-corners-not-working-mac): set them again, with one display or two
+- [All guides](https://appriffle.com/guides): the sixteen of them in one list
 
 ## Source and download
 

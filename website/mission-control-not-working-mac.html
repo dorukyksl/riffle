@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mission Control not working on a Mac? How to fix it</title>
+<meta name="description" content="Press Control and Up Arrow first. If that opens it, only your swipe or F3 key needs a setting. If not, check the shortcut, then restart your Mac.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mission Control not working on your Mac">
+<meta property="og:description" content="The swipe, the F3 key, the shortcut, and what to do when windows are missing from it.">
+<link rel="canonical" href="https://appriffle.com/mission-control-not-working-mac">
+<meta property="og:url" content="https://appriffle.com/mission-control-not-working-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="en_US">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Riffle, home">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#layouts">Layouts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Mission Control not working on your Mac</h1>
+      <p class="help-hero__lede">Press <kbd>⌃&nbsp;↑</kbd>. If Mission Control opens, it's fine, and only your swipe or key needs a setting. If it doesn't open, check that shortcut in System Settings, then restart your Mac.</p>
+    </div>
+  </section>
+
+  <section class="versus versus--auto" aria-label="Where each way into Mission Control is set">
+    <div class="versus__card">
+      <table>
+        <thead>
+          <tr><th scope="col">What you use</th><th scope="col">Where to set it</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Swipe up on the trackpad</th><td>Trackpad → More Gestures</td></tr>
+          <tr><th scope="row">Double-tap with two fingers on a Magic Mouse</th><td>Mouse → More Gestures</td></tr>
+          <tr><th scope="row"><kbd>⌃&nbsp;↑</kbd></th><td>Keyboard → Keyboard Shortcuts… → Mission Control</td></tr>
+          <tr><th scope="row">The Mission Control key, <kbd>F3</kbd></th><td>Keyboard → Keyboard Shortcuts… → Function Keys</td></tr>
+          <tr><th scope="row">Dragging a window to the top of the screen</th><td>Desktop &amp; Dock → Mission Control</td></tr>
+          <tr><th scope="row">A corner of the screen</th><td>Desktop &amp; Dock → <a href="hot-corners-not-working-mac.html">Hot Corners…</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="versus__note">All of them are in System Settings. Apple lists <a href="https://support.apple.com/guide/mac-help/view-open-windows-spaces-mission-control-mh35798/mac">the ways to open Mission Control</a> in its guide.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="swipe">
+    <h2 class="title" id="swipe">The swipe does nothing</h2>
+    <p><strong>Count your fingers.</strong> The swipe takes three or four, depending on the setting. Open System Settings → Trackpad → More Gestures and see what's chosen beside Mission Control. If it says Off, choose one of the swipes.</p>
+    <p><strong>If the setting is right, set it again.</strong> Choose Off, then your swipe. People on Ask Different report that <a href="https://apple.stackexchange.com/questions/128402/three-finger-trackpad-gesture-on-mission-control-and-expose-not-working-in-my-ma">this wakes the gesture up</a>, some of them only after a restart.</p>
+    <p><strong>If the whole trackpad is dead while a mouse is connected,</strong> look in System Settings → Accessibility → Pointer Control. Turn off “Ignore built-in trackpad when mouse or wireless trackpad is present”.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="f3">
+    <h2 class="title" id="f3">F3 does nothing</h2>
+    <p><strong>Hold <kbd>fn</kbd> or the Globe key as well.</strong> If that works, your top row is set to act as plain function keys. To change it back, turn off “Use F1, F2, etc. keys as standard function keys” in System Settings → Keyboard → Keyboard Shortcuts… → Function Keys.</p>
+    <p><strong>Look at what's printed on the key.</strong> On a keyboard that wasn't made for a Mac, <kbd>F3</kbd> may have no Mission Control symbol. Use <kbd>⌃&nbsp;↑</kbd> there.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="shortcut">
+    <h2 class="title" id="shortcut">⌃&nbsp;↑ does nothing</h2>
+    <p><strong>See whether it's on.</strong> Open System Settings → Keyboard → Keyboard Shortcuts…, choose Mission Control in the list and tick Mission Control. A warning sign beside it means that something else uses the same keys. Double-click the keys to choose others.</p>
+    <p><strong>Then try it without the keys.</strong> Open the app called Mission Control from Spotlight. If that works, the problem is the shortcut. If it doesn't, go on to the next part.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="stuck">
+    <h2 class="title" id="stuck">It freezes, or nothing opens it</h2>
+    <p><strong>Restart your Mac.</strong> It's the simplest cure for a Mission Control that's stuck.</p>
+    <p><strong>If you can't restart now, quit the Dock.</strong> Mission Control is part of it. Open Activity Monitor, select Dock, click the stop button at the top and choose Quit, not Force Quit. The Dock goes away for a moment and opens again by itself. This comes from <a href="https://apple.stackexchange.com/questions/33950/hot-corners-for-mission-control-stop-working">people on Ask Different</a>, not from Apple.</p>
+    <p><strong>Install the latest update.</strong> Many people reported Mission Control trouble in the first versions of macOS 27. Look in System Settings → General → Software Update. If it's still slow after that, OSXDaily has <a href="https://osxdaily.com/2026/09/30/buggy-laggy-mission-control-spaces-stage-manager-in-macos-27-golden-gate-try-these-tips/">a list of things to try</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="missing">
+    <h2 class="title" id="missing">It opens, but windows are missing</h2>
+    <p><strong>Minimized and hidden windows aren't shown.</strong> Look for them in the Dock, or switch to their app with ⌘&nbsp;Tab. <a href="cmd-tab-minimized-windows-mac.html">How to get a minimized window back</a></p>
+    <p><strong>You see one desktop at a time.</strong> Move the pointer to the top of the screen: your other desktops and full-screen apps are in a row there. With two displays, each one shows only its own windows.</p>
+    <p><strong>Windows of one app may sit together.</strong> If that makes them hard to tell apart, turn off “Group windows by application” in System Settings → Desktop &amp; Dock.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Every window in one list, in Riffle</h2>
+    <p>Riffle is our own window switcher, free and for macOS 26 or later. It doesn't repair Mission Control. It's another way to a window: hold <kbd>⌥</kbd>, press <kbd>Tab</kbd> until you're on the one you want, and let go.</p>
+    <p><strong>It leaves out less.</strong> Windows on other desktops, in full screen, minimized and hidden are all in the list. If there are many, press <kbd>S</kbd> and type a few letters of the name.</p>
+    <p>Riffle doesn't open on top of Mission Control, so close that first. You can <a href="index.html#try">try Riffle in your browser</a> or read <a href="help.html">how to install it</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download Riffle</a>
+    <p class="choose__fine">Free and <a href="https://github.com/dorukyksl/riffle">open source</a>. macOS 26 or later. Apple silicon and Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Footer"><a href="index.html#try">Try it</a><a href="index.html#layouts">Layouts</a><a href="help.html">Help</a><a href="alttab-alternative.html">Riffle and AltTab</a><a href="mailto:help@appriffle.com">Contact</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="Guides"><span>Guides</span><a href="alt-tab-on-mac.html">Alt+Tab on a Mac</a><a href="switch-windows-same-app-mac.html">Windows of the same app</a><a href="cmd-tab-minimized-windows-mac.html">⌘&nbsp;Tab and minimized windows</a><a href="best-window-switchers-mac.html">Window switchers compared</a><a href="guides.html">All guides</a></nav><!-- guides:end -->
+    <span class="footer__also">From the maker of Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, a little moon that lives in your MacBook&#8217;s notch.</span>
+    <nav class="footer__languages" aria-label="Languages"><!-- languages:start --><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

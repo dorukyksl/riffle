@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows disappear when you click the desktop on a Mac</title>
+<meta name="description" content="Your windows aren't closed. Click the wallpaper again to bring them back, or turn the behavior off in System Settings → Desktop &amp; Dock.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why your windows disappear when you click the desktop">
+<meta property="og:description" content="They aren't closed. How to bring them back, and the one setting that stops it.">
+<link rel="canonical" href="https://appriffle.com/windows-disappear-when-clicking-desktop-mac">
+<meta property="og:url" content="https://appriffle.com/windows-disappear-when-clicking-desktop-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="en_US">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Riffle, home">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#layouts">Layouts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Why your windows disappear when you click the desktop</h1>
+      <p class="help-hero__lede">Nothing is closed. Since macOS 14 Sonoma, a click on the wallpaper moves all windows aside to show the desktop. Click the wallpaper again and they're back. One setting stops it.</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="Turning it off, step by step">
+    <ol class="steps__list">
+      <li><p>Open <strong>System Settings</strong> from the Apple menu and click <strong>Desktop &amp; Dock</strong> in the sidebar.</p></li>
+      <li><p>Scroll to <strong>Desktop &amp; Stage Manager</strong> and find the setting for clicking the wallpaper.</p></li>
+      <li><p>Change it from <strong>Always</strong> to <strong>Only in Stage Manager</strong>.</p></li>
+    </ol>
+    <p class="steps__done">The name depends on your version: “Click wallpaper to reveal desktop” on macOS 14 and 15, “Show Desktop” in <a href="https://support.apple.com/guide/mac-help/mchlp1119/27/mac/27">Apple's guide</a> for 26 and 27, or “Click wallpaper to show desktop”. It's the same setting, and <a href="https://www.macrumors.com/how-to/turn-off-click-wallpaper-to-reveal-desktop-macos/">it's on from the start</a>. If you use Stage Manager, a click still moves the windows aside.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="show-desktop">
+    <h2 class="title" id="show-desktop">See the desktop when you want to</h2>
+    <p><strong>From the keyboard.</strong> Press <kbd>⌘</kbd> and the Mission Control key, which is <kbd>F3</kbd> on many Apple keyboards. The windows move aside. Press the keys again and <a href="https://support.apple.com/guide/mac-help/mh35798/27/mac/27">they come back</a>.</p>
+    <p><strong>On a trackpad.</strong> Spread your thumb and three fingers apart. Pinch them together to bring the windows back. If the gesture does nothing, check that Show Desktop is on in System Settings → Trackpad.</p>
+    <p><strong>With a corner of the screen.</strong> A hot corner can do it too. Hot corners are set at the bottom of Desktop &amp; Dock, and when one is set by accident, it's another reason for windows to fly off. See <a href="hot-corners-not-working-mac.html">hot corners on a Mac</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="hide">
+    <h2 class="title" id="hide">Hide windows on purpose, and bring them back</h2>
+    <p><strong><kbd>⌘&nbsp;H</kbd> hides the app in front.</strong> All of its windows disappear, and none of them goes to the Dock. If you meant to press another key, this may be what happened.</p>
+    <p><strong>To bring it back, go to the app.</strong> Click its icon in the Dock, or press ⌘&nbsp;Tab until it's marked and let go. The windows are where you left them.</p>
+    <p><strong><kbd>⌥&nbsp;⌘&nbsp;H</kbd> hides all the others.</strong> Only the app you're in stays. To undo it, open the menu with the app's name, next to the Apple menu, and choose Show All.</p>
+    <p><strong>A click in the Dock can hide too.</strong> Hold <kbd>⌥</kbd> and click the icon of the app you're using, and your Mac hides it and goes to the previous app. With <kbd>⌥&nbsp;⌘</kbd> and a click on an icon, you go to that app and <a href="https://support.apple.com/guide/mac-help/mh35859/27/mac/27">hide all the others</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="still-gone">
+    <h2 class="title" id="still-gone">When the windows still don't come back</h2>
+    <p><strong>You may be on another desktop.</strong> Press <kbd>⌃&nbsp;←</kbd> or <kbd>⌃&nbsp;→</kbd> to look at the ones beside it. <kbd>⌃&nbsp;↑</kbd> shows them all in a row at the top.</p>
+    <p><strong>Stage Manager may be on.</strong> It keeps one app in the middle and puts the others in a strip at the left. Turn it on or off in the same part of Desktop &amp; Dock. More in <a href="stage-manager-mac.html">Stage Manager on a Mac</a>.</p>
+    <p><strong>The window may be minimized.</strong> Look at the Trash end of the Dock, or read <a href="cmd-tab-minimized-windows-mac.html">how to get a minimized window back</a>.</p>
+    <p><strong>It may really be closed.</strong> The red button closes a window, but the app stays open, so its name is still in the menu bar. Most apps open a new window with <kbd>⌘&nbsp;N</kbd>.</p>
+    <p><strong>It may be beyond the edge.</strong> That can happen after you unplug a display. See <a href="window-off-screen-mac.html">windows that are off screen</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Hidden windows in Riffle</h2>
+    <p>Riffle is our own window switcher, free and for macOS 26 or later. It doesn't change what a click on the wallpaper does: for that you need the setting above.</p>
+    <p><strong>It lists windows you can't see.</strong> Hold <kbd>⌥</kbd>, press <kbd>Tab</kbd> until you're on the one you want and let go. Hidden and minimized windows are in the list like the others, each with a small symbol, and choosing one brings it back.</p>
+    <p><strong>You can hide from the list as well.</strong> While Riffle is open, <kbd>H</kbd> hides the app of the window you're on. If you'd rather not see hidden apps there, each shortcut can leave them out or move them to the end.</p>
+    <p>You can <a href="index.html#try">try Riffle in your browser</a> or read <a href="help.html">how to install it</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download Riffle</a>
+    <p class="choose__fine">Free and <a href="https://github.com/dorukyksl/riffle">open source</a>. macOS 26 or later. Apple silicon and Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Footer"><a href="index.html#try">Try it</a><a href="index.html#layouts">Layouts</a><a href="help.html">Help</a><a href="alttab-alternative.html">Riffle and AltTab</a><a href="mailto:help@appriffle.com">Contact</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="Guides"><span>Guides</span><a href="alt-tab-on-mac.html">Alt+Tab on a Mac</a><a href="switch-windows-same-app-mac.html">Windows of the same app</a><a href="cmd-tab-minimized-windows-mac.html">⌘&nbsp;Tab and minimized windows</a><a href="best-window-switchers-mac.html">Window switchers compared</a><a href="guides.html">All guides</a></nav><!-- guides:end -->
+    <span class="footer__also">From the maker of Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, a little moon that lives in your MacBook&#8217;s notch.</span>
+    <nav class="footer__languages" aria-label="Languages"><!-- languages:start --><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

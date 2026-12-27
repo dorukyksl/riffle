@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hot corners not working on a Mac? How to fix them</title>
+<meta name="description" content="Check that the corner has an action and no modifier key, then set it again. What to do with two displays, and when corners stop after a while.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hot corners not working on your Mac">
+<meta property="og:description" content="Check the action and the modifier key, set the corner again, and look at your displays.">
+<link rel="canonical" href="https://appriffle.com/hot-corners-not-working-mac">
+<meta property="og:url" content="https://appriffle.com/hot-corners-not-working-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="en_US">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Riffle, home">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#layouts">Layouts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Hot corners not working on your Mac</h1>
+      <p class="help-hero__lede">Open System Settings → Desktop &amp; Dock and click Hot Corners… at the bottom. The corner needs an action, with no key symbol such as <kbd>⌘</kbd> beside it. If there is one, the corner only works while you hold that key.</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="Setting a hot corner again, step by step">
+    <ol class="steps__list">
+      <li><p>In <strong>Hot Corners…</strong>, open the menu of the corner that doesn't work. Don't hold any key while you do.</p></li>
+      <li><p>Choose another action and click <strong>Done</strong>.</p></li>
+      <li><p>Open Hot Corners… again, choose the action you want and click <strong>Done</strong>.</p></li>
+      <li><p>Push the pointer all the way into the corner.</p></li>
+    </ol>
+    <p class="steps__done">Setting the corner again is a fix <a href="https://apple.stackexchange.com/questions/33950/hot-corners-for-mission-control-stop-working">people report on Ask Different</a>. For some it lasts, for others the corner stops again later.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="one-corner">
+    <h2 class="title" id="one-corner">One corner works and another doesn't</h2>
+    <p><strong>With two displays, look at how they meet.</strong> Where one screen continues into the other, the pointer may slide across instead of stopping in the corner. Open System Settings → Displays → Arrange… and move one display a little up or down, so that the corner stands free. <a href="https://apple.stackexchange.com/questions/429782/quick-note-hot-corner-not-working">One person on Ask Different</a> got the Quick Note corner back this way.</p>
+    <p><strong>The bottom-right corner is Quick Note unless you change it.</strong> That's how macOS comes. If a note opens where you expected something else, choose your own action there.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="all-stop">
+    <h2 class="title" id="all-stop">They all stop after a while</h2>
+    <p><strong>Restart your Mac.</strong> Try this first if the corners worked yesterday and the settings look right.</p>
+    <p><strong>If you can't restart now, quit the Dock.</strong> Open Activity Monitor, select Dock, click the stop button at the top and choose Quit, not Force Quit. The Dock comes back by itself. It's the answer with the most votes in the Ask Different thread linked above. Apple doesn't mention it.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="action">
+    <h2 class="title" id="action">The corner works, but its action fails</h2>
+    <p><strong>Try the action another way.</strong> If the corner is set to Mission Control, press <kbd>⌃&nbsp;↑</kbd>. If nothing opens then either, the corner isn't the problem: see <a href="mission-control-not-working-mac.html">Mission Control not working</a>. For Application Windows, press <kbd>⌃&nbsp;↓</kbd>.</p>
+    <p><strong>Disable Screen Saver shows nothing.</strong> It only keeps the screen saver from starting while the pointer is there. If you wanted to start it, choose Start Screen Saver.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="by-accident">
+    <h2 class="title" id="by-accident">They work when you don't want them to</h2>
+    <p><strong>Add a key.</strong> Open the corner's menu, hold <kbd>⌘</kbd>, <kbd>⇧</kbd>, <kbd>⌥</kbd> or <kbd>⌃</kbd>, or several of them, and choose the action. From then on, the corner waits for that key. Apple describes this in <a href="https://support.apple.com/guide/mac-help/perform-quick-actions-with-hot-corners-mchlp3000/mac">its guide to hot corners</a>.</p>
+    <p><strong>Turn a corner off.</strong> Choose the dash in its menu. Do that for all four and you have no hot corners.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="actions">
+    <h2 class="title" id="actions">What a corner can do</h2>
+    <p>Mission Control, Application Windows, Desktop, Notification Center, Apps, Quick Note, Start Screen Saver, Disable Screen Saver, Put Display to Sleep and Lock Screen. Apps is new in macOS 26. Before that, the action was Launchpad.</p>
+    <p>Application Windows shows all windows of the app in front. It's also called <a href="app-expose-mac.html">App Exposé</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Finding a window without corners, in Riffle</h2>
+    <p>Riffle is our own window switcher, free and for macOS 26 or later. It doesn't use hot corners and can't repair them. If you used a corner to find a window, it's another way there, and the pointer can stay where it is.</p>
+    <p><strong>Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd>.</strong> You see every window with a live preview, also the ones on other desktops, minimized or hidden. Let go on the one you want.</p>
+    <p><strong>If you'd rather not use keys,</strong> you can turn on a sideways swipe with three or four fingers in Riffle's settings. The Mac's own swipe with as many fingers has to be off.</p>
+    <p>You can <a href="index.html#try">try Riffle in your browser</a> or read <a href="help.html">how to install it</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download Riffle</a>
+    <p class="choose__fine">Free and <a href="https://github.com/dorukyksl/riffle">open source</a>. macOS 26 or later. Apple silicon and Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Footer"><a href="index.html#try">Try it</a><a href="index.html#layouts">Layouts</a><a href="help.html">Help</a><a href="alttab-alternative.html">Riffle and AltTab</a><a href="mailto:help@appriffle.com">Contact</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="Guides"><span>Guides</span><a href="alt-tab-on-mac.html">Alt+Tab on a Mac</a><a href="switch-windows-same-app-mac.html">Windows of the same app</a><a href="cmd-tab-minimized-windows-mac.html">⌘&nbsp;Tab and minimized windows</a><a href="best-window-switchers-mac.html">Window switchers compared</a><a href="guides.html">All guides</a></nav><!-- guides:end -->
+    <span class="footer__also">From the maker of Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, a little moon that lives in your MacBook&#8217;s notch.</span>
+    <nav class="footer__languages" aria-label="Languages"><!-- languages:start --><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

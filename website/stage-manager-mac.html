@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stage Manager on a Mac: use it, or turn it off</title>
+<meta name="description" content="What Stage Manager does, how to turn it on or off, a shortcut for it, how to group several windows, and how it differs from Mission Control.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stage Manager on a Mac: how to use it and turn it off">
+<meta property="og:description" content="On and off, a shortcut of your own, several windows at once, and Mission Control compared.">
+<link rel="canonical" href="https://appriffle.com/stage-manager-mac">
+<meta property="og:url" content="https://appriffle.com/stage-manager-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="en_US">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Riffle, home">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#layouts">Layouts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Stage Manager on a Mac: how to use it, or turn it off</h1>
+      <p class="help-hero__lede">Stage Manager keeps the app you're using in the middle and your other recent ones in a strip on the left. To turn it on or off, click Control Center in the menu bar, then Stage Manager.</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="Using Stage Manager, step by step">
+    <ol class="steps__list">
+      <li><p><strong>Switch:</strong> click an app in the strip on the left. It comes to the middle, and the one you were using goes to the strip.</p></li>
+      <li><p><strong>Put several windows together:</strong> drag an app from the strip to the middle. The two are now a group, and you can move, resize and overlap their windows.</p></li>
+      <li><p><strong>Take one out:</strong> drag its window back to the strip.</p></li>
+    </ol>
+    <p class="steps__done">When you switch away and come back, the whole group returns. Apple describes all this in <a href="https://support.apple.com/guide/mac-help/use-stage-manager-mchl534ba392/mac">its guide to Stage Manager</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="off">
+    <h2 class="title" id="off">Turn it off for good</h2>
+    <p><strong>Once is enough.</strong> Turn it off in Control Center, or in System Settings → Desktop &amp; Dock, under Desktop &amp; Stage Manager. It stays off until you turn it on again.</p>
+    <p><strong>If windows still slide away when you click the wallpaper,</strong> that's another setting. In the same place, set Show Desktop to “Only in Stage Manager on Click”. In macOS 14 and 15, the setting is called “Click wallpaper to reveal desktop”. <a href="windows-disappear-when-clicking-desktop-mac.html">More about that</a></p>
+  </section>
+
+  <section class="choose" aria-labelledby="shortcuts">
+    <h2 class="title" id="shortcuts">Shortcuts for Stage Manager</h2>
+    <p><strong>You can give it a key.</strong> Open System Settings → Keyboard → Keyboard Shortcuts… → Mission Control and tick “Turn Stage Manager on/off”. It has no keys at first. Double-click where they would be and press yours, for example <kbd>⌃&nbsp;⌥&nbsp;S</kbd>.</p>
+    <p><strong>There's no key for the next group.</strong> People on Ask Different <a href="https://apple.stackexchange.com/questions/460809/is-it-possible-to-create-a-keyboard-shortcut-to-switch-between-stage-manager-win">use the keys the Mac already has</a>: ⌘&nbsp;Tab to an app brings its group forward, <kbd>⌘&nbsp;`</kbd> goes through windows in the group, and <kbd>⌃&nbsp;↑</kbd> shows all groups in Mission Control.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="settings">
+    <h2 class="title" id="settings">Settings worth knowing</h2>
+    <p>All of these are in System Settings → Desktop &amp; Dock, under Desktop &amp; Stage Manager.</p>
+    <p><strong>One app, several windows.</strong> “Show windows from an application” decides what you get when you switch. All at Once brings all of the app's windows. One at a Time brings the one you used last, and another click on the app in the strip brings the next.</p>
+    <p><strong>Hide the strip.</strong> Turn off “Show recent apps in Stage Manager”. The strip then appears only when you move the pointer to the left edge of the screen.</p>
+    <p><strong>Keep your files in sight.</strong> Beside Show Items, tick In Stage Manager. Otherwise the files on your desktop are hidden until you click the desktop.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="against-mission-control">
+    <h2 class="title" id="against-mission-control">Stage Manager or Mission Control?</h2>
+    <p><strong>Stage Manager is a way of working, Mission Control is a quick look.</strong> Stage Manager stays on and keeps your windows arranged. Mission Control opens with <kbd>⌃&nbsp;↑</kbd>, shows every window on the desktop, and closes when you've chosen one.</p>
+    <p><strong>You can use both.</strong> If you like to see many windows at once, leave Stage Manager off and use Mission Control. If you work on one thing at a time, try it for a day.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="cannot">
+    <h2 class="title" id="cannot">When it won't turn on</h2>
+    <p>In System Settings → Desktop &amp; Dock, scroll to Mission Control and turn on <a href="https://support.apple.com/guide/mac-help/change-desktop-dock-settings-mchlp1119/mac">“Displays have separate Spaces”</a>. Stage Manager needs it. You may have to log out and in again.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Switching windows in Riffle</h2>
+    <p>Riffle is our own window switcher, free and for macOS 26 or later. It doesn't arrange windows and can't make groups, so it doesn't replace Stage Manager. If what you want is to get to a window quickly, you may need only that part.</p>
+    <p><strong>Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd>.</strong> You see every window in one list with live previews, the most recently used first. Let go to switch. A quick press takes you back to the window you used before.</p>
+    <p><strong>It isn't only the desktop you're on.</strong> Windows on other desktops, in full screen, minimized or hidden are in the list too.</p>
+    <p>You can <a href="index.html#try">try Riffle in your browser</a> or read <a href="help.html">how to install it</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download Riffle</a>
+    <p class="choose__fine">Free and <a href="https://github.com/dorukyksl/riffle">open source</a>. macOS 26 or later. Apple silicon and Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Footer"><a href="index.html#try">Try it</a><a href="index.html#layouts">Layouts</a><a href="help.html">Help</a><a href="alttab-alternative.html">Riffle and AltTab</a><a href="mailto:help@appriffle.com">Contact</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="Guides"><span>Guides</span><a href="alt-tab-on-mac.html">Alt+Tab on a Mac</a><a href="switch-windows-same-app-mac.html">Windows of the same app</a><a href="cmd-tab-minimized-windows-mac.html">⌘&nbsp;Tab and minimized windows</a><a href="best-window-switchers-mac.html">Window switchers compared</a><a href="guides.html">All guides</a></nav><!-- guides:end -->
+    <span class="footer__also">From the maker of Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, a little moon that lives in your MacBook&#8217;s notch.</span>
+    <nav class="footer__languages" aria-label="Languages"><!-- languages:start --><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

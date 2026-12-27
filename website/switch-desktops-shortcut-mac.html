@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Switch desktops on a Mac: shortcuts, and when they fail</title>
+<meta name="description" content="Control and an arrow key goes to the next desktop, and Control-1 to a numbered one once you turn it on. What to do when the keys or the swipe fail.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Switch between desktops on a Mac">
+<meta property="og:description" content="The arrow keys, a key for each desktop, the swipe, and what to do when they don't work.">
+<link rel="canonical" href="https://appriffle.com/switch-desktops-shortcut-mac">
+<meta property="og:url" content="https://appriffle.com/switch-desktops-shortcut-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="en_US">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Riffle, home">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#layouts">Layouts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Switch between desktops on a Mac</h1>
+      <p class="help-hero__lede">Hold <kbd>⌃</kbd> and press <kbd>→</kbd> or <kbd>←</kbd>. On a trackpad, swipe left or right with three or four fingers. If nothing happens, you may have only one desktop, or the shortcut is turned off in System Settings.</p>
+    </div>
+  </section>
+
+  <section class="versus versus--auto" aria-label="The ways to switch desktops">
+    <div class="versus__card">
+      <table>
+        <thead>
+          <tr><th scope="col">What you want</th><th scope="col">What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">The desktop beside this one</th><td><span dir="ltr"><kbd>⌃&nbsp;←</kbd> <kbd>⌃&nbsp;→</kbd></span></td></tr>
+          <tr><th scope="row">A certain desktop</th><td><kbd>⌃&nbsp;1</kbd>, <kbd>⌃&nbsp;2</kbd> and so on, once they're on</td></tr>
+          <tr><th scope="row">Swipe on a trackpad</th><td>Left or right, with three or four fingers</td></tr>
+          <tr><th scope="row">Swipe on a Magic Mouse</th><td>Left or right, with two fingers</td></tr>
+          <tr><th scope="row">See all desktops</th><td><kbd>⌃&nbsp;↑</kbd>, then click one at the top</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="versus__note">macOS also calls a desktop a Space. A full-screen app counts as one. Apple's guide covers <a href="https://support.apple.com/guide/mac-help/work-in-multiple-spaces-mh14112/mac">working in several Spaces</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="turn-on">
+    <h2 class="title" id="turn-on">Turn on the keys, or a key for each desktop</h2>
+    <p>Make your desktops first: press <kbd>⌃&nbsp;↑</kbd>, move the pointer to the top of the screen and click the plus sign. The list below has a line for each desktop you have.</p>
+  </section>
+
+  <section class="steps" aria-label="Turning on the shortcuts, step by step">
+    <ol class="steps__list">
+      <li><p>Open <strong>System Settings</strong>, click <strong>Keyboard</strong>, then <strong>Keyboard Shortcuts…</strong></p></li>
+      <li><p>Choose <strong>Mission Control</strong> in the list. If you see a second Mission Control on the right, open it with the arrow beside it.</p></li>
+      <li><p>Tick <strong>Move left a Space</strong> and <strong>Move right a Space</strong> for the arrow keys.</p></li>
+      <li><p>Tick <strong>Switch to Desktop 1</strong>, <strong>Switch to Desktop 2</strong> and so on for the numbers, then click <strong>Done</strong>.</p></li>
+    </ol>
+    <p class="steps__done">To use other keys, double-click the ones shown there and press the new ones.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="keys-fail">
+    <h2 class="title" id="keys-fail">When the keys still don't work</h2>
+    <p><strong>Look for a warning sign in that list.</strong> It means that something else uses the same keys. Change one of the two. Apple also says to <a href="https://support.apple.com/guide/mac-help/keyboard-shortcuts-mchlp2262/mac">quit and reopen the apps you're using</a> after a change.</p>
+    <p><strong>Try with another app in front.</strong> A virtual machine or remote desktop can take the keys for the other computer. Parallels has <a href="https://kb.parallels.com/en/118730">its own page about <kbd>⌃&nbsp;1</kbd></a> for this.</p>
+    <p><strong>Full-screen apps have no number.</strong> The number keys go to desktops only. Use the arrows to reach an app in full screen.</p>
+    <p><strong>With two displays, each can have its own desktops.</strong> Then only one display changes. If you want both to change together, turn off “Displays have separate Spaces” in System Settings → Desktop &amp; Dock. You may have to log out first, and Stage Manager needs this setting on.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="swipe-fails">
+    <h2 class="title" id="swipe-fails">When the swipe does nothing</h2>
+    <p><strong>Check the number of fingers.</strong> Open System Settings → Trackpad → <a href="https://support.apple.com/guide/mac-help/change-trackpad-settings-mchlp1226/mac">More Gestures</a> and look at “Swipe between full-screen applications”. Despite its name, it's for desktops too. It can be set to three fingers, four fingers or Off.</p>
+    <p><strong>If you drag windows with three fingers,</strong> choose four for this swipe. Three Finger Drag is in System Settings → Accessibility → Pointer Control → Trackpad Options….</p>
+    <p><strong>If the setting is right, restart your Mac.</strong> If up and down swipes have stopped too, see <a href="mission-control-not-working-mac.html">Mission Control not working</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="order">
+    <h2 class="title" id="order">When the desktops change places</h2>
+    <p>By default, macOS moves the desktops you used last to the front, so Desktop 2 may not be where you left it. Turn off “Automatically rearrange Spaces based on most recent use” in System Settings → Desktop &amp; Dock, and they stay in order.</p>
+    <p>To take a window with you, see <a href="move-window-to-another-desktop-mac.html">how to move it to another desktop</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Straight to the window, in Riffle</h2>
+    <p>Riffle is our own window switcher, free and for macOS 26 or later. It doesn't add keys for desktops and won't repair the Mac's. What it can do is save you the search for the right desktop.</p>
+    <p><strong>It lists the windows of all desktops together.</strong> Hold <kbd>⌥</kbd>, press <kbd>Tab</kbd> until you're on the window you want, and let go. macOS moves to the desktop it's on, also when that's a full-screen app.</p>
+    <p><strong>You can narrow it down.</strong> A shortcut can show only this desktop's windows, or only those on other desktops.</p>
+    <p>You can <a href="index.html#try">try Riffle in your browser</a> or read <a href="help.html">how to install it</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download Riffle</a>
+    <p class="choose__fine">Free and <a href="https://github.com/dorukyksl/riffle">open source</a>. macOS 26 or later. Apple silicon and Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Footer"><a href="index.html#try">Try it</a><a href="index.html#layouts">Layouts</a><a href="help.html">Help</a><a href="alttab-alternative.html">Riffle and AltTab</a><a href="mailto:help@appriffle.com">Contact</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="Guides"><span>Guides</span><a href="alt-tab-on-mac.html">Alt+Tab on a Mac</a><a href="switch-windows-same-app-mac.html">Windows of the same app</a><a href="cmd-tab-minimized-windows-mac.html">⌘&nbsp;Tab and minimized windows</a><a href="best-window-switchers-mac.html">Window switchers compared</a><a href="guides.html">All guides</a></nav><!-- guides:end -->
+    <span class="footer__also">From the maker of Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, a little moon that lives in your MacBook&#8217;s notch.</span>
+    <nav class="footer__languages" aria-label="Languages"><!-- languages:start --><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>
