@@ -1,0 +1,538 @@
+{
+  "Riffle: a window switcher for macOS": {
+    "note": "The home page's title: browser tab, search results, shared links. Keep it short, or search engines cut it.",
+    "max": 60
+  },
+  "Riffle is a free window switcher for macOS. Hold Option and press Tab to see every window on every desktop, with live previews, then let go to switch.": {
+    "note": "The home page's description in search results. Longer than this gets cut.",
+    "max": 155
+  },
+  "A free window switcher for macOS. Hold Option and press Tab to see every window on every desktop, then let go to switch.": {
+    "note": "The home page's description when its link is shared.",
+    "max": 140
+  },
+  "Skip to content": {
+    "note": "A link that appears at the top when you move through the page with the keyboard.",
+    "max": 30
+  },
+  "Riffle, back to the top": {
+    "note": "The logo at the top of the home page. Read by a screen reader, never seen."
+  },
+  "Sections": {
+    "note": "Names the menu at the top of the home page, which leads to its sections. Read by a screen reader, never seen."
+  },
+  "Try it": {
+    "note": "Menu at the top, and the footer. Leads to the demo.",
+    "max": 14
+  },
+  "Layouts": {
+    "note": "Menu at the top, and the footer: the five ways the switcher can look (Deck, Stage, Icons, Titles, List). Use the app's word.",
+    "max": 12
+  },
+  "Help": {
+    "note": "Menu at the top and the footer (leads to the help page, in English), and the Help menu in the menu bar of the pictured Mac. Use macOS's own word for the menu.",
+    "max": 12
+  },
+  "Download": {
+    "note": "The button at the top right. One word; beside it on a phone there's only the logo.",
+    "max": 16
+  },
+  "The Riffle app icon: a hand of windows fanned out like cards, the front one named Riffle": {
+    "note": "Describes the logo. Read by a screen reader, never seen."
+  },
+  "Riffle through<br> every window.": {
+    "note": "The big headline of the home page, on two lines: <br> is the line break. The name is a play on riffling through a deck of cards. Say what it does in your language; the pun can go. Each line holds about 16 letters (8 in Chinese, Japanese and Korean).",
+    "max": 34
+  },
+  "A free window switcher for macOS. Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd> to see every window on every desktop, with a live preview, then let go to switch.": {
+    "note": "The paragraph under the headline. About four lines; up to a third longer than the English is fine.",
+    "max": 200
+  },
+  "Download Riffle": {
+    "note": "The main button, three times on the site. It never breaks onto a second line.",
+    "max": 28
+  },
+  "Try it here": {
+    "note": "The second button at the top of the home page. It leads down to the demo.",
+    "max": 24
+  },
+  "Free and <a1>open source</a1>, for macOS 26 or later.": {
+    "note": "Small print under the buttons at the top of the home page.",
+    "max": 70
+  },
+  "Try it right here.": {
+    "note": "The heading over the demo, a MacBook that opens as you scroll.",
+    "max": 28
+  },
+  "This MacBook has windows on three desktops, one in full screen and one in the Dock. Riffle reaches every one.": {
+    "note": "Under that heading. The laptop is right below it, so no more than two lines on a computer.",
+    "max": 150
+  },
+  "Safari": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language."
+  },
+  "File": {
+    "note": "The File menu in the menu bar of the pictured Mac: macOS's own word.",
+    "max": 14
+  },
+  "Edit": {
+    "note": "The Edit menu in the menu bar of the pictured Mac: macOS's own word.",
+    "max": 14
+  },
+  "View": {
+    "note": "The View menu in the menu bar of the pictured Mac: macOS's own word.",
+    "max": 14
+  },
+  "Window": {
+    "note": "The Window menu in the menu bar of the pictured Mac: macOS's own word.",
+    "max": 14
+  },
+  "Riffle: show windows": {
+    "note": "Riffle's icon in the menu bar of the pictured Mac. Read by a screen reader, never seen."
+  },
+  "<kbd>⌥</kbd> is held for you. Press <kbd>tab</kbd> on your keyboard.": {
+    "note": "The line under the demo as it starts. The page acts as if the visitor were holding the Option key down, so all they press is Tab.",
+    "max": 80
+  },
+  "Option key, held down for you: press it to let go and switch": {
+    "note": "The option key drawn under the demo. Read by a screen reader, never seen."
+  },
+  "option": {
+    "note": "What's printed on the Option key of an Apple keyboard in your country. Usually the same as in English.",
+    "max": 9
+  },
+  "Tab key: open Riffle, then move the selection": {
+    "note": "The tab key drawn under the demo. Read by a screen reader, never seen."
+  },
+  "tab": {
+    "note": "What's printed on the Tab key of an Apple keyboard in your country, or what people call it. Usually the same as in English.",
+    "max": 9
+  },
+  "Start over": {
+    "note": "A small link beside the two keys under the demo: puts the pictured Mac back as it was.",
+    "max": 18
+  },
+  "Five ways to see them.": {
+    "note": "Heading of the layouts section.",
+    "max": 32
+  },
+  "Pick a layout and try it: point, click or use the arrow keys. The MacBook above follows your pick.": {
+    "note": "Under that heading.",
+    "max": 150
+  },
+  "Deck": {
+    "note": "A layout's name, one of five buttons in a row: windows as big cards. Use the app's word (Localization/). On a phone the five names together have room for about 34 letters.",
+    "max": 10
+  },
+  "Stage": {
+    "note": "A layout's name, one of five buttons in a row. Use the app's word.",
+    "max": 10
+  },
+  "Icons": {
+    "note": "A layout's name, one of five buttons in a row. Use the app's word.",
+    "max": 10
+  },
+  "Titles": {
+    "note": "A layout's name, one of five buttons in a row. Use the app's word.",
+    "max": 10
+  },
+  "List": {
+    "note": "A layout's name, one of five buttons in a row. Use the app's word.",
+    "max": 10
+  },
+  "The switcher in the chosen layout": {
+    "note": "Names the demo of the five layouts. Read by a screen reader, never seen."
+  },
+  "Big cards with a live preview of every window. The default.": {
+    "note": "The line under the demo of the layouts: about Deck, the default one.",
+    "max": 90
+  },
+  "Type to find it.": {
+    "note": "Heading of the search section.",
+    "max": 28
+  },
+  "Press S in Riffle and type a few letters. A typo, a missing accent or just the initials still find the window.": {
+    "note": "Under that heading. S is the key that starts the search in the app, in every language.",
+    "max": 170
+  },
+  "<b>lisbn</b> a typo": {
+    "note": "A button that types “lisbn” for you: Lisbon with a letter missing. What's in <b> is typed, so it stays.",
+    "max": 24
+  },
+  "<b>resume</b> no accent": {
+    "note": "A button that types “resume”, which finds “Résumé, final.pdf”. What's in <b> stays.",
+    "max": 24
+  },
+  "<b>io</b> initials": {
+    "note": "A button that types “io”, which finds “Invoice October.pdf” by its initials. What's in <b> stays.",
+    "max": 24
+  },
+  "Make it your ⌘&nbsp;Tab.": {
+    "note": "Heading of the section about taking over ⌘ Tab, macOS's own app switcher.",
+    "max": 28
+  },
+  "Riffle starts on ⌥&nbsp;Tab, beside the app switcher you know. Choose ⌘&nbsp;Tab in Settings and Riffle takes its place, then gives it back when it quits.": {
+    "note": "Under that heading. “Settings” is Riffle's own settings window.",
+    "max": 240
+  },
+  "Riffle's shortcut": {
+    "note": "Names the two buttons ⌥ Tab and ⌘ Tab. Read by a screen reader, never seen."
+  },
+  "Ready when you are.": {
+    "note": "Heading at the end of the home page, over the last download button.",
+    "max": 28
+  },
+  "Free and <a1>open source</a1>. macOS 26 or later, tested on macOS 27. Apple silicon and Intel. <a2>How to install it</a2>": {
+    "note": "Small print under the last download button. The second link leads to the help page, in English.",
+    "max": 190
+  },
+  "Also": {
+    "note": "Names the list of four facts under the last download button. Read by a screen reader, never seen."
+  },
+  "Type to find any window": {
+    "note": "One of the four facts at the end of the home page.",
+    "max": 44
+  },
+  "Close or minimize from the switcher": {
+    "note": "One of the four facts at the end of the home page.",
+    "max": 44
+  },
+  "What Riffle sees stays on your Mac": {
+    "note": "One of the four facts at the end of the home page. About privacy.",
+    "max": 44
+  },
+  "21 languages and VoiceOver": {
+    "note": "One of the four facts at the end of the home page. VoiceOver is macOS's screen reader; keep its name.",
+    "max": 44
+  },
+  "Featured on TryMacApps": {
+    "note": "Describes a badge whose words are a picture in English. May stay English. Read by a screen reader, never seen."
+  },
+  "Footer": {
+    "note": "Names the links at the foot of the page. Read by a screen reader, never seen."
+  },
+  "Search": {
+    "note": "Footer link to the search section.",
+    "max": 20
+  },
+  "Riffle and AltTab": {
+    "note": "Footer link to the comparison page.",
+    "max": 28
+  },
+  "Contact": {
+    "note": "Footer link, opens an email.",
+    "max": 20
+  },
+  "From the maker of Riffle: <a1>Lunille</a1>, a little moon that lives in your MacBook’s notch.": {
+    "note": "Footer line about another app by the same maker. Lunille is a name.",
+    "max": 130
+  },
+  "As seen on Open Source Alternatives": {
+    "note": "Describes a badge whose words are a picture in English. May stay English. Read by a screen reader, never seen."
+  },
+  "Languages": {
+    "note": "Names the list of languages in the footer. Read by a screen reader, never seen."
+  },
+  "A free AltTab alternative for macOS 26: Riffle and AltTab compared": {
+    "note": "The comparison page's title: browser tab and search results. Keep “AltTab” near the start; people search for it.",
+    "max": 65
+  },
+  "Riffle and AltTab side by side: price, macOS versions, search, layouts and shortcuts, and when AltTab is the better choice. Both are open source window switchers for the Mac.": {
+    "note": "The comparison page's description in search results. Longer than the room gets cut, so the main point goes first.",
+    "max": 155
+  },
+  "Riffle and AltTab, side by side": {
+    "note": "The comparison page's title when its link is shared.",
+    "max": 60
+  },
+  "Two open source window switchers for the Mac: what each one does, what it costs, and when AltTab is the better choice.": {
+    "note": "The comparison page's description when its link is shared.",
+    "max": 150
+  },
+  "Riffle, home": {
+    "note": "The logo at the top of the comparison page. Read by a screen reader, never seen."
+  },
+  "Pages": {
+    "note": "Names the menu at the top of the comparison page. Read by a screen reader, never seen."
+  },
+  "A free AltTab alternative for macOS 26": {
+    "note": "The big headline of the comparison page. Two or three lines.",
+    "max": 60
+  },
+  "Riffle and AltTab both show every window on every desktop. In Riffle, search, the icon and title layouts, automatic sizing and up to nine shortcuts are free; in AltTab they're part of Pro. AltTab runs on much older versions of macOS and has been around far longer.": {
+    "note": "The paragraph under that headline. “Pro” is the name of AltTab's paid version.",
+    "max": 400
+  },
+  "Free and <a1>open source</a1>. macOS 26 or later. Apple silicon and Intel.": {
+    "note": "Small print beside the download button of the comparison page.",
+    "max": 90
+  },
+  "Price": {
+    "note": "First column of the comparison table: a narrow column, longer texts take more lines.",
+    "max": 24
+  },
+  "Free": {
+    "note": "In the comparison table, Riffle's price. A narrow cell.",
+    "max": 12
+  },
+  "Free, with an optional Pro <small>$9.99 once, with updates for the current major version, or $24.99 for life</small>": {
+    "note": "In the comparison table, AltTab's price. “Pro” is the paid version's name; the prices stay in US dollars.",
+    "max": 130
+  },
+  "License": {
+    "note": "First column of the comparison table: the software's license.",
+    "max": 24
+  },
+  "Runs on": {
+    "note": "First column of the comparison table: which macOS versions.",
+    "max": 24
+  },
+  "macOS 26 or later": {
+    "note": "In the comparison table. A narrow cell: two or three short lines on a phone.",
+    "max": 24
+  },
+  "macOS 12 or later": {
+    "note": "In the comparison table. A narrow cell: two or three short lines on a phone.",
+    "max": 24
+  },
+  "Around since": {
+    "note": "First column of the comparison table: the year each app came out.",
+    "max": 24
+  },
+  "Every window on every desktop, minimized and hidden ones too": {
+    "note": "First column of the comparison table.",
+    "max": 80
+  },
+  "Yes": {
+    "note": "In the comparison table: the app has it.",
+    "max": 8
+  },
+  "Live previews": {
+    "note": "First column of the comparison table.",
+    "max": 40
+  },
+  "Search by typing": {
+    "note": "First column of the comparison table.",
+    "max": 40
+  },
+  "Pro": {
+    "note": "In the comparison table: only in AltTab's paid version, which is called Pro. The name stays.",
+    "max": 8
+  },
+  "App icons or titles instead of previews": {
+    "note": "First column of the comparison table.",
+    "max": 60
+  },
+  "Previews sized to how many windows there are": {
+    "note": "First column of the comparison table: the previews get smaller as there are more windows.",
+    "max": 70
+  },
+  "Up to nine shortcuts": {
+    "note": "First column of the comparison table.",
+    "max": 40
+  },
+  "Every new AltTab install has all of Pro for its first 14 days. AltTab's details are from <a1>its site</a1> and <a2>pricing page</a2>, read on 26 December 2026. Its prices are the ones for the US; they differ by country.": {
+    "note": "The note under the comparison table: where its facts are from.",
+    "max": 400
+  },
+  "When AltTab is the better choice": {
+    "note": "A heading on the comparison page.",
+    "max": 44
+  },
+  "<strong>Your Mac runs something older than macOS 26.</strong> AltTab works on macOS 12 and later. Riffle doesn't open on anything before macOS 26.": {
+    "note": "A paragraph under “When AltTab is the better choice”."
+  },
+  "<strong>You want the one with years behind it.</strong> AltTab has been improved since 2018, and its site counts 10 million downloads. Riffle came out in 2026 and is still young, so you're more likely to be the first to meet a problem.": {
+    "note": "A paragraph under “When AltTab is the better choice”."
+  },
+  "<strong>Its free version already does what you need.</strong> Switching between windows with live previews is free in AltTab too. If that's all you want, there's no reason to change.": {
+    "note": "A paragraph under “When AltTab is the better choice”."
+  },
+  "When to try Riffle": {
+    "note": "A heading on the comparison page.",
+    "max": 44
+  },
+  "<strong>You'd like search, the other layouts or several shortcuts without paying.</strong> Riffle has no paid version: all five layouts, search that forgives a typo, and up to nine shortcuts, each with its own apps, desktops and layout, come with it.": {
+    "note": "A paragraph under “When to try Riffle”."
+  },
+  "<strong>You're on macOS 26 or later.</strong> Riffle is made for it, and its panel is drawn in Liquid Glass.": {
+    "note": "A paragraph under “When to try Riffle”. Liquid Glass is Apple's name for macOS's look; use Apple's form of it in your language."
+  },
+  "<strong>Both start on ⌥&nbsp;Tab.</strong> To try Riffle next to AltTab, quit AltTab first or give one of them other keys. <a1>How to install Riffle</a1>": {
+    "note": "A paragraph under “When to try Riffle”. The link leads to the help page, in English."
+  },
+  "Notes": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language."
+  },
+  "Mail": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language."
+  },
+  "Terminal": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language."
+  },
+  "Finder": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language."
+  },
+  "Preview": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language: the app that opens pictures and PDFs."
+  },
+  "Music": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language."
+  },
+  "Messages": {
+    "note": "App name on the pictured Mac, as macOS calls it in your language."
+  },
+  "no open windows": {
+    "note": "Part of a window's description in the demo, after the app's name: “Messages, no open windows”. Read by a screen reader, never seen."
+  },
+  "minimized": {
+    "note": "Part of a window's description in the demo. Read by a screen reader, never seen."
+  },
+  "hidden": {
+    "note": "Part of a window's description in the demo: its app is hidden. Read by a screen reader, never seen."
+  },
+  "full screen": {
+    "note": "Part of a window's description in the demo. Read by a screen reader, never seen."
+  },
+  "on desktop {n}": {
+    "note": "Part of a window's description in the demo. Read by a screen reader, never seen."
+  },
+  "{n} unread": {
+    "note": "Part of a window's description in the demo: messages not read yet, 2 or 3. Read by a screen reader, never seen."
+  },
+  "No open windows": {
+    "note": "In the demo, on the card of an app without windows. A small card.",
+    "max": 28
+  },
+  "Windows": {
+    "note": "Names the switcher's list of windows. Read by a screen reader, never seen."
+  },
+  "Search windows": {
+    "note": "In the demo, in the empty search field. Use the app's words.",
+    "max": 30
+  },
+  "{n} of {total} windows": {
+    "note": "In the demo, at the end of the search field, beside what's typed: “3 of 7 windows”. Use the app's words.",
+    "max": 28
+  },
+  "No window matches. Try fewer letters.": {
+    "note": "In the demo, when a search finds nothing.",
+    "max": 60
+  },
+  "Close (W)": {
+    "note": "In the demo, the tooltip of a card's red button. W is the key that does it, in every language."
+  },
+  "Minimize (M)": {
+    "note": "In the demo, the tooltip of a card's yellow button. M is the key that does it, in every language."
+  },
+  "<kbd>⌥</kbd> is held for you. Tap <kbd>tab</kbd>.": {
+    "note": "The line under the demo as it starts, on a phone or tablet: tab is a key drawn on the page.",
+    "max": 60
+  },
+  "Now press <kbd>tab</kbd>.": {
+    "note": "The line under the demo when the visitor holds the real Option key.",
+    "max": 40
+  },
+  "Tap <kbd>tab</kbd> to move on, a window to switch to it, or <kbd>option</kbd> to let go and switch.": {
+    "note": "The line under the demo while the switcher is open, on a phone or tablet: three lines at most.",
+    "max": 115
+  },
+  "<kbd>tab</kbd> moves on, <kbd>return</kbd> lets go of <kbd>⌥</kbd> and switches. <kbd>S</kbd> searches, <kbd>W</kbd> closes.": {
+    "note": "The line under the demo while the switcher is open, on a computer: two lines at most.",
+    "max": 120
+  },
+  "Your Mac already has a switcher on <kbd>⌥</kbd> <kbd>Tab</kbd>, so it answered. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.": {
+    "note": "The line under the demo when the visitor pressed ⌥ Tab and a switcher of their own opened. Two lines at most.",
+    "max": 150
+  },
+  "<kbd>⌘</kbd> <kbd>Tab</kbd> always goes to your Mac. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.": {
+    "note": "The line under the demo when the visitor pressed ⌘ Tab, which macOS always keeps for itself. Two lines at most.",
+    "max": 130
+  },
+  "<kbd>tab</kbd> moves on, or point at a window. Let go of <kbd>⌥</kbd> to switch.": {
+    "note": "The line under the demo while the switcher is open and the visitor holds the real Option key.",
+    "max": 110
+  },
+  "{app} has no open windows, so Riffle brings the app forward.": {
+    "note": "The line under the demo after switching to an app without windows. {app} is its name, here Messages.",
+    "max": 100
+  },
+  "<strong>{title}</strong> was minimized. Riffle brought it back.": {
+    "note": "The line under the demo after switching to a minimized window. {title} is an English window title.",
+    "max": 100
+  },
+  "{app} was hidden. Riffle showed <strong>{title}</strong> again.": {
+    "note": "The line under the demo after switching to a window of a hidden app. {app} is here Music, {title} an English window title.",
+    "max": 100
+  },
+  "<strong>{title}</strong> is in full screen, on a desktop of its own.": {
+    "note": "The line under the demo after switching to a window in full screen.",
+    "max": 100
+  },
+  "<strong>{title}</strong> was on Desktop {n}. Riffle took you there.": {
+    "note": "The line under the demo after switching to a window on another desktop.",
+    "max": 100
+  },
+  "<strong>{title}</strong> came to the front.": {
+    "note": "The line under the demo after switching to a window on the same desktop.",
+    "max": 100
+  },
+  "Closed <strong>{title}</strong> without leaving the switcher.": {
+    "note": "The line under the demo after closing a window with W.",
+    "max": 100
+  },
+  "Minimized <strong>{title}</strong>. Riffle still lists it.": {
+    "note": "The line under the demo after minimizing a window with M.",
+    "max": 100
+  },
+  "<kbd>⌥</kbd> <kbd>tab</kbd>: every window, from every desktop.": {
+    "note": "The line under the demo while it shows itself, first step.",
+    "max": 80
+  },
+  "Or press <kbd>S</kbd> and type a few letters.": {
+    "note": "The line under the demo while it shows itself, second step.",
+    "max": 80
+  },
+  "Your turn: tap <kbd>tab</kbd>. <kbd>⌥</kbd> is held for you.": {
+    "note": "The line under the demo after it has shown itself, on a phone or tablet.",
+    "max": 70
+  },
+  "Your turn: press <kbd>tab</kbd> on your keyboard. <kbd>⌥</kbd> is held for you.": {
+    "note": "The line under the demo after it has shown itself, on a computer.",
+    "max": 100
+  },
+  "The selected window large, the rest on a filmstrip.": {
+    "note": "The line under the demo of the layouts: about Stage.",
+    "max": 90
+  },
+  "App icons only, like the Dock. Quick to scan.": {
+    "note": "The line under the demo of the layouts: about Icons.",
+    "max": 90
+  },
+  "A compact list of titles. It needs no previews at all.": {
+    "note": "The line under the demo of the layouts: about Titles.",
+    "max": 90
+  },
+  "Titles on the left, the selected window large on the right.": {
+    "note": "The line under the demo of the layouts: about List. Left and right as in the picture, in every language.",
+    "max": 90
+  },
+  "Sample windows in the chosen layout": {
+    "note": "Names the switcher in the demo of the layouts. Read by a screen reader, never seen."
+  },
+  "Let go, and “{title}” comes to the front.": {
+    "note": "The line under the demo of the layouts after clicking a window. Use your language's quotation marks.",
+    "max": 100
+  },
+  "Windows found": {
+    "note": "Names the results in the search demo. Read by a screen reader, never seen."
+  },
+  "Let go, and <strong>{title}</strong> comes to the front.": {
+    "note": "The line under the search demo after clicking a window.",
+    "max": 100
+  },
+  "command": {
+    "note": "What's printed on the Command key of an Apple keyboard in your country. Usually the same as in English.",
+    "max": 9
+  }
+}

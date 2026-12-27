@@ -7,21 +7,31 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  // The words. English stands here in the script; a page in another language sets window.RIFFLE_WORDS, English to
+  // translated, before it (Scripts/site-languages/build.py finds the English in this file's calls of L, so it has to be
+  // one plain string in single quotes). `fill` puts values in the words' {places}.
+  var WORDS = window.RIFFLE_WORDS || {};
+  function L(english, fill) {
+    var words = WORDS[english] || english;
+    return fill ? words.replace(/\{(\w+)\}/g, function (all, name) { return name in fill ? fill[name] : all; }) : words;
+  }
+
   // ------------------------------------------------------------------ the sample Mac
   var APPS = {
-    safari: { name: 'Safari' },
+    safari: { name: L('Safari') },
     xcode: { name: 'Xcode' },
-    notes: { name: 'Notes' },
-    mail: { name: 'Mail', badge: '3' },
-    terminal: { name: 'Terminal' },
+    notes: { name: L('Notes') },
+    mail: { name: L('Mail'), badge: '3' },
+    terminal: { name: L('Terminal') },
     chrome: { name: 'Google Chrome' },
-    finder: { name: 'Finder' },
-    preview: { name: 'Preview' },
-    music: { name: 'Music' },
-    messages: { name: 'Messages', badge: '2' }
+    finder: { name: L('Finder') },
+    preview: { name: L('Preview') },
+    music: { name: L('Music') },
+    messages: { name: L('Messages'), badge: '2' }
   };
   // Most recently used first, as Riffle lists them. `space` is the desktop a window is on and `at` its place there:
-  // left, top and width, in percent of the screen. `ratio` is the picture's width over its height.
+  // left, top and width, in percent of the screen. `ratio` is the picture's width over its height. The titles are the ones
+  // in the pictures, so they, and what's typed to find them, stay English on every page.
   var WINDOWS = [
     { id: 'safari-lisbon', app: 'safari', title: 'Lisbon: three days on foot', space: 1, at: [25, 13, 50], ratio: 1400 / 876 },
     { id: 'xcode-sketchpad', app: 'xcode', title: 'Sketchpad.swift', space: 1, at: [4, 17, 46], ratio: 1400 / 980 },
@@ -202,12 +212,12 @@
 
   // What a card says to VoiceOver, as the app's cards do.
   function spoken(w) {
-    var parts = [w.windowless ? w.appName : w.title, w.windowless ? 'no open windows' : w.appName];
-    if (w.minimized) parts.push('minimized');
-    if (w.hidden) parts.push('hidden');
-    if (w.fullscreen) parts.push('full screen');
-    if (w.space > 1) parts.push('on desktop ' + w.space);
-    if (APPS[w.app].badge) parts.push(APPS[w.app].badge + ' unread');
+    var parts = [w.windowless ? w.appName : w.title, w.windowless ? L('no open windows') : w.appName];
+    if (w.minimized) parts.push(L('minimized'));
+    if (w.hidden) parts.push(L('hidden'));
+    if (w.fullscreen) parts.push(L('full screen'));
+    if (w.space > 1) parts.push(L('on desktop {n}', { n: w.space }));
+    if (APPS[w.app].badge) parts.push(L('{n} unread', { n: APPS[w.app].badge }));
     return parts.join(', ');
   }
   // The state marks: plain glyphs in the deck's header, small chips everywhere else, as in the app.
@@ -226,7 +236,7 @@
     return '<span class="sw__icon"><img src="' + icon(w.app) + '" alt="" width="128" height="128">' + badge + '</span>';
   }
   function thumb(w, extra) {
-    if (w.windowless) return '<span class="sw__thumb"><span class="sw__empty"><img src="' + icon(w.app) + '" alt="">No open windows</span>' + (extra || '') + '</span>';
+    if (w.windowless) return '<span class="sw__thumb"><span class="sw__empty"><img src="' + icon(w.app) + '" alt=""><span dir="auto">' + L('No open windows') + '</span></span>' + (extra || '') + '</span>';
     return '<span class="sw__thumb"><img src="' + picture(w) + '" alt="" loading="lazy" width="640" height="' + Math.round(640 / w.ratio) +
       '" style="--r:' + w.ratio.toFixed(3) + '">' + (extra || '') + '</span>';
   }
@@ -236,7 +246,7 @@
     this.opts = opts || {};
     this.el = h('div', 'sw');
     this.el.setAttribute('role', 'listbox');
-    this.el.setAttribute('aria-label', this.opts.label || 'Windows');
+    this.el.setAttribute('aria-label', this.opts.label || L('Windows'));
     host.appendChild(this.el);
     this.rows = [];
     this.index = 0;
@@ -298,20 +308,20 @@
     // The search field is made once and kept while the results under it change.
     if (this.searching && !this.searchEl) {
       this.searchEl = h('label', 'sw__search', '<svg aria-hidden="true"><use href="#i-search"/></svg>' +
-        '<input type="text" spellcheck="false" autocomplete="off" aria-label="Search windows" placeholder="Search windows"><output></output>');
+        '<input type="text" spellcheck="false" autocomplete="off" dir="auto" aria-label="' + esc(L('Search windows')) + '" placeholder="' + esc(L('Search windows')) + '"><output dir="auto"></output>');
       this.el.prepend(this.searchEl);
       this.input = this.searchEl.querySelector('input');
     } else if (!this.searching && this.searchEl) {
       this.searchEl.remove();
       this.searchEl = this.input = null;
     }
-    if (this.searchEl) this.searchEl.querySelector('output').textContent = this.query.trim() ? rows.length + ' of ' + this.total + ' windows' : '';
+    if (this.searchEl) this.searchEl.querySelector('output').textContent = this.query.trim() ? L('{n} of {total} windows', { n: rows.length, total: this.total }) : '';
     var parts = [];
     var stage = (layout === 'stage' || layout === 'list') ? '<div class="sw__stage" aria-hidden="true"></div>' : '';
     if (layout === 'stage') parts.push(stage);
     var items = rows.map(function (w, i) { return this.item(w, i, layout); }, this).join('');
     parts.push('<div class="sw__items"><span class="sw__plate" aria-hidden="true"></span>' +
-      (rows.length ? items : '<p class="sw__none">No window matches. Try fewer letters.</p>') + '</div>');
+      (rows.length ? items : '<p class="sw__none" dir="auto">' + L('No window matches. Try fewer letters.') + '</p>') + '</div>');
     if (layout === 'list') parts.push(stage);
     if (stage) rows.forEach(function (w) { if (!w.windowless) preload(picture(w, true)); });
     if (!this.bodyEl) { this.bodyEl = h('div', 'sw__body'); this.el.appendChild(this.bodyEl); }
@@ -332,8 +342,8 @@
     if (layout === 'deck') {
       // Pointing at a card shows its quick actions, as in the app.
       var acts = this.opts.actions && !w.windowless ? '<span class="sw__acts" aria-hidden="true">' +
-        '<span class="sw__act sw__act--close" data-act="close" title="Close (W)"></span>' +
-        '<span class="sw__act sw__act--min" data-act="min" title="Minimize (M)"></span></span>' : '';
+        '<span class="sw__act sw__act--close" data-act="close" title="' + esc(L('Close (W)')) + '"></span>' +
+        '<span class="sw__act sw__act--min" data-act="min" title="' + esc(L('Minimize (M)')) + '"></span></span>' : '';
       return open + '<span class="sw__head">' + appIcon(w) + '<span class="sw__title">' + title + '</span>' + marks(w, false) + '</span>' +
         thumb(w, acts) + '</button>';
     }
@@ -410,7 +420,7 @@
     this.stageEl.lastChild.innerHTML = appIcon(w) + '<div><span class="sw__title">' + esc(w.windowless ? w.appName : w.title) + '</span><span class="sw__app">' +
       esc(w.appName) + '</span></div><span class="sw__counter">' + (this.index + 1) + ' / ' + this.rows.length + '</span>';
     if (w.windowless) {
-      big.innerHTML = '<span class="sw__empty"><img src="' + icon(w.app) + '" alt="">No open windows</span>';
+      big.innerHTML = '<span class="sw__empty"><img src="' + icon(w.app) + '" alt=""><span dir="auto">' + L('No open windows') + '</span></span>';
       this.bigImg = null;
       return;
     }
@@ -662,14 +672,14 @@
     // keyboard, or on screen. Letting go of ⌥, which switches, is return, the option key on screen, or a click on a
     // window. Holding the real ⌥ still works, and letting go of it switches as in the app.
     var touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var HINT = touch ? '<kbd>⌥</kbd> is held for you. Tap <kbd>tab</kbd>.' : '<kbd>⌥</kbd> is held for you. Press <kbd>tab</kbd> on your keyboard.';
-    var READY_HINT = 'Now press <kbd>tab</kbd>.';
+    var HINT = touch ? L('<kbd>⌥</kbd> is held for you. Tap <kbd>tab</kbd>.') : L('<kbd>⌥</kbd> is held for you. Press <kbd>tab</kbd> on your keyboard.');
+    var READY_HINT = L('Now press <kbd>tab</kbd>.');
     var OPEN_HINT = touch
-      ? 'Tap <kbd>tab</kbd> to move on, a window to switch to it, or <kbd>option</kbd> to let go and switch.'
-      : '<kbd>tab</kbd> moves on, <kbd>return</kbd> lets go of <kbd>⌥</kbd> and switches. <kbd>S</kbd> searches, <kbd>W</kbd> closes.';
-    var TAKEN_HINT = 'Your Mac already has a switcher on <kbd>⌥</kbd> <kbd>Tab</kbd>, so it answered. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.';
-    var COMMAND_HINT = '<kbd>⌘</kbd> <kbd>Tab</kbd> always goes to your Mac. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.';
-    var REAL_HELD_HINT = '<kbd>tab</kbd> moves on, or point at a window. Let go of <kbd>⌥</kbd> to switch.';
+      ? L('Tap <kbd>tab</kbd> to move on, a window to switch to it, or <kbd>option</kbd> to let go and switch.')
+      : L('<kbd>tab</kbd> moves on, <kbd>return</kbd> lets go of <kbd>⌥</kbd> and switches. <kbd>S</kbd> searches, <kbd>W</kbd> closes.');
+    var TAKEN_HINT = L('Your Mac already has a switcher on <kbd>⌥</kbd> <kbd>Tab</kbd>, so it answered. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.');
+    var COMMAND_HINT = L('<kbd>⌘</kbd> <kbd>Tab</kbd> always goes to your Mac. Here you only need <kbd>tab</kbd>: <kbd>⌥</kbd> is held for you.');
+    var REAL_HELD_HINT = L('<kbd>tab</kbd> moves on, or point at a window. Let go of <kbd>⌥</kbd> to switch.');
     function heldHint() { return optionKey ? REAL_HELD_HINT : OPEN_HINT; }
     // ⌥ held on the keyboard. The option key on screen is down regardless.
     var optionKey = false;
@@ -820,17 +830,18 @@
       state.order.splice(state.order.indexOf(w), 1);
       state.order.unshift(w);
       state.front = w;
-      if (w.windowless) { paint(); say(esc(w.appName) + ' has no open windows, so Riffle brings the app forward.'); return; }
+      if (w.windowless) { paint(); say(L('{app} has no open windows, so Riffle brings the app forward.', { app: esc(w.appName) })); return; }
       w.minimized = false;
       w.hidden = false;
       state.space = w.space;
       paint();
       bringForward(w, from);
-      if (was.minimized) say('<strong>' + esc(w.title) + '</strong> was minimized. Riffle brought it back.');
-      else if (was.hidden) say(esc(w.appName) + ' was hidden. Riffle showed <strong>' + esc(w.title) + '</strong> again.');
-      else if (w.fullscreen) say('<strong>' + esc(w.title) + '</strong> is in full screen, on a desktop of its own.');
-      else if (w.space !== was.space) say('<strong>' + esc(w.title) + '</strong> was on Desktop ' + w.space + '. Riffle took you there.');
-      else say('<strong>' + esc(w.title) + '</strong> came to the front.');
+      var its = { title: esc(w.title), app: esc(w.appName), n: w.space };
+      if (was.minimized) say(L('<strong>{title}</strong> was minimized. Riffle brought it back.', its));
+      else if (was.hidden) say(L('{app} was hidden. Riffle showed <strong>{title}</strong> again.', its));
+      else if (w.fullscreen) say(L('<strong>{title}</strong> is in full screen, on a desktop of its own.', its));
+      else if (w.space !== was.space) say(L('<strong>{title}</strong> was on Desktop {n}. Riffle took you there.', its));
+      else say(L('<strong>{title}</strong> came to the front.', its));
     }
     // Riffle's quick actions, from the switcher.
     function closeWindow(w) {
@@ -843,7 +854,7 @@
       } else paint();
       sw.render(rows(), layoutNow(), Math.max(0, keep));
       sw.focus();
-      say('Closed <strong>' + esc(w.title) + '</strong> without leaving the switcher.');
+      say(L('Closed <strong>{title}</strong> without leaving the switcher.', { title: esc(w.title) }));
     }
     function minimize(w) {
       if (!w || w.windowless || w.minimized) return;
@@ -865,7 +876,7 @@
       }
       sw.render(rows(), layoutNow(), index);
       sw.focus();
-      say('Minimized <strong>' + esc(w.title) + '</strong>. Riffle still lists it.');
+      say(L('Minimized <strong>{title}</strong>. Riffle still lists it.', { title: esc(w.title) }));
     }
 
     // The tour: once, the first time the lid is open (or the Mac mostly in view), never with reduced motion.
@@ -885,10 +896,10 @@
     function tour() {
       state.touring = true;
       var t = 500;
-      later(t, function () { open(); say('<kbd>⌥</kbd> <kbd>tab</kbd>: every window, from every desktop.'); });
+      later(t, function () { open(); say(L('<kbd>⌥</kbd> <kbd>tab</kbd>: every window, from every desktop.')); });
       t += 1200; later(t, function () { flash(tabKey); step(); });
       t += 1100; later(t, function () { commit(); });
-      t += 3200; later(t, function () { open(); say('Or press <kbd>S</kbd> and type a few letters.'); });
+      t += 3200; later(t, function () { open(); say(L('Or press <kbd>S</kbd> and type a few letters.')); });
       t += 1000; later(t, function () { search(); });
       'proj'.split('').forEach(function (c, i) {
         later(t + 400 + i * 170, function () {
@@ -901,7 +912,7 @@
       t += 3400; later(t, function () {
         timers = [];
         state.touring = false;
-        say('Your turn: ' + (touch ? 'tap <kbd>tab</kbd>.' : 'press <kbd>tab</kbd> on your keyboard.') + ' <kbd>⌥</kbd> is held for you.');
+        say(touch ? L('Your turn: tap <kbd>tab</kbd>. <kbd>⌥</kbd> is held for you.') : L('Your turn: press <kbd>tab</kbd> on your keyboard. <kbd>⌥</kbd> is held for you.'));
         paintKeys();
         keysEl.classList.add('is-inviting');
       });
@@ -1051,11 +1062,11 @@
 
   // ------------------------------------------------------------------ five layouts, side by side
   var CAPTIONS = {
-    deck: 'Big cards with a live preview of every window. The default.',
-    stage: 'The selected window large, the rest on a filmstrip.',
-    icons: 'App icons only, like the Dock. Quick to scan.',
-    titles: 'A compact list of titles. It needs no previews at all.',
-    list: 'Titles on the left, the selected window large on the right.'
+    deck: L('Big cards with a live preview of every window. The default.'),
+    stage: L('The selected window large, the rest on a filmstrip.'),
+    icons: L('App icons only, like the Dock. Quick to scan.'),
+    titles: L('A compact list of titles. It needs no previews at all.'),
+    list: L('Titles on the left, the selected window large on the right.')
   };
   var demoHost = document.querySelector('[data-layout-demo]');
   var tabs = document.querySelector('[data-tabs]');
@@ -1063,8 +1074,8 @@
     var caption = document.querySelector('[data-layout-caption]');
     var sample = plain(WINDOWS.slice(0, 7));
     var demo = new Switcher(demoHost, {
-      label: 'Sample windows in the chosen layout',
-      onCommit: function (w) { if (w) caption.textContent = 'Let go, and “' + (w.title || w.appName) + '” comes to the front.'; }
+      label: L('Sample windows in the chosen layout'),
+      onCommit: function (w) { if (w) caption.textContent = L('Let go, and “{title}” comes to the front.', { title: w.title || w.appName }); }
     });
     var buttons = Array.prototype.slice.call(tabs.querySelectorAll('[role="tab"]'));
     function pick(button, focus) {
@@ -1083,6 +1094,7 @@
     tabs.addEventListener('keydown', function (e) {
       var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!d) return;
+      if (getComputedStyle(tabs).direction === 'rtl') d = -d;
       e.preventDefault();
       pick(buttons[(buttons.indexOf(document.activeElement) + d + buttons.length) % buttons.length], true);
     });
@@ -1102,8 +1114,8 @@
     pool.push({ id: 'preview-resume', app: 'preview', appName: 'Preview', title: 'Résumé, final.pdf', space: 1 });
     pool.forEach(function (w, i) { w.order = i; });
     var finder = new Switcher(findHost, {
-      label: 'Windows found',
-      onCommit: function (w) { if (w) findSay.innerHTML = 'Let go, and <strong>' + esc(w.title) + '</strong> comes to the front.'; }
+      label: L('Windows found'),
+      onCommit: function (w) { if (w) findSay.innerHTML = L('Let go, and <strong>{title}</strong> comes to the front.', { title: esc(w.title) }); }
     });
     finder.searching = true;
     finder.total = pool.length;
@@ -1137,7 +1149,7 @@
     function show(mod) {
       shown = mod;
       symbol.textContent = mod === 'command' ? '⌘' : '⌥';
-      name.textContent = mod;
+      name.textContent = mod === 'command' ? L('command') : L('option');
     }
     function turnOver() {
       turning = true;

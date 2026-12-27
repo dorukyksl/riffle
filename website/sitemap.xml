@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://appriffle.com/</loc></url>
+  <url><loc>https://appriffle.com/de</loc></url>
+  <url><loc>https://appriffle.com/ja</loc></url>
   <url><loc>https://appriffle.com/help</loc></url>
   <url><loc>https://appriffle.com/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/de/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/ja/alttab-alternative</loc></url>
 </urlset>

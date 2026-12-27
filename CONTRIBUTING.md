@@ -50,6 +50,17 @@ python3 Scripts/l10n.py check
 
 Commit both the JSON and the Swift table it makes. Corrections from people who speak the language are especially welcome.
 
+The website's translations are in `Scripts/site-languages/words/`, one file per language, with a note on every text in `en.json`. To add or correct one (here Swedish):
+
+```bash
+python3 Scripts/site-languages/build.py new sv               # makes sv.json, or adds the texts it lacks
+python3 Scripts/site-languages/build.py check sv             # what's missing or broken
+python3 Scripts/site-languages/build.py preview sv /tmp/sv   # a copy of the site to look at
+python3 Scripts/site-languages/build.py build                # writes the pages in website/
+```
+
+Use the words the app uses in `Localization/`. The pages in other languages are generated from the English ones, so don't edit them by hand; after a change to `index.html`, `alttab-alternative.html` or `site.js`, run `words`, give the new texts a note, and `check` lists what each language has to catch up on.
+
 ## License
 
 Riffle is under the [GNU General Public License, version 3](LICENSE). By sending a change you agree to share it under the same license. Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).

@@ -1,0 +1,94 @@
+/* What the pages in other languages need on top of styles.css. The English pages don't load this file.
+   Type: the site's own fonts have Latin letters only, so other scripts are set in the Mac's own typefaces, and nothing
+   more is downloaded. Then longer words, and the pages that read right to left. */
+
+/* Geist and Bricolage again, for Latin letters and digits only: quotation marks, dashes and dots come from the
+   surrounding script's typeface, where they have the width that script gives them. The same files, so no new download. */
+@font-face {
+  font-family: "Geist Letters"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00B6, U+00B8-00BA, U+00BC-00FF, U+0131, U+0152-0153;
+}
+@font-face {
+  font-family: "Bricolage Letters"; src: url("fonts/bricolage-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00B6, U+00B8-00BA, U+00BC-00FF, U+0131, U+0152-0153;
+}
+
+:root {
+  --display-lh: 1.04;
+  --display-ls: -0.03em;
+  --cjk: "PingFang SC";
+}
+:root:lang(ru) {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-text: "Geist", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+}
+/* The fonts lack a good part of Vietnamese's letters, and a word in two typefaces looks broken: all of it in the Mac's. */
+:root:lang(vi) {
+  --font-display: system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-text: system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --display-lh: 1.16;
+}
+:root:lang(ja) { --cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN"; }
+:root:lang(ko) { --cjk: "Apple SD Gothic Neo"; }
+:root:lang(zh-Hant) { --cjk: "PingFang TC"; }
+:root:lang(zh-HK) { --cjk: "PingFang HK", "PingFang TC"; }
+:root:is(:lang(ja), :lang(ko), :lang(zh)) {
+  --font-display: "Bricolage Letters", var(--cjk), system-ui, sans-serif;
+  --font-text: "Geist Letters", var(--cjk), system-ui, sans-serif;
+  --display-lh: 1.22;
+  --display-ls: 0;
+}
+:root:lang(th) {
+  --font-display: "Bricolage Letters", system-ui, "Thonburi", sans-serif;
+  --font-text: "Geist Letters", system-ui, "Thonburi", sans-serif;
+  --display-lh: 1.36;
+  --display-ls: 0;
+}
+:root:lang(ar) {
+  --font-display: "Bricolage Letters", system-ui, "SF Arabic", "Geeza Pro", sans-serif;
+  --font-text: "Geist Letters", system-ui, "SF Arabic", "Geeza Pro", sans-serif;
+  --display-lh: 1.3;
+  --display-ls: 0;
+}
+:root:lang(he) {
+  --font-display: "Bricolage Letters", system-ui, "SF Hebrew", "Arial Hebrew", sans-serif;
+  --font-text: "Geist Letters", system-ui, "SF Hebrew", "Arial Hebrew", sans-serif;
+  --display-lh: 1.14;
+  --display-ls: 0;
+}
+
+/* Lines: Japanese breaks between phrases where the browser knows how, Korean between words. */
+:root:lang(ja) body { line-break: strict; word-break: auto-phrase; }
+:root:lang(ko) body { word-break: keep-all; }
+
+/* Headings: a little smaller than the English ones, with room over capitals that carry marks and for scripts that stand
+   taller. A word too long for a phone breaks rather than runs out of the page. */
+.hero__title, .title, .help-hero__title { line-height: var(--display-lh); letter-spacing: var(--display-ls); overflow-wrap: anywhere; }
+.hero__copy { grid-template-columns: minmax(0, 1fr); }
+.hero__mark { grid-template-columns: minmax(0, 100%); }
+.hero__title { font-size: clamp(2.3rem, 1.35rem + 3.1vw, 4.1rem); }
+.title { font-size: clamp(1.9rem, 1.3rem + 2.3vw, 3.4rem); }
+.help-hero__title { font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.4rem); }
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .hero__title { font-size: clamp(1.9rem, 1.1rem + 3vw, 3.8rem); }
+
+/* The line under the MacBook is more often two lines than in English: the laptop leaves it that much more height. */
+.try { --lw: min((100vw - var(--gutter)) / 1.153, 1080px, (100svh - 242px) / 0.8); }
+/* The five layouts in one row where they fit, in two where they don't, never a name in two lines. */
+.seg { flex-wrap: wrap; justify-content: center; max-width: 100%; border-radius: 28px; }
+.seg button, .find__chips button, .keys__reset { white-space: nowrap; }
+
+@media (max-width: 480px) { .seg:not(.yours__pick) button { padding: 0 7px; font-size: 0.82rem; } }
+
+/* ------------------------------------------------------------------ right to left */
+/* The page mirrors. What stands for a Mac (its screen, its keyboard, Riffle with the sample windows in it) stays left to
+   right; a text inside it finds its own direction (dir="auto" in site.js). */
+[dir="rtl"] :is(.laptop, .sw, .keys__row, .yours__deck, .yours__pick) { direction: ltr; }
+[dir="rtl"] kbd, [dir="rtl"] :is(.keys__say, .find__say) strong { unicode-bidi: isolate; }
+[dir="rtl"] .keys__reset, [dir="rtl"] .bigkey span { unicode-bidi: plaintext; }
+/* The dusk's dark side goes where the words are. */
+:root[dir="rtl"] {
+  --dusk:
+    radial-gradient(60% 80% at 4% 12%, rgb(255 184 128 / 0.6), transparent 70%),
+    radial-gradient(50% 60% at 100% 100%, rgb(10 3 24 / 0.55), transparent 70%),
+    linear-gradient(255deg, #1d0b38 0%, #3c1563 30%, #8e2a7c 53%, #e04a6d 75%, #ff8a4c 100%);
+}
