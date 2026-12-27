@@ -1006,7 +1006,7 @@
     var pointed = false;
     keysEl.addEventListener('pointerdown', function () { pointed = true; });
     function tabIsOurs(e) {
-      if (e.altKey || e.metaKey || e.ctrlKey || !laptopOpen || !macInView() || sw.searching) return false;
+      if (e.altKey || e.metaKey || e.ctrlKey || !laptopOpen || !macInView() || (state.open && sw.searching)) return false;
       var a = document.activeElement;
       return !a || a === document.body || overlay.contains(a) || ((a === tabKey || a === modKey) && pointed);
     }
