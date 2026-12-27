@@ -79,6 +79,10 @@ ENGLISH = ("en", "en_US", "English")
 PSEUDO = {"pseudo": ("en-XA", "en_US", "Pseudo"), "pseudo-rtl": ("ar-XB", "ar_AR", "Pseudo RTL")}
 RTL = {"ar", "he", "pseudo-rtl"}
 
+# The key macOS starts "Move focus to next window" with, where it isn't ⌘ `: charKey 27 in KeyboardSettings.appex's
+# DefaultShortcutsTable.xml for that language (macOS 27.3). Used where a table cell holds that shortcut and nothing else.
+NEXT_WINDOW = {"de": "´", "it": "&lt;", "ja": "@", "sv": "&lt;", "tr": "&lt;"}
+
 # Never translated, so never asked for.
 NAMES = {"Riffle", "AltTab", "BetterCmdTab", "Contexts", "Witch", "Lunille", "GPL-3.0", "© 2026 Riffle", "⌥ Tab", "⌘ Tab",
          "⌥&nbsp;Tab", "⌘&nbsp;Tab"}
@@ -342,6 +346,8 @@ def translated(name, code, codes, words):
     for start, end, english, tags, _ in reversed(texts(page)):
         new = html.escape(say(english)) if tags is None else whole(say(english), tags)
         page = page[:start] + new + page[end:]
+    if code in NEXT_WINDOW:
+        page = re.sub(r'(<t[dh][^>]*><kbd>⌘&nbsp;)`(</kbd></t[dh]>)', rf"\g<1>{NEXT_WINDOW[code]}\g<2>", page)
     page = readdressed(page, name, code, pages)
 
     def once(old, new):

@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Made by Scripts/site-languages/build.py from cmd-tab-minimized-windows-mac.html and words/zh-hant.json: change those, not this. -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac 最小化的視窗用 Cmd+Tab 叫不回來？這樣還原</title>
+<meta name="description" content="Command+Tab 切換的是 App，所以最小化的視窗會留在 Dock 裡。放開前按住 Option，就能把視窗叫回來；也可以改用隱藏，不要縮到最小。">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="為什麼 Command+Tab 叫不回縮到最小的視窗">
+<meta property="og:description" content="放開前按住 Option，就能叫回一個視窗。另外還有四種方法，都不必安裝任何軟體。">
+<link rel="canonical" href="https://appriffle.com/zh-hant/cmd-tab-minimized-windows-mac">
+<meta property="og:url" content="https://appriffle.com/zh-hant/cmd-tab-minimized-windows-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="zh_TW">
+<link rel="alternate" hreflang="en" href="https://appriffle.com/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ar" href="https://appriffle.com/ar/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="de" href="https://appriffle.com/de/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="es" href="https://appriffle.com/es/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="fr" href="https://appriffle.com/fr/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="he" href="https://appriffle.com/he/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="id" href="https://appriffle.com/id/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="it" href="https://appriffle.com/it/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ja" href="https://appriffle.com/ja/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ko" href="https://appriffle.com/ko/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="nl" href="https://appriffle.com/nl/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="pl" href="https://appriffle.com/pl/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="pt-BR" href="https://appriffle.com/pt-br/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ru" href="https://appriffle.com/ru/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="sv" href="https://appriffle.com/sv/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="th" href="https://appriffle.com/th/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="tr" href="https://appriffle.com/tr/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="vi" href="https://appriffle.com/vi/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="zh-Hans" href="https://appriffle.com/zh-hans/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="zh-Hant" href="https://appriffle.com/zh-hant/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="zh-HK" href="https://appriffle.com/zh-hk/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="x-default" href="https://appriffle.com/cmd-tab-minimized-windows-mac">
+<!-- languages:end -->
+<link rel="icon" href="../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-256.png">
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../languages.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">跳至主要內容</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="../zh-hant.html" aria-label="Riffle 首頁">
+      <img src="../img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="頁面">
+      <a href="../zh-hant.html#try">試試看</a>
+      <a href="../zh-hant.html#layouts">佈局</a>
+      <a href="../help.html" hreflang="en">輔助說明</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">下載</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">縮到最小的視窗，⌘&nbsp;Tab 怎麼叫不回來？</h1>
+      <p class="help-hero__lede">⌘&nbsp;Tab 切換到的是 App，不是視窗，所以縮到最小的視窗還是縮著。想把視窗叫回來，請在放開 <kbd>⌘</kbd> 之前，也按住 <kbd>⌥</kbd>。</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="叫回縮到最小的視窗：步驟">
+    <ol class="steps__list">
+      <li><p>按住 <kbd>⌘</kbd>，連按 <kbd>Tab</kbd>，直到選到那個 App。</p></li>
+      <li><p>繼續按住 <kbd>⌘</kbd>，同時也按住 <kbd>⌥</kbd>。</p></li>
+      <li><p>先放開 <kbd>⌘</kbd>，再放開 <kbd>⌥</kbd>。App 會移到最前面，視窗也會從 Dock 裡出來。</p></li>
+    </ol>
+    <p class="steps__done">這樣只會叫回一個視窗，不是全部。App 的視窗全都縮到最小時，這招最有效；每個 App 的反應也可能不太一樣。</p>
+  </section>
+
+  <section class="choose" aria-labelledby="more-ways">
+    <h2 class="title" id="more-ways">如果這樣還不夠</h2>
+    <p><strong>用「視窗」選單。</strong>大多數 App 都會在這裡依名稱列出所有視窗，縮到最小的也在內。要找某個特定的視窗，這是最可靠的方法。</p>
+    <p><strong>看看垃圾桶旁邊。</strong>縮到最小的視窗就停在 Dock 的那一端，按一下就回來了。</p>
+    <p><strong>如果不在那裡，就是收進 App 的圖像裡了。</strong>這是「將視窗縮小進應用程式圖像中」的作用，在「系統設定」→「桌面與 Dock」裡。按住 Control 鍵並按一下 App 圖像，再依名稱選擇視窗。如果想在 Dock 裡看到每個縮到最小的視窗，請關閉這項設定。</p>
+    <p><strong>試試 App Exposé。</strong>用 ⌘&nbsp;Tab 選到 App 後，繼續按住 <kbd>⌘</kbd>，再按 <kbd>↓</kbd>。在某些 macOS 版本中，縮到最小的視窗會在底部排成一列。</p>
+  </section>
+
+  <section class="choose" aria-labelledby="hide">
+    <h2 class="title" id="hide">改用隱藏，不要縮到最小</h2>
+    <p><strong><kbd>⌘&nbsp;H</kbd> 隱藏，⌘&nbsp;Tab 叫回來。</strong>App 的所有視窗會一起消失，Dock 裡也不會多出東西。下次切換到這個 App，視窗都還在原來的位置。如果你習慣用 ⌘&nbsp;Tab，隱藏會比縮到最小更適合。</p>
+    <p><strong><kbd>⌘&nbsp;M</kbd> 只會把最前面的視窗縮到最小。</strong>想留著這個 App 的其他視窗時，就用這個。<kbd>⌥&nbsp;⌘&nbsp;M</kbd> 會把這個 App 的所有視窗縮到最小，<kbd>⌥&nbsp;⌘&nbsp;H</kbd> 會隱藏其他所有 App。</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Riffle 裡縮到最小的視窗</h2>
+    <p>Riffle 是我們自己做的視窗切換工具，免費，需要 macOS 26 或以上版本。它列出的是視窗，不是 App，所以縮到最小的視窗也跟其他視窗一樣在列表裡。按住 <kbd>⌥</kbd>，連按 <kbd>Tab</kbd> 選到它，然後放開，它就會從 Dock 裡出來。</p>
+    <p><strong>隱藏的視窗也在。</strong>小符號會標示哪些視窗已縮到最小、哪些已隱藏。選了它，視窗就會回來。</p>
+    <p><strong>排在哪裡，由你決定。</strong>Riffle 的每組快速鍵都能個別設定：縮到最小的視窗要照原本的順序顯示、移到列表結尾，還是不顯示。隱藏的 App 也一樣。</p>
+    <p><strong>在列表裡就能順手整理。</strong>Riffle 打開時，按 <kbd>M</kbd> 會把選取的視窗縮到最小，按 <kbd>H</kbd> 會隱藏它的 App。</p>
+    <p>你可以<a href="../zh-hant.html#try">在瀏覽器裡試試 Riffle</a>，那裡就有一個視窗收在 Dock 裡；也可以看看<a href="../help.html" hreflang="en">如何安裝</a>。如果你要找的是同一個 App 的另一個視窗，請看<a href="../zh-hant/switch-windows-same-app-mac.html">怎麼在它們之間切換</a>。</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>下載 Riffle</a>
+    <p class="choose__fine">免費、<a href="https://github.com/dorukyksl/riffle">開放原始碼</a>。需要 macOS 26 或以上版本。Apple 晶片和 Intel 機型都能用。</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="頁尾"><a href="../zh-hant.html#try">試試看</a><a href="../zh-hant.html#layouts">佈局</a><a href="../help.html" hreflang="en">輔助說明</a><a href="../zh-hant/alttab-alternative.html">Riffle 與 AltTab</a><a href="mailto:help@appriffle.com">聯絡作者</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="使用指南"><span>使用指南</span><a href="../zh-hant/alt-tab-on-mac.html">在 Mac 上用 Alt+Tab 切換視窗</a><a href="../zh-hant/switch-windows-same-app-mac.html">同一個 App 的多個視窗</a><a href="cmd-tab-minimized-windows-mac.html" aria-current="page">⌘&nbsp;Tab 與縮到最小的視窗</a><a href="../zh-hant/best-window-switchers-mac.html">視窗切換工具比較</a></nav><!-- guides:end -->
+    <span class="footer__also">Riffle 作者的另一款 App：<a href="https://lunille.com/?ref=riffle">Lunille</a>，住在 MacBook 瀏海裡的小月亮。</span>
+    <nav class="footer__languages" aria-label="語言"><!-- languages:start --><a href="../cmd-tab-minimized-windows-mac.html" hreflang="en" lang="en">English</a><a href="../ar/cmd-tab-minimized-windows-mac.html" hreflang="ar" lang="ar">العربية</a><a href="../de/cmd-tab-minimized-windows-mac.html" hreflang="de" lang="de">Deutsch</a><a href="../es/cmd-tab-minimized-windows-mac.html" hreflang="es" lang="es">Español</a><a href="../fr/cmd-tab-minimized-windows-mac.html" hreflang="fr" lang="fr">Français</a><a href="../he/cmd-tab-minimized-windows-mac.html" hreflang="he" lang="he">עברית</a><a href="../id/cmd-tab-minimized-windows-mac.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../it/cmd-tab-minimized-windows-mac.html" hreflang="it" lang="it">Italiano</a><a href="../ja/cmd-tab-minimized-windows-mac.html" hreflang="ja" lang="ja">日本語</a><a href="../ko/cmd-tab-minimized-windows-mac.html" hreflang="ko" lang="ko">한국어</a><a href="../nl/cmd-tab-minimized-windows-mac.html" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/cmd-tab-minimized-windows-mac.html" hreflang="pl" lang="pl">Polski</a><a href="../pt-br/cmd-tab-minimized-windows-mac.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="../ru/cmd-tab-minimized-windows-mac.html" hreflang="ru" lang="ru">Русский</a><a href="../sv/cmd-tab-minimized-windows-mac.html" hreflang="sv" lang="sv">Svenska</a><a href="../th/cmd-tab-minimized-windows-mac.html" hreflang="th" lang="th">ไทย</a><a href="../tr/cmd-tab-minimized-windows-mac.html" hreflang="tr" lang="tr">Türkçe</a><a href="../vi/cmd-tab-minimized-windows-mac.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../zh-hans/cmd-tab-minimized-windows-mac.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/cmd-tab-minimized-windows-mac.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文（台灣）</a><a href="../zh-hk/cmd-tab-minimized-windows-mac.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="../site.js"></script>
+</body>
+</html>

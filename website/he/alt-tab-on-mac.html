@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Made by Scripts/site-languages/build.py from alt-tab-on-mac.html and words/he.json: change those, not this. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>איך עושים Alt+Tab במק: מה עובד, ובמה להשתמש במקום</title>
+<meta name="description" content="במק, Command-Tab עובר בין אפליקציות ולא בין חלונות. אילו מקשים הכי קרובים ל-Alt+Tab של Windows, מה חסר בכל אחד מהם, ואיך מקבלים Alt+Tab אמיתי.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Alt+Tab במק">
+<meta property="og:description" content="הקיצור Command-Tab עובר בין אפליקציות ולא בין חלונות. אילו מקשים הכי קרובים ל-Alt+Tab של Windows, ואיך מקבלים אחד אמיתי.">
+<link rel="canonical" href="https://appriffle.com/he/alt-tab-on-mac">
+<meta property="og:url" content="https://appriffle.com/he/alt-tab-on-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="he_IL">
+<link rel="alternate" hreflang="en" href="https://appriffle.com/alt-tab-on-mac">
+<link rel="alternate" hreflang="ar" href="https://appriffle.com/ar/alt-tab-on-mac">
+<link rel="alternate" hreflang="de" href="https://appriffle.com/de/alt-tab-on-mac">
+<link rel="alternate" hreflang="es" href="https://appriffle.com/es/alt-tab-on-mac">
+<link rel="alternate" hreflang="fr" href="https://appriffle.com/fr/alt-tab-on-mac">
+<link rel="alternate" hreflang="he" href="https://appriffle.com/he/alt-tab-on-mac">
+<link rel="alternate" hreflang="id" href="https://appriffle.com/id/alt-tab-on-mac">
+<link rel="alternate" hreflang="it" href="https://appriffle.com/it/alt-tab-on-mac">
+<link rel="alternate" hreflang="ja" href="https://appriffle.com/ja/alt-tab-on-mac">
+<link rel="alternate" hreflang="ko" href="https://appriffle.com/ko/alt-tab-on-mac">
+<link rel="alternate" hreflang="nl" href="https://appriffle.com/nl/alt-tab-on-mac">
+<link rel="alternate" hreflang="pl" href="https://appriffle.com/pl/alt-tab-on-mac">
+<link rel="alternate" hreflang="pt-BR" href="https://appriffle.com/pt-br/alt-tab-on-mac">
+<link rel="alternate" hreflang="ru" href="https://appriffle.com/ru/alt-tab-on-mac">
+<link rel="alternate" hreflang="sv" href="https://appriffle.com/sv/alt-tab-on-mac">
+<link rel="alternate" hreflang="th" href="https://appriffle.com/th/alt-tab-on-mac">
+<link rel="alternate" hreflang="tr" href="https://appriffle.com/tr/alt-tab-on-mac">
+<link rel="alternate" hreflang="vi" href="https://appriffle.com/vi/alt-tab-on-mac">
+<link rel="alternate" hreflang="zh-Hans" href="https://appriffle.com/zh-hans/alt-tab-on-mac">
+<link rel="alternate" hreflang="zh-Hant" href="https://appriffle.com/zh-hant/alt-tab-on-mac">
+<link rel="alternate" hreflang="zh-HK" href="https://appriffle.com/zh-hk/alt-tab-on-mac">
+<link rel="alternate" hreflang="x-default" href="https://appriffle.com/alt-tab-on-mac">
+<!-- languages:end -->
+<link rel="icon" href="../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-256.png">
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../languages.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">מעבר לתוכן</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="../he.html" aria-label="Riffle, דף הבית">
+      <img src="../img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="עמודים">
+      <a href="../he.html#try">נסו בעצמכם</a>
+      <a href="../he.html#layouts">פריסות</a>
+      <a href="../help.html" hreflang="en">עזרה</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">הורדה</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">Alt+Tab במק</h1>
+      <p class="help-hero__lede">הקיצור הכי קרוב במק הוא <kbd><bdi dir="ltr">⌘&nbsp;Tab</bdi></kbd>, אבל הוא עובר מיישום ליישום ולא מחלון לחלון. <kbd>⌘&nbsp;`</kbd> עובר בין החלונות של היישום שבו אתם נמצאים. שום דבר שמגיע עם macOS לא עובר בין כל החלונות כמו ש‑Alt+Tab עושה ב‑Windows.</p>
+    </div>
+  </section>
+
+  <section class="versus versus--auto" aria-label="הקיצורים של macOS עצמה">
+    <div class="versus__card">
+      <table>
+        <thead>
+          <tr><th scope="col">לאן רוצים להגיע</th><th scope="col">מקשים</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">היישום האחרון שהשתמשתם בו</th><td><kbd><bdi dir="ltr">⌘&nbsp;Tab</bdi></kbd></td></tr>
+          <tr><th scope="row">החלון הבא של אותו יישום</th><td><kbd>⌘&nbsp;`</kbd></td></tr>
+          <tr><th scope="row">כל החלונות של היישום שבחזית</th><td><kbd>⌃&nbsp;↓</kbd></td></tr>
+          <tr><th scope="row">כל החלונות במכתבה הזו</th><td><kbd>⌃&nbsp;↑</kbd></td></tr>
+          <tr><th scope="row">המכתבה או היישום במסך מלא שליד</th><td><span dir="ltr"><kbd>⌃&nbsp;←</kbd> <kbd>⌃&nbsp;→</kbd></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="versus__note">המקש <kbd>⌘</kbd> הוא Command, המקש <kbd>⌃</kbd> הוא Control והמקש <kbd>⌥</kbd> הוא Option. במקלדת שמיועדת ל‑Windows, מקש Windows הוא <kbd>⌘</kbd> ו‑Alt הוא <kbd>⌥</kbd>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="command-tab">
+    <h2 class="title" id="command-tab">מה <bdi dir="ltr">⌘&nbsp;Tab</bdi> עושה</h2>
+    <p><strong>הוא עובר מיישום ליישום.</strong> החזיקו את <kbd>⌘</kbd> ולחצו על <kbd>Tab</kbd> עד שהיישום הרצוי מסומן, ואז שחררו. הוסיפו <kbd>⇧</kbd> כדי ללכת אחורה, או לחצו על <kbd>Esc</kbd> כדי להישאר במקום. לחיצה מהירה אחת מחזירה אתכם ליישום האחרון שהשתמשתם בו.</p>
+    <p><strong>שלושה חלונות של יישום אחד הם צלמית אחת.</strong> אתם מגיעים ליישום, ואת החלון צריך לחפש לבד. כדי לבחור אותו עוד בדרך, המשיכו להחזיק את <kbd>⌘</kbd> ולחצו על <kbd>↓</kbd>: החלונות של היישום נפרשים, ובוחרים אחד מהם במקשי החצים וב‑<kbd>Return</kbd>.</p>
+    <p><strong>חלונות ממוזערים נשארים ב‑Dock.</strong> הקיצור <bdi dir="ltr">⌘&nbsp;Tab</bdi> מביא אתכם ליישום שלהם, אבל לא מחזיר אותם. <a href="../he/cmd-tab-minimized-windows-mac.html">יש לזה טריק</a>.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="other-ways">
+    <h2 class="title" id="other-ways">דרכים אחרות להגיע לחלון</h2>
+    <p><strong><kbd>⌘&nbsp;`</kbd> נשאר בתוך יישום אחד.</strong> כל לחיצה עוברת לחלון הבא שלו. הוא מדלג על חלונות ממוזערים, ועל חלונות במכתבות אחרות או במסך מלא. במקלדת אמריקאית <kbd>`</kbd> נמצא מעל <kbd>Tab</kbd>, אבל <a href="../he/switch-windows-same-app-mac.html">במקלדת העברית של Apple הוא במקום אחר</a>.</p>
+    <p><strong>Mission Control מציג את המכתבה שבה אתם נמצאים.</strong> לחצו על <kbd>⌃&nbsp;↑</kbd> או החליקו כלפי מעלה בשלוש אצבעות, ואז לחצו על חלון. המכתבות האחרות והיישומים במסך מלא מופיעים בשורה למעלה. חלונות ממוזערים לא מוצגים.</p>
+    <p><strong>App Exposé מציג את החלונות של יישום אחד.</strong> לחצו על <kbd>⌃&nbsp;↓</kbd>. אם App Exposé מופעל ב״הגדרות המערכת״ ← ״משטח מגע״, אפשר גם להחליק כלפי מטה בשלוש או בארבע אצבעות.</p>
+    <p><strong>כל יישום במסך מלא הוא מכתבה בפני עצמה.</strong> עם <kbd>⌃&nbsp;→</kbd> עוברים לזו שמימין, ועם <kbd>⌃&nbsp;←</kbd> לזו שמשמאל. גם <bdi dir="ltr">⌘&nbsp;Tab</bdi> יביא אתכם לשם: macOS עוברת למכתבה שבה נמצאים החלונות של היישום. אם אתם מעדיפים להישאר במקום, כבו את ״מעבר ליישום באמצעות מעבר ל-Space שיש בו חלונות פתוחים של אותו היישום״ ב״הגדרות המערכת״ ← ״מכתבה וה-Dock״.</p>
+  </section>
+
+  <section class="choose" aria-labelledby="real-alt-tab">
+    <h2 class="title" id="real-alt-tab">איך מקבלים Alt+Tab אמיתי</h2>
+    <p>בשביל זה צריך יישום. לשלנו קוראים Riffle: הוא חינמי, בקוד פתוח, ופועל ב‑macOS 26 ואילך. אם ה‑Mac שלכם ישן יותר, או אם אתם רוצים לראות מה עוד יש, קראו את <a href="../he/best-window-switchers-mac.html">ההשוואה בין מחליפי החלונות</a>.</p>
+    <p><strong>החזיקו את <kbd>⌥</kbd> ולחצו על <kbd>Tab</kbd>.</strong> תראו את כל החלונות בתצוגה מקדימה חיה, והאחרונים שהשתמשתם בהם ראשונים: גם אלה שבמכתבות אחרות, גם במסך מלא, גם ממוזערים וגם מוסתרים. שחררו כדי לעבור. במקלדת שמיועדת ל‑Windows, אלה המקשים Alt ו‑Tab.</p>
+    <p><strong>לחיצה מהירה מחזירה אחורה.</strong> לחצו ושחררו, ואתם בחלון שהשתמשתם בו לפני הנוכחי. לחצו שוב כדי לחזור.</p>
+    <p><strong>הקיצור <bdi dir="ltr">⌘&nbsp;Tab</bdi> נשאר כמו שהוא.</strong> אם אתם מעדיפים לראות את החלונות דווקא שם, בחרו <bdi dir="ltr">⌘&nbsp;Tab</bdi> בהגדרות של Riffle.</p>
+    <p>אפשר קודם <a href="../he.html#try">לנסות אותו בדפדפן</a>, או לקרוא <a href="../help.html" hreflang="en">איך מתקינים אותו</a>.</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>הורדת Riffle</a>
+    <p class="choose__fine">חינמי ו<a href="https://github.com/dorukyksl/riffle">בקוד פתוח</a>. דורש macOS 26 ואילך. ל‑Apple silicon ול‑Intel.</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="תחתית העמוד"><a href="../he.html#try">נסו בעצמכם</a><a href="../he.html#layouts">פריסות</a><a href="../help.html" hreflang="en">עזרה</a><a href="../he/alttab-alternative.html">השוואה: Riffle ו‑AltTab</a><a href="mailto:help@appriffle.com">יצירת קשר</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="מדריכים"><span>מדריכים</span><a href="alt-tab-on-mac.html" aria-current="page">Alt+Tab במק</a><a href="../he/switch-windows-same-app-mac.html">חלונות של אותו יישום</a><a href="../he/cmd-tab-minimized-windows-mac.html"><bdi dir="ltr">⌘&nbsp;Tab</bdi> וחלונות ממוזערים</a><a href="../he/best-window-switchers-mac.html">השוואה בין מחליפי חלונות</a></nav><!-- guides:end -->
+    <span class="footer__also">עוד מבית היוצר של Riffle:‏ <a href="https://lunille.com/?ref=riffle">Lunille</a>, ירח קטן שגר במגרעת של ה‑MacBook.</span>
+    <nav class="footer__languages" aria-label="שפות"><!-- languages:start --><a href="../alt-tab-on-mac.html" hreflang="en" lang="en">English</a><a href="../ar/alt-tab-on-mac.html" hreflang="ar" lang="ar">العربية</a><a href="../de/alt-tab-on-mac.html" hreflang="de" lang="de">Deutsch</a><a href="../es/alt-tab-on-mac.html" hreflang="es" lang="es">Español</a><a href="../fr/alt-tab-on-mac.html" hreflang="fr" lang="fr">Français</a><a href="../he/alt-tab-on-mac.html" hreflang="he" lang="he" aria-current="page">עברית</a><a href="../id/alt-tab-on-mac.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../it/alt-tab-on-mac.html" hreflang="it" lang="it">Italiano</a><a href="../ja/alt-tab-on-mac.html" hreflang="ja" lang="ja">日本語</a><a href="../ko/alt-tab-on-mac.html" hreflang="ko" lang="ko">한국어</a><a href="../nl/alt-tab-on-mac.html" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/alt-tab-on-mac.html" hreflang="pl" lang="pl">Polski</a><a href="../pt-br/alt-tab-on-mac.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="../ru/alt-tab-on-mac.html" hreflang="ru" lang="ru">Русский</a><a href="../sv/alt-tab-on-mac.html" hreflang="sv" lang="sv">Svenska</a><a href="../th/alt-tab-on-mac.html" hreflang="th" lang="th">ไทย</a><a href="../tr/alt-tab-on-mac.html" hreflang="tr" lang="tr">Türkçe</a><a href="../vi/alt-tab-on-mac.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../zh-hans/alt-tab-on-mac.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/alt-tab-on-mac.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a><a href="../zh-hk/alt-tab-on-mac.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -494,7 +494,7 @@
     "max": 140
   },
   "Press <kbd>⌘&nbsp;`</kbd>. Each press goes to the next window of the app you're in, and with <kbd>⇧</kbd> you go back. On a US keyboard <kbd>`</kbd> is the key above <kbd>Tab</kbd>; on others it can be a different key, and you can change it.": {
-    "note": "The paragraph under the headline of the guide about windows of the same app: the whole answer. Keep the US key, and add your readers' own if macOS starts with another one. From macOS 27.3's own files, for a new account in that language: German ⌘´, Japanese ⌘@, Spanish (Latin America) ⌘´, Swedish ⌘<, French, Polish, Portuguese (Brazil) and Russian ⌘` ; the rest have the US setting.",
+    "note": "The paragraph under the headline of the guide about windows of the same app: the whole answer. Keep the US key, and add your readers' own if macOS starts with another one. From macOS 27.3's own files, for a new account in that language: German ⌘´, Japanese ⌘@, Spanish (Latin America) ⌘´, Swedish ⌘<, French, Polish, Portuguese (Brazil) and Russian ⌘` ; Italian and Turkish ⌘ <; the rest have the US setting.",
     "max": 330
   },
   "The Mac's ways to switch windows inside an app": {

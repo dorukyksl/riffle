@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Made by Scripts/site-languages/build.py from cmd-tab-minimized-windows-mac.html and words/ja.json: change those, not this. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac：最小化したウインドウがCommand+Tabで戻らないときは</title>
+<meta name="description" content="Command＋Tabはアプリを切り替えるキーなので、最小化したウインドウはDockに残ります。Optionキーも押してからCommandキーを離せば戻ります。アプリを隠す方法も。">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="最小化したウインドウがCommand＋Tabで戻らない理由">
+<meta property="og:description" content="Optionキーも押してからCommandキーを離せば、ウインドウは戻ります。何もインストールせずにできる方法を、ほかに4つ紹介します。">
+<link rel="canonical" href="https://appriffle.com/ja/cmd-tab-minimized-windows-mac">
+<meta property="og:url" content="https://appriffle.com/ja/cmd-tab-minimized-windows-mac">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="ja_JP">
+<link rel="alternate" hreflang="en" href="https://appriffle.com/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ar" href="https://appriffle.com/ar/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="de" href="https://appriffle.com/de/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="es" href="https://appriffle.com/es/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="fr" href="https://appriffle.com/fr/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="he" href="https://appriffle.com/he/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="id" href="https://appriffle.com/id/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="it" href="https://appriffle.com/it/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ja" href="https://appriffle.com/ja/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ko" href="https://appriffle.com/ko/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="nl" href="https://appriffle.com/nl/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="pl" href="https://appriffle.com/pl/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="pt-BR" href="https://appriffle.com/pt-br/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="ru" href="https://appriffle.com/ru/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="sv" href="https://appriffle.com/sv/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="th" href="https://appriffle.com/th/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="tr" href="https://appriffle.com/tr/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="vi" href="https://appriffle.com/vi/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="zh-Hans" href="https://appriffle.com/zh-hans/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="zh-Hant" href="https://appriffle.com/zh-hant/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="zh-HK" href="https://appriffle.com/zh-hk/cmd-tab-minimized-windows-mac">
+<link rel="alternate" hreflang="x-default" href="https://appriffle.com/cmd-tab-minimized-windows-mac">
+<!-- languages:end -->
+<link rel="icon" href="../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-256.png">
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../languages.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="../ja.html" aria-label="Riffle、ホーム">
+      <img src="../img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="ページ">
+      <a href="../ja.html#try">試す</a>
+      <a href="../ja.html#layouts">レイアウト</a>
+      <a href="../help.html" hreflang="en">ヘルプ</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">ダウンロード</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="help-hero" aria-labelledby="guide-title">
+    <div class="help-hero__inner">
+      <h1 class="help-hero__title" id="guide-title">最小化したウインドウが⌘&nbsp;Tabで戻らない理由</h1>
+      <p class="help-hero__lede">⌘&nbsp;Tabで切り替わるのはウインドウではなくアプリなので、最小化した（macOSの言葉では“しまった”）ウインドウはそのままです。戻すには、<kbd>⌘</kbd>を離す前に<kbd>⌥</kbd>も押します。</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="しまったウインドウを戻す手順">
+    <ol class="steps__list">
+      <li><p><kbd>⌘</kbd>を押したまま、目当てのアプリが選択されるまで<kbd>Tab</kbd>を押します。</p></li>
+      <li><p><kbd>⌘</kbd>を押したまま、<kbd>⌥</kbd>も押します。</p></li>
+      <li><p>先に<kbd>⌘</kbd>を離し、次に<kbd>⌥</kbd>を離します。アプリが手前に出て、ウインドウがDockから戻ります。</p></li>
+    </ol>
+    <p class="steps__done">戻るのは1つだけで、全部ではありません。アプリのウインドウをすべてしまってあるときに、いちばんうまくいきます。動作はアプリによって違うことがあります。</p>
+  </section>
+
+  <section class="choose" aria-labelledby="more-ways">
+    <h2 class="title" id="more-ways">それでも戻らないときは</h2>
+    <p><strong>“ウインドウ”メニューを使う。</strong>ほとんどのアプリでは、しまったものも含めて、すべてのウインドウの名前がここに並びます。特定のウインドウを開くなら、いちばん確実な方法です。</p>
+    <p><strong>ゴミ箱の隣を見る。</strong>しまったウインドウは、Dockのゴミ箱側の端にあります。クリックすれば戻ります。</p>
+    <p><strong>そこになければ、アプリのアイコンの中です。</strong>“システム設定”→“デスクトップとDock”の“ウインドウをアプリケーションアイコンにしまう”がオンになっていると、そうなります。Controlキーを押しながらアイコンをクリックして、名前でウインドウを選んでください。しまったウインドウを1つずつDockに表示したい場合は、この設定をオフにします。</p>
+    <p><strong>アプリExposéを試す。</strong>⌘&nbsp;Tabでアプリを選択した状態で、<kbd>⌘</kbd>を押したまま<kbd>↓</kbd>を押します。macOSのバージョンによっては、しまったウインドウが下に並びます。</p>
+  </section>
+
+  <section class="choose" aria-labelledby="hide">
+    <h2 class="title" id="hide">しまわずに、アプリを非表示にする</h2>
+    <p><strong><kbd>⌘&nbsp;H</kbd>で隠して、⌘&nbsp;Tabで戻す。</strong>アプリのウインドウがすべて一度に消え、Dockには何も入りません。次にそのアプリに切り替えると、どのウインドウも元の場所に戻ります。普段から⌘&nbsp;Tabで切り替えているなら、しまうよりこちらが合っています。</p>
+    <p><strong><kbd>⌘&nbsp;M</kbd>でしまうのは、手前のウインドウだけ。</strong>アプリのほかのウインドウを残しておきたいときは、こちらを使います。<kbd>⌥&nbsp;⌘&nbsp;M</kbd>でそのアプリのウインドウをすべてしまい、<kbd>⌥&nbsp;⌘&nbsp;H</kbd>でほかのアプリをすべて非表示にします。</p>
+  </section>
+
+  <section class="choose" aria-labelledby="in-riffle">
+    <h2 class="title" id="in-riffle">Riffleなら、しまったウインドウも一覧に</h2>
+    <p>Riffleは、私たちが作っている無料のウインドウ切り替えアプリです（macOS 26以降）。アプリではなくウインドウを並べるので、しまったウインドウもほかと同じように一覧に出てきます。<kbd>⌥</kbd>を押したまま、目当てのウインドウまで<kbd>Tab</kbd>で進み、指を離すと、Dockから戻ります。</p>
+    <p><strong>非表示のウインドウも並びます。</strong>しまったウインドウと非表示のウインドウには小さなマークが付き、選べば元どおりに表示されます。</p>
+    <p><strong>並べ方は自分で決められます。</strong>しまわれたウインドウを通常の位置に表示するか、末尾に表示するか、一覧に出さないかを、Riffleのショートカットごとに選べます。非表示のアプリのウインドウも同じです。</p>
+    <p><strong>一覧を開いたまま片付けられます。</strong>Riffleが開いているときに<kbd>M</kbd>を押すと、選択中のウインドウをしまい、<kbd>H</kbd>を押すと、そのアプリを非表示にします。</p>
+    <p><a href="../ja.html#try">ブラウザでRiffleを試す</a>ことも（1つのウインドウがDockに入っています）、<a href="../help.html" hreflang="en">インストール方法</a>を読むこともできます。同じアプリの別のウインドウを探しているなら、<a href="../ja/switch-windows-same-app-mac.html">同じアプリのウインドウを切り替える方法</a>をご覧ください。</p>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffleをダウンロード</a>
+    <p class="choose__fine">無料の<a href="https://github.com/dorukyksl/riffle">オープンソース</a>アプリ。macOS 26以降。AppleシリコンとIntelに対応。</p>
+  </section>
+
+</main>
+
+<div class="end end--slim">
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="フッター"><a href="../ja.html#try">試す</a><a href="../ja.html#layouts">レイアウト</a><a href="../help.html" hreflang="en">ヘルプ</a><a href="../ja/alttab-alternative.html">RiffleとAltTab</a><a href="mailto:help@appriffle.com">お問い合わせ</a></nav>
+    <!-- guides:start --><nav class="footer__guides" aria-label="ガイド"><span>ガイド</span><a href="../ja/alt-tab-on-mac.html">MacでAlt+Tabを使う方法</a><a href="../ja/switch-windows-same-app-mac.html">同じアプリのウインドウ切り替え</a><a href="cmd-tab-minimized-windows-mac.html" aria-current="page">⌘&nbsp;Tabと最小化したウインドウ</a><a href="../ja/best-window-switchers-mac.html">ウインドウ切り替えアプリの比較</a></nav><!-- guides:end -->
+    <span class="footer__also">Riffleの作者によるもう1つのアプリ：<a href="https://lunille.com/?ref=riffle">Lunille</a>。MacBookのノッチに住む小さな月です。</span>
+    <nav class="footer__languages" aria-label="言語"><!-- languages:start --><a href="../cmd-tab-minimized-windows-mac.html" hreflang="en" lang="en">English</a><a href="../ar/cmd-tab-minimized-windows-mac.html" hreflang="ar" lang="ar">العربية</a><a href="../de/cmd-tab-minimized-windows-mac.html" hreflang="de" lang="de">Deutsch</a><a href="../es/cmd-tab-minimized-windows-mac.html" hreflang="es" lang="es">Español</a><a href="../fr/cmd-tab-minimized-windows-mac.html" hreflang="fr" lang="fr">Français</a><a href="../he/cmd-tab-minimized-windows-mac.html" hreflang="he" lang="he">עברית</a><a href="../id/cmd-tab-minimized-windows-mac.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../it/cmd-tab-minimized-windows-mac.html" hreflang="it" lang="it">Italiano</a><a href="../ja/cmd-tab-minimized-windows-mac.html" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="../ko/cmd-tab-minimized-windows-mac.html" hreflang="ko" lang="ko">한국어</a><a href="../nl/cmd-tab-minimized-windows-mac.html" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/cmd-tab-minimized-windows-mac.html" hreflang="pl" lang="pl">Polski</a><a href="../pt-br/cmd-tab-minimized-windows-mac.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="../ru/cmd-tab-minimized-windows-mac.html" hreflang="ru" lang="ru">Русский</a><a href="../sv/cmd-tab-minimized-windows-mac.html" hreflang="sv" lang="sv">Svenska</a><a href="../th/cmd-tab-minimized-windows-mac.html" hreflang="th" lang="th">ไทย</a><a href="../tr/cmd-tab-minimized-windows-mac.html" hreflang="tr" lang="tr">Türkçe</a><a href="../vi/cmd-tab-minimized-windows-mac.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../zh-hans/cmd-tab-minimized-windows-mac.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/cmd-tab-minimized-windows-mac.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a><a href="../zh-hk/cmd-tab-minimized-windows-mac.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script src="../site.js"></script>
+</body>
+</html>
