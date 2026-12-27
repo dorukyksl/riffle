@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Riffle: ein Fensterumschalter für macOS</title>
-<meta name="description" content="Riffle ist ein kostenloser Fensterumschalter für macOS. Halte Option, drücke Tab, sieh alle Fenster auf allen Schreibtischen und lass zum Wechseln los.">
+<meta name="description" content="Riffle ist ein kostenloser Fensterumschalter für den Mac: Option (Alt) halten, Tab drücken, alle Fenster auf allen Schreibtischen live sehen, loslassen.">
 <meta name="theme-color" content="#24103f">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Riffle: ein Fensterumschalter für macOS">
-<meta property="og:description" content="Ein kostenloser Fensterumschalter für macOS. Halte die Option-Taste, drücke Tab und sieh alle Fenster auf allen Schreibtischen.">
+<meta property="og:description" content="Kostenloser Fensterumschalter für macOS: Option halten, Tab drücken und alle Fenster auf allen Schreibtischen sehen. Zum Wechseln loslassen.">
 <link rel="canonical" href="https://appriffle.com/de">
 <meta property="og:url" content="https://appriffle.com/de">
 <meta property="og:image" content="https://appriffle.com/img/social.jpg">
@@ -20,8 +20,26 @@
 <!-- languages:start -->
 <meta property="og:locale" content="de_DE">
 <link rel="alternate" hreflang="en" href="https://appriffle.com/">
+<link rel="alternate" hreflang="ar" href="https://appriffle.com/ar">
 <link rel="alternate" hreflang="de" href="https://appriffle.com/de">
+<link rel="alternate" hreflang="es" href="https://appriffle.com/es">
+<link rel="alternate" hreflang="fr" href="https://appriffle.com/fr">
+<link rel="alternate" hreflang="he" href="https://appriffle.com/he">
+<link rel="alternate" hreflang="id" href="https://appriffle.com/id">
+<link rel="alternate" hreflang="it" href="https://appriffle.com/it">
 <link rel="alternate" hreflang="ja" href="https://appriffle.com/ja">
+<link rel="alternate" hreflang="ko" href="https://appriffle.com/ko">
+<link rel="alternate" hreflang="nl" href="https://appriffle.com/nl">
+<link rel="alternate" hreflang="pl" href="https://appriffle.com/pl">
+<link rel="alternate" hreflang="pt-BR" href="https://appriffle.com/pt-br">
+<link rel="alternate" hreflang="ru" href="https://appriffle.com/ru">
+<link rel="alternate" hreflang="sv" href="https://appriffle.com/sv">
+<link rel="alternate" hreflang="th" href="https://appriffle.com/th">
+<link rel="alternate" hreflang="tr" href="https://appriffle.com/tr">
+<link rel="alternate" hreflang="vi" href="https://appriffle.com/vi">
+<link rel="alternate" hreflang="zh-Hans" href="https://appriffle.com/zh-hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://appriffle.com/zh-hant">
+<link rel="alternate" hreflang="zh-HK" href="https://appriffle.com/zh-hk">
 <link rel="alternate" hreflang="x-default" href="https://appriffle.com/">
 <!-- languages:end -->
 <link rel="icon" href="img/icon-64.png" type="image/png">
@@ -62,7 +80,7 @@
       <a href="#layouts">Layouts</a>
       <a href="help.html" hreflang="en">Hilfe</a>
     </nav>
-    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Laden</a>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">Herunterladen</a>
   </div>
 </header>
 
@@ -81,9 +99,9 @@
           </div>
           <h1 class="hero__title">Blättere durch<br> alle Fenster.</h1>
         </div>
-        <p class="hero__lede">Ein kostenloser Fensterumschalter für macOS. Halte <kbd>⌥</kbd> gedrückt und drücke <kbd>Tab</kbd>: Du siehst alle Fenster auf allen Schreibtischen mit Live-Vorschau. Lass los, um zu wechseln.</p>
+        <p class="hero__lede">Ein kostenloser Fensterumschalter für macOS. Halte <kbd>⌥</kbd> gedrückt und drücke <kbd>Tab</kbd>: Du siehst alle Fenster auf allen Schreibtischen, mit Live-Vorschau. Zum Wechseln lässt du einfach los.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffle laden</a>
+          <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffle herunterladen</a>
           <a class="btn btn--glass" href="#try">Hier ausprobieren</a>
         </div>
         <p class="hero__fine">Kostenlos und <a href="https://github.com/dorukyksl/riffle">Open Source</a>, für macOS 26 oder neuer.</p>
@@ -98,7 +116,7 @@
     <div class="try__stage">
       <div class="section-head try__head">
         <h2 class="title" id="try-title">Probier es gleich hier aus.</h2>
-        <p>Dieses MacBook hat Fenster auf drei Schreibtischen, eins im Vollbild und eins im Dock. Riffle erreicht sie alle.</p>
+        <p>Dieses MacBook hat Fenster auf drei Schreibtischen, eins im Vollbildmodus und eins im Dock. Riffle erreicht sie alle.</p>
       </div>
       <div class="laptop" data-laptop>
         <div class="laptop__shadow" aria-hidden="true"></div>
@@ -144,9 +162,9 @@
       <div class="keys" data-keys>
         <p class="keys__say" data-say aria-live="polite"><kbd>⌥</kbd> ist schon gedrückt. Drücke <kbd>tab</kbd> auf deiner Tastatur.</p>
         <div class="keys__row">
-          <button type="button" class="key key--mod" data-key="mod" aria-label="Option-Taste, schon gedrückt: drücken, um loszulassen und zu wechseln" aria-pressed="true"><small>⌥</small>option</button>
+          <button type="button" class="key key--mod" data-key="mod" aria-label="Option-Taste, wird für dich gedrückt gehalten: drücken, um sie loszulassen und zu wechseln" aria-pressed="true"><small>⌥</small>option</button>
           <button type="button" class="key key--tab" data-key="tab" aria-label="Tab-Taste: Riffle öffnen, dann die Auswahl weiterbewegen"><small>⇥</small>tab</button>
-          <button type="button" class="keys__reset" data-reset>Neu starten</button>
+          <button type="button" class="keys__reset" data-reset>Von vorn</button>
         </div>
       </div>
     </div>
@@ -154,7 +172,7 @@
 
   <section id="layouts" class="layouts" aria-labelledby="layouts-title">
     <div class="section-head">
-      <h2 class="title" id="layouts-title">Fünf Arten, sie zu sehen.</h2>
+      <h2 class="title" id="layouts-title">Fünf Arten, Fenster zu zeigen.</h2>
       <p>Wähle ein Layout und probier es aus: mit dem Zeiger, per Klick oder mit den Pfeiltasten. Das MacBook oben übernimmt deine Wahl.</p>
     </div>
     <div class="seg" role="tablist" aria-label="Layouts" data-tabs>
@@ -166,7 +184,7 @@
     </div>
     <div class="stage-demo" role="tabpanel" aria-label="Der Umschalter im gewählten Layout">
       <div class="stage-demo__wall" data-layout-demo></div>
-      <p class="stage-demo__caption" data-layout-caption aria-live="polite">Große Karten mit Live-Vorschau für jedes Fenster. Der Standard.</p>
+      <p class="stage-demo__caption" data-layout-caption aria-live="polite">Große Karten mit einer Live-Vorschau jedes Fensters. Das Standardlayout.</p>
     </div>
   </section>
 
@@ -176,7 +194,7 @@
   <section id="search" class="find" aria-labelledby="find-title">
     <div class="section-head">
       <h2 class="title" id="find-title">Tippen und finden.</h2>
-      <p>Drücke in Riffle S und tippe ein paar Buchstaben. Auch mit Tippfehler, ohne Akzent oder nur mit den Anfangsbuchstaben findest du das Fenster.</p>
+      <p>Drücke in Riffle S und tippe ein paar Buchstaben. Auch mit Tippfehler, ohne Akzent oder nur mit Initialen findest du das Fenster.</p>
     </div>
     <div class="find__stage">
       <div class="find__chips" data-find-chips>
@@ -191,8 +209,8 @@
 
   <section class="yours" aria-labelledby="yours-title">
     <div class="yours__text">
-      <h2 class="title" id="yours-title">Mach es zu deinem ⌘&nbsp;Tab.</h2>
-      <p>Riffle startet mit ⌥&nbsp;Tab, neben dem App-Umschalter, den du kennst. Wähle in den Einstellungen ⌘&nbsp;Tab, dann nimmt Riffle seinen Platz ein und gibt ihn beim Beenden zurück.</p>
+      <h2 class="title" id="yours-title">Mach Riffle zu deinem ⌘&nbsp;Tab.</h2>
+      <p>Anfangs liegt Riffle auf ⌥&nbsp;Tab, neben dem App-Umschalter, den du kennst. Wähle in den Einstellungen ⌘&nbsp;Tab, und Riffle übernimmt dessen Platz. Beendest du Riffle, bekommt er ihn zurück.</p>
       <div class="seg yours__pick" role="radiogroup" aria-label="Tastenkürzel von Riffle" data-yours>
         <button type="button" role="radio" aria-checked="true" data-mod="option">⌥ Tab</button>
         <button type="button" role="radio" aria-checked="false" data-mod="command" tabindex="-1">⌘ Tab</button>
@@ -208,9 +226,9 @@
 <div class="end">
   <section class="closing" aria-labelledby="closing-title">
     <img src="img/icon-512.webp" alt="" width="512" height="512" loading="lazy">
-    <h2 class="title" id="closing-title">Bereit, wenn du es bist.</h2>
-    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffle laden</a>
-    <p class="closing__fine">Kostenlos und <a href="https://github.com/dorukyksl/riffle">Open Source</a>. macOS 26 oder neuer, getestet mit macOS 27. Apple Chips und Intel. <a href="help.html" hreflang="en">So installierst du es</a></p>
+    <h2 class="title" id="closing-title">Leg los, wann du willst.</h2>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffle herunterladen</a>
+    <p class="closing__fine">Kostenlos und <a href="https://github.com/dorukyksl/riffle">Open Source</a>. macOS 26 oder neuer, getestet unter macOS 27. Für Macs mit Apple&nbsp;Chip oder Intel. <a href="help.html" hreflang="en">So installierst du Riffle</a></p>
     <ul class="facts" aria-label="Außerdem">
       <li><svg aria-hidden="true"><use href="#i-search"/></svg>Jedes Fenster durch Tippen finden</li>
       <li><svg aria-hidden="true"><use href="#i-lightning"/></svg>Im Umschalter schließen oder minimieren</li>
@@ -223,16 +241,16 @@
   <div class="footer__inner">
     <span>© 2026 Riffle</span>
     <nav aria-label="Fußzeile"><a href="#try">Ausprobieren</a><a href="#layouts">Layouts</a><a href="#search">Suche</a><a href="help.html" hreflang="en">Hilfe</a><a href="de/alttab-alternative.html">Riffle und AltTab</a><a href="mailto:help@appriffle.com">Kontakt</a></nav>
-    <span class="footer__also">Vom Entwickler von Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, ein kleiner Mond, der in der Notch deines MacBooks lebt.</span>
+    <span class="footer__also">Aus derselben Werkstatt wie Riffle: <a href="https://lunille.com/?ref=riffle">Lunille</a>, ein kleiner Mond, der in der Notch deines MacBook wohnt.</span>
     <span class="footer__badges">
       <a href="https://www.opensourcealternatives.to" target="_blank" rel="noopener"><img src="img/badges/opensourcealternatives.svg" alt="Zu sehen auf Open Source Alternatives" width="270" height="20" loading="lazy" decoding="async"></a>
     </span>
-    <nav class="footer__languages" aria-label="Sprachen"><!-- languages:start --><a href="index.html" hreflang="en" lang="en">English</a><a href="de.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><!-- languages:end --></nav>
+    <nav class="footer__languages" aria-label="Sprachen"><!-- languages:start --><a href="index.html" hreflang="en" lang="en">English</a><a href="ar.html" hreflang="ar" lang="ar">العربية</a><a href="de.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="es.html" hreflang="es" lang="es">Español</a><a href="fr.html" hreflang="fr" lang="fr">Français</a><a href="he.html" hreflang="he" lang="he">עברית</a><a href="id.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="it.html" hreflang="it" lang="it">Italiano</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="ko.html" hreflang="ko" lang="ko">한국어</a><a href="nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="pl.html" hreflang="pl" lang="pl">Polski</a><a href="pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="ru.html" hreflang="ru" lang="ru">Русский</a><a href="sv.html" hreflang="sv" lang="sv">Svenska</a><a href="th.html" hreflang="th" lang="th">ไทย</a><a href="tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="vi.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a><a href="zh-hk.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a><!-- languages:end --></nav>
   </div>
 </footer>
 </div>
 
-<script>window.RIFFLE_WORDS={"Notes":"Notizen","Preview":"Vorschau","Music":"Musik","Messages":"Nachrichten","no open windows":"keine geöffneten Fenster","minimized":"minimiert","hidden":"ausgeblendet","full screen":"Vollbild","on desktop {n}":"auf Schreibtisch {n}","{n} unread":"{n} ungelesen","No open windows":"Keine geöffneten Fenster","Windows":"Fenster","Search windows":"Fenster durchsuchen","{n} of {total} windows":"{n} von {total} Fenstern","No window matches. Try fewer letters.":"Kein passendes Fenster. Versuch es mit weniger Buchstaben.","Close (W)":"Schließen (W)","Minimize (M)":"Minimieren (M)","<kbd>⌥<\/kbd> is held for you. Tap <kbd>tab<\/kbd>.":"<kbd>⌥<\/kbd> ist schon gedrückt. Tippe auf <kbd>tab<\/kbd>.","<kbd>⌥<\/kbd> is held for you. Press <kbd>tab<\/kbd> on your keyboard.":"<kbd>⌥<\/kbd> ist schon gedrückt. Drücke <kbd>tab<\/kbd> auf deiner Tastatur.","Now press <kbd>tab<\/kbd>.":"Drücke jetzt <kbd>tab<\/kbd>.","Tap <kbd>tab<\/kbd> to move on, a window to switch to it, or <kbd>option<\/kbd> to let go and switch.":"<kbd>tab<\/kbd> geht weiter, ein Tipp auf ein Fenster wechselt dorthin, <kbd>option<\/kbd> lässt los und wechselt.","<kbd>tab<\/kbd> moves on, <kbd>return<\/kbd> lets go of <kbd>⌥<\/kbd> and switches. <kbd>S<\/kbd> searches, <kbd>W<\/kbd> closes.":"<kbd>tab<\/kbd> geht weiter, <kbd>return<\/kbd> lässt <kbd>⌥<\/kbd> los und wechselt. <kbd>S<\/kbd> sucht, <kbd>W<\/kbd> schließt.","Your Mac already has a switcher on <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, so it answered. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"Dein Mac hat schon einen Umschalter für <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, der hat reagiert. Hier brauchst du nur <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> ist schon gedrückt.","<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> always goes to your Mac. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> geht immer an deinen Mac. Hier brauchst du nur <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> ist schon gedrückt.","<kbd>tab<\/kbd> moves on, or point at a window. Let go of <kbd>⌥<\/kbd> to switch.":"<kbd>tab<\/kbd> geht weiter, oder zeig auf ein Fenster. Lass <kbd>⌥<\/kbd> los, um zu wechseln.","{app} has no open windows, so Riffle brings the app forward.":"{app} hat keine geöffneten Fenster, also holt Riffle die App nach vorn.","<strong>{title}<\/strong> was minimized. Riffle brought it back.":"<strong>{title}<\/strong> war minimiert. Riffle hat das Fenster zurückgeholt.","{app} was hidden. Riffle showed <strong>{title}<\/strong> again.":"{app} war ausgeblendet. Riffle hat <strong>{title}<\/strong> wieder eingeblendet.","<strong>{title}<\/strong> is in full screen, on a desktop of its own.":"<strong>{title}<\/strong> ist im Vollbild, auf einem eigenen Schreibtisch.","<strong>{title}<\/strong> was on Desktop {n}. Riffle took you there.":"<strong>{title}<\/strong> war auf Schreibtisch {n}. Riffle hat dich hingebracht.","<strong>{title}<\/strong> came to the front.":"<strong>{title}<\/strong> ist jetzt ganz vorn.","Closed <strong>{title}<\/strong> without leaving the switcher.":"<strong>{title}<\/strong> geschlossen, ohne den Umschalter zu verlassen.","Minimized <strong>{title}<\/strong>. Riffle still lists it.":"<strong>{title}<\/strong> minimiert. Riffle zeigt es weiter an.","<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: every window, from every desktop.":"<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: alle Fenster, von allen Schreibtischen.","Or press <kbd>S<\/kbd> and type a few letters.":"Oder drücke <kbd>S<\/kbd> und tippe ein paar Buchstaben.","Your turn: tap <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> is held for you.":"Du bist dran: Tippe auf <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> ist schon gedrückt.","Your turn: press <kbd>tab<\/kbd> on your keyboard. <kbd>⌥<\/kbd> is held for you.":"Du bist dran: Drücke <kbd>tab<\/kbd> auf deiner Tastatur. <kbd>⌥<\/kbd> ist schon gedrückt.","Big cards with a live preview of every window. The default.":"Große Karten mit Live-Vorschau für jedes Fenster. Der Standard.","The selected window large, the rest on a filmstrip.":"Das ausgewählte Fenster groß, die anderen auf einem Filmstreifen.","App icons only, like the Dock. Quick to scan.":"Nur App-Symbole, wie im Dock. Schnell zu überblicken.","A compact list of titles. It needs no previews at all.":"Eine kompakte Liste der Titel. Sie braucht gar keine Vorschauen.","Titles on the left, the selected window large on the right.":"Links die Titel, rechts groß das ausgewählte Fenster.","Sample windows in the chosen layout":"Beispielfenster im gewählten Layout","Let go, and “{title}” comes to the front.":"Lass los, und „{title}“ kommt nach vorn.","Windows found":"Gefundene Fenster","Let go, and <strong>{title}<\/strong> comes to the front.":"Lass los, und <strong>{title}<\/strong> kommt nach vorn."}</script>
+<script>window.RIFFLE_WORDS={"Notes":"Notizen","Preview":"Vorschau","Music":"Musik","Messages":"Nachrichten","no open windows":"keine geöffneten Fenster","minimized":"minimiert","hidden":"ausgeblendet","full screen":"Vollbild","on desktop {n}":"auf Schreibtisch {n}","{n} unread":"{n} ungelesen","No open windows":"Keine geöffneten Fenster","Windows":"Fenster","Search windows":"Fenster durchsuchen","{n} of {total} windows":"{n} von {total} Fenstern","No window matches. Try fewer letters.":"Kein passendes Fenster. Versuch es mit weniger Buchstaben.","Close (W)":"Schließen (W)","Minimize (M)":"Minimieren (M)","<kbd>⌥<\/kbd> is held for you. Tap <kbd>tab<\/kbd>.":"<kbd>⌥<\/kbd> ist schon gedrückt. Tippe auf <kbd>tab<\/kbd>.","<kbd>⌥<\/kbd> is held for you. Press <kbd>tab<\/kbd> on your keyboard.":"<kbd>⌥<\/kbd> ist schon gedrückt. Drücke <kbd>tab<\/kbd> auf deiner Tastatur.","Now press <kbd>tab<\/kbd>.":"Drücke jetzt <kbd>tab<\/kbd>.","Tap <kbd>tab<\/kbd> to move on, a window to switch to it, or <kbd>option<\/kbd> to let go and switch.":"Weiter mit <kbd>tab<\/kbd>. Tippe auf ein Fenster, um dorthin zu wechseln, oder auf <kbd>option<\/kbd>, um loszulassen.","<kbd>tab<\/kbd> moves on, <kbd>return<\/kbd> lets go of <kbd>⌥<\/kbd> and switches. <kbd>S<\/kbd> searches, <kbd>W<\/kbd> closes.":"Weiter mit <kbd>tab<\/kbd>. <kbd>return<\/kbd> lässt <kbd>⌥<\/kbd> los und wechselt, <kbd>S<\/kbd> sucht, <kbd>W<\/kbd> schließt.","Your Mac already has a switcher on <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, so it answered. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"Dein Mac hat schon einen Umschalter für <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, und der hat reagiert. Hier brauchst du nur <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> ist schon gedrückt.","<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> always goes to your Mac. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> geht immer an deinen Mac. Hier brauchst du nur <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> ist schon gedrückt.","<kbd>tab<\/kbd> moves on, or point at a window. Let go of <kbd>⌥<\/kbd> to switch.":"Weiter mit <kbd>tab<\/kbd>, oder zeig auf ein Fenster. Zum Wechseln <kbd>⌥<\/kbd> loslassen.","{app} has no open windows, so Riffle brings the app forward.":"{app} hat keine geöffneten Fenster, also holt Riffle die App nach vorn.","<strong>{title}<\/strong> was minimized. Riffle brought it back.":"<strong>{title}<\/strong> war minimiert. Riffle hat das Fenster zurückgeholt.","{app} was hidden. Riffle showed <strong>{title}<\/strong> again.":"{app} war ausgeblendet. Riffle hat <strong>{title}<\/strong> wieder eingeblendet.","<strong>{title}<\/strong> is in full screen, on a desktop of its own.":"<strong>{title}<\/strong> ist im Vollbildmodus, auf einem eigenen Schreibtisch.","<strong>{title}<\/strong> was on Desktop {n}. Riffle took you there.":"<strong>{title}<\/strong> war auf Schreibtisch {n}. Riffle hat dich hingebracht.","<strong>{title}<\/strong> came to the front.":"<strong>{title}<\/strong> ist jetzt ganz vorn.","Closed <strong>{title}<\/strong> without leaving the switcher.":"<strong>{title}<\/strong> geschlossen, ohne den Umschalter zu verlassen.","Minimized <strong>{title}<\/strong>. Riffle still lists it.":"<strong>{title}<\/strong> minimiert. Riffle zeigt es weiter an.","<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: every window, from every desktop.":"<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: alle Fenster, von allen Schreibtischen.","Or press <kbd>S<\/kbd> and type a few letters.":"Oder drücke <kbd>S<\/kbd> und tippe ein paar Buchstaben.","Your turn: tap <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> is held for you.":"Du bist dran: Tippe auf <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> ist schon gedrückt.","Your turn: press <kbd>tab<\/kbd> on your keyboard. <kbd>⌥<\/kbd> is held for you.":"Du bist dran: Drücke <kbd>tab<\/kbd> auf deiner Tastatur. <kbd>⌥<\/kbd> ist schon gedrückt.","Big cards with a live preview of every window. The default.":"Große Karten mit einer Live-Vorschau jedes Fensters. Das Standardlayout.","The selected window large, the rest on a filmstrip.":"Das ausgewählte Fenster groß, die anderen auf einem Filmstreifen.","App icons only, like the Dock. Quick to scan.":"Nur App-Symbole, wie im Dock. Schnell zu überblicken.","A compact list of titles. It needs no previews at all.":"Eine kompakte Liste der Titel. Ganz ohne Vorschauen.","Titles on the left, the selected window large on the right.":"Links die Titel, rechts groß das ausgewählte Fenster.","Sample windows in the chosen layout":"Beispielfenster im gewählten Layout","Let go, and “{title}” comes to the front.":"Lass los, und „{title}“ kommt nach vorn.","Windows found":"Gefundene Fenster","Let go, and <strong>{title}<\/strong> comes to the front.":"Lass los, und <strong>{title}<\/strong> kommt nach vorn."}</script>
 <script src="site.js"></script>
 </body>
 </html>

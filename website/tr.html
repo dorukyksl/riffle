@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- Made by Scripts/site-languages/build.py from index.html and words/tr.json: change those, not this. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riffle: macOS için pencere değiştirici</title>
+<meta name="description" content="Riffle, macOS için ücretsiz bir pencere değiştirici; Windows’taki Alt+Tab gibi. Option+Tab, tüm masaüstlerindeki pencereleri canlı önizlemeyle gösterir.">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Riffle: macOS için pencere değiştirici">
+<meta property="og:description" content="macOS için ücretsiz pencere değiştirici. Option’ı basılı tutup Tab’a basın, tüm masaüstlerindeki pencereleri görün; geçmek için bırakın.">
+<link rel="canonical" href="https://appriffle.com/tr">
+<meta property="og:url" content="https://appriffle.com/tr">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="tr_TR">
+<link rel="alternate" hreflang="en" href="https://appriffle.com/">
+<link rel="alternate" hreflang="ar" href="https://appriffle.com/ar">
+<link rel="alternate" hreflang="de" href="https://appriffle.com/de">
+<link rel="alternate" hreflang="es" href="https://appriffle.com/es">
+<link rel="alternate" hreflang="fr" href="https://appriffle.com/fr">
+<link rel="alternate" hreflang="he" href="https://appriffle.com/he">
+<link rel="alternate" hreflang="id" href="https://appriffle.com/id">
+<link rel="alternate" hreflang="it" href="https://appriffle.com/it">
+<link rel="alternate" hreflang="ja" href="https://appriffle.com/ja">
+<link rel="alternate" hreflang="ko" href="https://appriffle.com/ko">
+<link rel="alternate" hreflang="nl" href="https://appriffle.com/nl">
+<link rel="alternate" hreflang="pl" href="https://appriffle.com/pl">
+<link rel="alternate" hreflang="pt-BR" href="https://appriffle.com/pt-br">
+<link rel="alternate" hreflang="ru" href="https://appriffle.com/ru">
+<link rel="alternate" hreflang="sv" href="https://appriffle.com/sv">
+<link rel="alternate" hreflang="th" href="https://appriffle.com/th">
+<link rel="alternate" hreflang="tr" href="https://appriffle.com/tr">
+<link rel="alternate" hreflang="vi" href="https://appriffle.com/vi">
+<link rel="alternate" hreflang="zh-Hans" href="https://appriffle.com/zh-hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://appriffle.com/zh-hant">
+<link rel="alternate" hreflang="zh-HK" href="https://appriffle.com/zh-hk">
+<link rel="alternate" hreflang="x-default" href="https://appriffle.com/">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo/card-front.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="languages.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 256 256" fill="currentColor"><path d="M180,72H36A20,20,0,0,0,16,92V204a20,20,0,0,0,20,20H180a20,20,0,0,0,20-20V92A20,20,0,0,0,180,72Zm-4,128H40V96H176ZM240,52V176a12,12,0,0,1-24,0V56H64a12,12,0,0,1,0-24H220A20,20,0,0,1,240,52Z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28Zm-4,176H52V52H204ZM87.51,144.49a12,12,0,1,1,17-17L116,139V88a12,12,0,0,1,24,0v51l11.51-11.52a12,12,0,1,1,17,17l-32,32a12,12,0,0,1-17,0Z"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 256 256" fill="currentColor"><path d="M56.88,31.93A12,12,0,1,0,39.12,48.07l16,17.65C20.67,88.66,5.72,121.58,5,123.13a12.08,12.08,0,0,0,0,9.75c.37.82,9.13,20.26,28.49,39.61C59.37,198.34,92,212,128,212a131.34,131.34,0,0,0,51-10l20.09,22.1a12,12,0,0,0,17.76-16.14ZM128,188c-29.59,0-55.47-10.73-76.91-31.88A130.69,130.69,0,0,1,29.52,128c5.27-9.31,18.79-29.9,42-44.29l90.09,99.11A109.33,109.33,0,0,1,128,188Zm123-55.12c-.36.81-9,20-28,39.16a12,12,0,1,1-17-16.9A130.48,130.48,0,0,0,226.48,128a130.36,130.36,0,0,0-21.57-28.12C183.46,78.73,157.59,68,128,68c-3.35,0-6.7.14-10,.42a12,12,0,1,1-2-23.91c3.93-.34,8-.51,12-.51,36,0,68.63,13.67,94.49,39.52,19.35,19.35,28.11,38.8,28.48,39.61A12.08,12.08,0,0,1,251,132.88Z"/></symbol>
+    <symbol id="i-full" viewBox="0 0 256 256" fill="currentColor"><path d="M220,48V96a12,12,0,0,1-24,0V77l-39.51,39.52a12,12,0,0,1-17-17L179,60H160a12,12,0,0,1,0-24h48A12,12,0,0,1,220,48ZM99.51,139.51,60,179V160a12,12,0,0,0-24,0v48a12,12,0,0,0,12,12H96a12,12,0,0,0,0-24H77l39.52-39.51a12,12,0,0,0-17-17Z"/></symbol>
+    <symbol id="i-space" viewBox="0 0 256 256" fill="currentColor"><path d="M180,64H40A12,12,0,0,0,28,76V216a12,12,0,0,0,12,12H180a12,12,0,0,0,12-12V76A12,12,0,0,0,180,64ZM168,204H52V88H168ZM228,40V180a12,12,0,0,1-24,0V52H76a12,12,0,0,1,0-24H216A12,12,0,0,1,228,40Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol>
+    <symbol id="i-lightning" viewBox="0 0 256 256" fill="currentColor"><path d="M219.71,117.38a12,12,0,0,0-7.25-8.52L161.28,88.39l10.59-70.61a12,12,0,0,0-20.64-10l-112,120a12,12,0,0,0,4.31,19.33l51.18,20.47L84.13,238.22a12,12,0,0,0,20.64,10l112-120A12,12,0,0,0,219.71,117.38ZM113.6,203.55l6.27-41.77a12,12,0,0,0-7.41-12.92L68.74,131.37,142.4,52.45l-6.27,41.77a12,12,0,0,0,7.41,12.92l43.72,17.49Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 256 256" fill="currentColor"><path d="M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 256 256" fill="currentColor"><path d="M250.73,210.63l-56-112a12,12,0,0,0-21.46,0l-20.52,41A84.2,84.2,0,0,1,114,126.22,107.48,107.48,0,0,0,139.33,68H160a12,12,0,0,0,0-24H108V32a12,12,0,0,0-24,0V44H32a12,12,0,0,0,0,24h83.13A83.69,83.69,0,0,1,96,110.35,84,84,0,0,1,83.6,91a12,12,0,1,0-21.81,10A107.55,107.55,0,0,0,78,126.24,83.54,83.54,0,0,1,32,140a12,12,0,0,0,0,24,107.47,107.47,0,0,0,64-21.07,108.4,108.4,0,0,0,45.39,19.44l-24.13,48.26a12,12,0,1,0,21.46,10.73L151.41,196h65.17l12.68,25.36a12,12,0,1,0,21.47-10.73ZM163.41,172,184,130.83,204.58,172Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Riffle, sayfanın başına dön">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="Bölümler">
+      <a href="#try">Deneyin</a>
+      <a href="#layouts">Stiller</a>
+      <a href="help.html" hreflang="en">Yardım</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">İndir</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <div class="hero__mark">
+          <div class="logo is-stacked" data-logo role="img" aria-label="Riffle uygulama simgesi: eldeki kartlar gibi yelpaze şeklinde açılmış pencereler, en öndekinde Riffle yazıyor">
+            <img class="logo__part" src="img/logo/plate.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__card logo__card--back" src="img/logo/card-back.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__card logo__card--middle" src="img/logo/card-middle.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__card logo__card--front" src="img/logo/card-front.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__arrow" src="img/logo/arrow.webp" alt="" width="512" height="512">
+          </div>
+          <h1 class="hero__title">Tüm pencereler<br> elinizin altında.</h1>
+        </div>
+        <p class="hero__lede">macOS için ücretsiz bir pencere değiştirici. <kbd>⌥</kbd> tuşunu basılı tutup <kbd>Tab</kbd> tuşuna basın; tüm masaüstlerindeki pencereler canlı önizlemeleriyle karşınıza gelsin. Geçmek için tuşu bırakın.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffle’ı indir</a>
+          <a class="btn btn--glass" href="#try">Burada deneyin</a>
+        </div>
+        <p class="hero__fine">Ücretsiz ve <a href="https://github.com/dorukyksl/riffle">açık kaynak</a>. macOS 26 veya daha yenisi için.</p>
+      </div>
+      <div class="hero__show" data-hero-show aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="try" aria-labelledby="try-title" data-try>
+    <span id="try" class="try__anchor" aria-hidden="true"></span>
+    <span class="try__opened" data-opened aria-hidden="true"></span>
+    <div class="try__stage">
+      <div class="section-head try__head">
+        <h2 class="title" id="try-title">Hemen burada deneyin.</h2>
+        <p>Bu MacBook’ta üç masaüstüne yayılmış pencereler var; biri tam ekranda, biri Dock’ta. Riffle hepsine ulaşır.</p>
+      </div>
+      <div class="laptop" data-laptop>
+        <div class="laptop__shadow" aria-hidden="true"></div>
+        <div class="laptop__body">
+          <div class="laptop__base" aria-hidden="true">
+            <div class="laptop__keyboard" data-keyboard></div>
+            <span class="laptop__speaker laptop__speaker--left"></span>
+            <span class="laptop__speaker laptop__speaker--right"></span>
+            <span class="laptop__pad"></span>
+            <span class="laptop__lip"></span>
+            <span class="laptop__turn laptop__turn--front-left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="laptop__turn laptop__turn--front-right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="laptop__hinge" aria-hidden="true"></span>
+          <div class="laptop__lid">
+            <div class="laptop__back" aria-hidden="true"><span class="laptop__sheen"></span></div>
+            <span class="laptop__rim" aria-hidden="true"></span>
+            <span class="laptop__turn laptop__turn--top-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="laptop__turn laptop__turn--top-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <div class="laptop__face">
+              <div class="mac" data-mac>
+                <div class="mac__screen" data-screen>
+                  <div class="mac__bar" data-menubar>
+                    <span class="mac__app" data-front-app>Safari</span>
+                    <span class="mac__menus" aria-hidden="true"><span>Dosya</span><span>Düzen</span><span>Görüntü</span><span>Pencere</span><span>Yardım</span></span>
+                    <button type="button" class="mac__extra" data-open-switcher aria-label="Riffle: pencereleri göster"><svg aria-hidden="true"><use href="#i-cards"/></svg></button>
+                  </div>
+                  <div class="mac__spaces" data-spaces>
+                    <div class="mac__space" data-space="1"></div>
+                    <div class="mac__space" data-space="2"></div>
+                    <div class="mac__space" data-space="3"></div>
+                  </div>
+                  <div class="mac__dock" data-dock aria-hidden="true"></div>
+                </div>
+                <div class="mac__overlay" data-overlay hidden></div>
+                <span class="laptop__dark" aria-hidden="true"></span>
+              </div>
+              <span class="laptop__notch" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="keys" data-keys>
+        <p class="keys__say" data-say aria-live="polite"><kbd>⌥</kbd> sizin için basılı tutuluyor. Klavyenizde <kbd>tab</kbd> tuşuna basın.</p>
+        <div class="keys__row">
+          <button type="button" class="key key--mod" data-key="mod" aria-label="Option tuşu, sizin için basılı tutuluyor: bırakıp pencereye geçmek için basın" aria-pressed="true"><small>⌥</small>option</button>
+          <button type="button" class="key key--tab" data-key="tab" aria-label="Tab tuşu: Riffle’ı açar, sonra seçimi ilerletir"><small>⇥</small>tab</button>
+          <button type="button" class="keys__reset" data-reset>Baştan başla</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layouts" class="layouts" aria-labelledby="layouts-title">
+    <div class="section-head">
+      <h2 class="title" id="layouts-title">Beş stilden birini seçin.</h2>
+      <p>Bir stil seçip deneyin: üzerine gelin, tıklayın ya da ok tuşlarını kullanın. Yukarıdaki MacBook da seçtiğiniz stile geçer.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Stiller" data-tabs>
+      <button type="button" role="tab" aria-selected="true" data-layout="deck">Deste</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="stage" tabindex="-1">Sahne</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="icons" tabindex="-1">Simgeler</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="titles" tabindex="-1">Başlıklar</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="list" tabindex="-1">Liste</button>
+    </div>
+    <div class="stage-demo" role="tabpanel" aria-label="Seçilen stilde pencere değiştirici">
+      <div class="stage-demo__wall" data-layout-demo></div>
+      <p class="stage-demo__caption" data-layout-caption aria-live="polite">Her pencerenin canlı önizlemesiyle büyük kartlar. Varsayılan stil.</p>
+    </div>
+  </section>
+
+
+
+
+  <section id="search" class="find" aria-labelledby="find-title">
+    <div class="section-head">
+      <h2 class="title" id="find-title">Yazın, bulsun.</h2>
+      <p>Riffle açıkken S’ye basıp birkaç harf yazın. Yazım hatası yapsanız da, aksanı atlasanız da, yalnızca baş harfleri yazsanız da pencereyi bulur.</p>
+    </div>
+    <div class="find__stage">
+      <div class="find__chips" data-find-chips>
+        <button type="button" data-q="lisbn" aria-pressed="false"><b>lisbn</b> yazım hatalı</button>
+        <button type="button" data-q="resume" aria-pressed="false"><b>resume</b> aksansız</button>
+        <button type="button" data-q="io" aria-pressed="false"><b>io</b> baş harfler</button>
+      </div>
+      <div class="find__panel" data-find></div>
+    </div>
+    <p class="find__say" data-find-say aria-live="polite"></p>
+  </section>
+
+  <section class="yours" aria-labelledby="yours-title">
+    <div class="yours__text">
+      <h2 class="title" id="yours-title">Yeni ⌘&nbsp;Tab’ınız.</h2>
+      <p>Riffle başta ⌥&nbsp;Tab ile açılır, alıştığınız uygulama değiştirici de yerinde kalır. Ayarlar’da ⌘&nbsp;Tab’ı seçerseniz onun yerini alır, Riffle’dan çıkınca da geri verir.</p>
+      <div class="seg yours__pick" role="radiogroup" aria-label="Riffle’ın kısayolu" data-yours>
+        <button type="button" role="radio" aria-checked="true" data-mod="option">⌥ Tab</button>
+        <button type="button" role="radio" aria-checked="false" data-mod="command" tabindex="-1">⌘ Tab</button>
+      </div>
+    </div>
+    <div class="yours__deck" aria-hidden="true">
+      <span class="bigkey bigkey--mod" data-bigkey><small data-bigkey-symbol>⌥</small><span data-bigkey-name>option</span></span>
+      <span class="bigkey bigkey--tab"><small>⇥</small><span>tab</span></span>
+    </div>
+  </section>
+</main>
+
+<div class="end">
+  <section class="closing" aria-labelledby="closing-title">
+    <img src="img/icon-512.webp" alt="" width="512" height="512" loading="lazy">
+    <h2 class="title" id="closing-title">Siz hazırsanız o da hazır.</h2>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffle’ı indir</a>
+    <p class="closing__fine">Ücretsiz ve <a href="https://github.com/dorukyksl/riffle">açık kaynak</a>. macOS 26 veya daha yenisi gerekir, macOS 27’de test edildi. Apple çipli ve Intel’li Mac’ler için. <a href="help.html" hreflang="en">Nasıl yüklenir?</a></p>
+    <ul class="facts" aria-label="Ayrıca">
+      <li><svg aria-hidden="true"><use href="#i-search"/></svg>Birkaç harf yazın, pencereyi bulun</li>
+      <li><svg aria-hidden="true"><use href="#i-lightning"/></svg>Pencereleri panelden kapatın veya küçültün</li>
+      <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Riffle’ın gördükleri Mac’inizde kalır</li>
+      <li><svg aria-hidden="true"><use href="#i-translate"/></svg>21 dil ve VoiceOver desteği</li>
+    </ul>
+    <a class="featured" href="https://www.trymacapps.com" target="_blank" rel="noopener"><img src="https://www.trymacapps.com/badge.png" alt="Riffle, TryMacApps’te" width="200" height="67" loading="lazy"></a>
+  </section>
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="Sayfa altı"><a href="#try">Deneyin</a><a href="#layouts">Stiller</a><a href="#search">Arama</a><a href="help.html" hreflang="en">Yardım</a><a href="tr/alttab-alternative.html">Riffle ve AltTab</a><a href="mailto:help@appriffle.com">İletişim</a></nav>
+    <span class="footer__also">Riffle’ın geliştiricisinden: <a href="https://lunille.com/?ref=riffle">Lunille</a>, MacBook’unuzun çentiğinde yaşayan küçük bir ay.</span>
+    <span class="footer__badges">
+      <a href="https://www.opensourcealternatives.to" target="_blank" rel="noopener"><img src="img/badges/opensourcealternatives.svg" alt="Riffle, Open Source Alternatives’te" width="270" height="20" loading="lazy" decoding="async"></a>
+    </span>
+    <nav class="footer__languages" aria-label="Diller"><!-- languages:start --><a href="index.html" hreflang="en" lang="en">English</a><a href="ar.html" hreflang="ar" lang="ar">العربية</a><a href="de.html" hreflang="de" lang="de">Deutsch</a><a href="es.html" hreflang="es" lang="es">Español</a><a href="fr.html" hreflang="fr" lang="fr">Français</a><a href="he.html" hreflang="he" lang="he">עברית</a><a href="id.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="it.html" hreflang="it" lang="it">Italiano</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="ko.html" hreflang="ko" lang="ko">한국어</a><a href="nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="pl.html" hreflang="pl" lang="pl">Polski</a><a href="pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="ru.html" hreflang="ru" lang="ru">Русский</a><a href="sv.html" hreflang="sv" lang="sv">Svenska</a><a href="th.html" hreflang="th" lang="th">ไทย</a><a href="tr.html" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="vi.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a><a href="zh-hk.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script>window.RIFFLE_WORDS={"Notes":"Notlar","Preview":"Önizleme","Music":"Müzik","Messages":"Mesajlar","no open windows":"açık pencere yok","minimized":"küçültülmüş","hidden":"gizli","full screen":"tam ekran","on desktop {n}":"{n}. masaüstünde","{n} unread":"{n} okunmamış","No open windows":"Açık pencere yok","Windows":"Pencereler","Search windows":"Pencerelerde ara","{n} of {total} windows":"{n} / {total} pencere","No window matches. Try fewer letters.":"Eşleşen pencere yok. Daha az harf yazmayı deneyin.","Close (W)":"Kapat (W)","Minimize (M)":"Küçült (M)","<kbd>⌥<\/kbd> is held for you. Tap <kbd>tab<\/kbd>.":"<kbd>⌥<\/kbd> sizin için basılı tutuluyor. <kbd>tab<\/kbd> tuşuna dokunun.","<kbd>⌥<\/kbd> is held for you. Press <kbd>tab<\/kbd> on your keyboard.":"<kbd>⌥<\/kbd> sizin için basılı tutuluyor. Klavyenizde <kbd>tab<\/kbd> tuşuna basın.","Now press <kbd>tab<\/kbd>.":"Şimdi <kbd>tab<\/kbd> tuşuna basın.","Tap <kbd>tab<\/kbd> to move on, a window to switch to it, or <kbd>option<\/kbd> to let go and switch.":"İlerlemek için <kbd>tab<\/kbd> tuşuna, geçmek için bir pencereye ya da <kbd>option<\/kbd> tuşuna dokunun.","<kbd>tab<\/kbd> moves on, <kbd>return<\/kbd> lets go of <kbd>⌥<\/kbd> and switches. <kbd>S<\/kbd> searches, <kbd>W<\/kbd> closes.":"<kbd>tab<\/kbd> ile ilerleyin, <kbd>return<\/kbd> ile <kbd>⌥<\/kbd> tuşunu bırakıp geçin. <kbd>S<\/kbd> arar, <kbd>W<\/kbd> kapatır.","Your Mac already has a switcher on <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, so it answered. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"Mac’inizde <kbd>⌥<\/kbd> <kbd>Tab<\/kbd> ile açılan bir uygulama zaten var, o açıldı. Burada <kbd>tab<\/kbd> yeterli: <kbd>⌥<\/kbd> sizin için basılı tutuluyor.","<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> always goes to your Mac. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> her zaman Mac’inize gider. Burada <kbd>tab<\/kbd> yeterli: <kbd>⌥<\/kbd> sizin için basılı tutuluyor.","<kbd>tab<\/kbd> moves on, or point at a window. Let go of <kbd>⌥<\/kbd> to switch.":"<kbd>tab<\/kbd> ile ilerleyin ya da bir pencerenin üzerine gelin. Geçmek için <kbd>⌥<\/kbd> tuşunu bırakın.","{app} has no open windows, so Riffle brings the app forward.":"{app} uygulamasının açık penceresi yok; Riffle uygulamayı öne getirdi.","<strong>{title}<\/strong> was minimized. Riffle brought it back.":"<strong>{title}<\/strong> küçültülmüştü. Riffle geri getirdi.","{app} was hidden. Riffle showed <strong>{title}<\/strong> again.":"{app} gizliydi. Riffle <strong>{title}<\/strong> penceresini yeniden gösterdi.","<strong>{title}<\/strong> is in full screen, on a desktop of its own.":"<strong>{title}<\/strong> tam ekranda, kendine ait bir masaüstünde.","<strong>{title}<\/strong> was on Desktop {n}. Riffle took you there.":"<strong>{title}<\/strong>, {n}. masaüstündeydi. Riffle sizi oraya götürdü.","<strong>{title}<\/strong> came to the front.":"<strong>{title}<\/strong> öne geldi.","Closed <strong>{title}<\/strong> without leaving the switcher.":"<strong>{title}<\/strong> kapandı, panel açık kaldı.","Minimized <strong>{title}<\/strong>. Riffle still lists it.":"<strong>{title}<\/strong> küçültüldü. Riffle’da hâlâ görünüyor.","<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: every window, from every desktop.":"<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: tüm masaüstlerindeki bütün pencereler.","Or press <kbd>S<\/kbd> and type a few letters.":"Ya da <kbd>S<\/kbd> tuşuna basıp birkaç harf yazın.","Your turn: tap <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> is held for you.":"Sıra sizde: <kbd>tab<\/kbd> tuşuna dokunun. <kbd>⌥<\/kbd> sizin için basılı tutuluyor.","Your turn: press <kbd>tab<\/kbd> on your keyboard. <kbd>⌥<\/kbd> is held for you.":"Sıra sizde: klavyenizde <kbd>tab<\/kbd> tuşuna basın. <kbd>⌥<\/kbd> sizin için basılı tutuluyor.","Big cards with a live preview of every window. The default.":"Her pencerenin canlı önizlemesiyle büyük kartlar. Varsayılan stil.","The selected window large, the rest on a filmstrip.":"Seçili pencere büyük, diğerleri film şeridinde.","App icons only, like the Dock. Quick to scan.":"Dock’taki gibi yalnızca uygulama simgeleri. Bir bakışta görülür.","A compact list of titles. It needs no previews at all.":"Başlıklardan oluşan kısa bir liste. Önizlemeye hiç gerek duymaz.","Titles on the left, the selected window large on the right.":"Solda başlıklar, sağda büyük boyda seçili pencere.","Sample windows in the chosen layout":"Seçilen stilde örnek pencereler","Let go, and “{title}” comes to the front.":"Tuşu bırakınca “{title}” öne gelir.","Windows found":"Bulunan pencereler","Let go, and <strong>{title}<\/strong> comes to the front.":"Tuşu bırakınca <strong>{title}<\/strong> öne gelir."}</script>
+<script src="site.js"></script>
+</body>
+</html>

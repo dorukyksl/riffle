@@ -755,6 +755,7 @@ kbd {
 .versus tbody th { font-weight: 420; color: var(--muted); }
 .versus thead th { font-weight: 650; font-size: 1.12rem; box-shadow: none; }
 .versus td { font-weight: 550; }
+.versus__one { white-space: nowrap; }
 .versus td small { display: block; font-size: 0.9rem; font-weight: 420; color: var(--muted); }
 .versus__note { color: var(--muted); font-size: 0.95rem; padding-inline-start: 4px; }
 .versus__note a { color: var(--ink); text-underline-offset: 3px; }

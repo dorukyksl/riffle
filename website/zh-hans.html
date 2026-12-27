@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- Made by Scripts/site-languages/build.py from index.html and words/zh-hans.json: change those, not this. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riffle：Mac 窗口切换工具，用 Alt-Tab 切换每个窗口</title>
+<meta name="description" content="Riffle 是一款免费的 macOS 窗口切换工具。按住 Option 再按 Tab，就能看到所有桌面上的每个窗口，还有实时预览，松开即可切换。">
+<meta name="theme-color" content="#24103f">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Riffle：Mac 窗口切换工具，用 Alt-Tab 切换每个窗口">
+<meta property="og:description" content="免费的 macOS 窗口切换工具。按住 Option 再按 Tab，就能看到所有桌面上的每个窗口，松开即可切换。">
+<link rel="canonical" href="https://appriffle.com/zh-hans">
+<meta property="og:url" content="https://appriffle.com/zh-hans">
+<meta property="og:image" content="https://appriffle.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- languages:start -->
+<meta property="og:locale" content="zh_CN">
+<link rel="alternate" hreflang="en" href="https://appriffle.com/">
+<link rel="alternate" hreflang="ar" href="https://appriffle.com/ar">
+<link rel="alternate" hreflang="de" href="https://appriffle.com/de">
+<link rel="alternate" hreflang="es" href="https://appriffle.com/es">
+<link rel="alternate" hreflang="fr" href="https://appriffle.com/fr">
+<link rel="alternate" hreflang="he" href="https://appriffle.com/he">
+<link rel="alternate" hreflang="id" href="https://appriffle.com/id">
+<link rel="alternate" hreflang="it" href="https://appriffle.com/it">
+<link rel="alternate" hreflang="ja" href="https://appriffle.com/ja">
+<link rel="alternate" hreflang="ko" href="https://appriffle.com/ko">
+<link rel="alternate" hreflang="nl" href="https://appriffle.com/nl">
+<link rel="alternate" hreflang="pl" href="https://appriffle.com/pl">
+<link rel="alternate" hreflang="pt-BR" href="https://appriffle.com/pt-br">
+<link rel="alternate" hreflang="ru" href="https://appriffle.com/ru">
+<link rel="alternate" hreflang="sv" href="https://appriffle.com/sv">
+<link rel="alternate" hreflang="th" href="https://appriffle.com/th">
+<link rel="alternate" hreflang="tr" href="https://appriffle.com/tr">
+<link rel="alternate" hreflang="vi" href="https://appriffle.com/vi">
+<link rel="alternate" hreflang="zh-Hans" href="https://appriffle.com/zh-hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://appriffle.com/zh-hant">
+<link rel="alternate" hreflang="zh-HK" href="https://appriffle.com/zh-hk">
+<link rel="alternate" hreflang="x-default" href="https://appriffle.com/">
+<!-- languages:end -->
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo/card-front.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="languages.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Phosphor Icons (MIT), bold weight: icons/LICENSE-phosphor.txt -->
+    <symbol id="i-download" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 256 256" fill="currentColor"><path d="M180,72H36A20,20,0,0,0,16,92V204a20,20,0,0,0,20,20H180a20,20,0,0,0,20-20V92A20,20,0,0,0,180,72Zm-4,128H40V96H176ZM240,52V176a12,12,0,0,1-24,0V56H64a12,12,0,0,1,0-24H220A20,20,0,0,1,240,52Z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28Zm-4,176H52V52H204ZM87.51,144.49a12,12,0,1,1,17-17L116,139V88a12,12,0,0,1,24,0v51l11.51-11.52a12,12,0,1,1,17,17l-32,32a12,12,0,0,1-17,0Z"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 256 256" fill="currentColor"><path d="M56.88,31.93A12,12,0,1,0,39.12,48.07l16,17.65C20.67,88.66,5.72,121.58,5,123.13a12.08,12.08,0,0,0,0,9.75c.37.82,9.13,20.26,28.49,39.61C59.37,198.34,92,212,128,212a131.34,131.34,0,0,0,51-10l20.09,22.1a12,12,0,0,0,17.76-16.14ZM128,188c-29.59,0-55.47-10.73-76.91-31.88A130.69,130.69,0,0,1,29.52,128c5.27-9.31,18.79-29.9,42-44.29l90.09,99.11A109.33,109.33,0,0,1,128,188Zm123-55.12c-.36.81-9,20-28,39.16a12,12,0,1,1-17-16.9A130.48,130.48,0,0,0,226.48,128a130.36,130.36,0,0,0-21.57-28.12C183.46,78.73,157.59,68,128,68c-3.35,0-6.7.14-10,.42a12,12,0,1,1-2-23.91c3.93-.34,8-.51,12-.51,36,0,68.63,13.67,94.49,39.52,19.35,19.35,28.11,38.8,28.48,39.61A12.08,12.08,0,0,1,251,132.88Z"/></symbol>
+    <symbol id="i-full" viewBox="0 0 256 256" fill="currentColor"><path d="M220,48V96a12,12,0,0,1-24,0V77l-39.51,39.52a12,12,0,0,1-17-17L179,60H160a12,12,0,0,1,0-24h48A12,12,0,0,1,220,48ZM99.51,139.51,60,179V160a12,12,0,0,0-24,0v48a12,12,0,0,0,12,12H96a12,12,0,0,0,0-24H77l39.52-39.51a12,12,0,0,0-17-17Z"/></symbol>
+    <symbol id="i-space" viewBox="0 0 256 256" fill="currentColor"><path d="M180,64H40A12,12,0,0,0,28,76V216a12,12,0,0,0,12,12H180a12,12,0,0,0,12-12V76A12,12,0,0,0,180,64ZM168,204H52V88H168ZM228,40V180a12,12,0,0,1-24,0V52H76a12,12,0,0,1,0-24H216A12,12,0,0,1,228,40Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol>
+    <symbol id="i-lightning" viewBox="0 0 256 256" fill="currentColor"><path d="M219.71,117.38a12,12,0,0,0-7.25-8.52L161.28,88.39l10.59-70.61a12,12,0,0,0-20.64-10l-112,120a12,12,0,0,0,4.31,19.33l51.18,20.47L84.13,238.22a12,12,0,0,0,20.64,10l112-120A12,12,0,0,0,219.71,117.38ZM113.6,203.55l6.27-41.77a12,12,0,0,0-7.41-12.92L68.74,131.37,142.4,52.45l-6.27,41.77a12,12,0,0,0,7.41,12.92l43.72,17.49Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 256 256" fill="currentColor"><path d="M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 256 256" fill="currentColor"><path d="M250.73,210.63l-56-112a12,12,0,0,0-21.46,0l-20.52,41A84.2,84.2,0,0,1,114,126.22,107.48,107.48,0,0,0,139.33,68H160a12,12,0,0,0,0-24H108V32a12,12,0,0,0-24,0V44H32a12,12,0,0,0,0,24h83.13A83.69,83.69,0,0,1,96,110.35,84,84,0,0,1,83.6,91a12,12,0,1,0-21.81,10A107.55,107.55,0,0,0,78,126.24,83.54,83.54,0,0,1,32,140a12,12,0,0,0,0,24,107.47,107.47,0,0,0,64-21.07,108.4,108.4,0,0,0,45.39,19.44l-24.13,48.26a12,12,0,1,0,21.46,10.73L151.41,196h65.17l12.68,25.36a12,12,0,1,0,21.47-10.73ZM163.41,172,184,130.83,204.58,172Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Riffle，返回页面顶部">
+      <img src="img/icon-256.png" alt="" width="42" height="42">
+      <span>Riffle</span>
+    </a>
+    <nav class="nav__links" aria-label="页面内容">
+      <a href="#try">试一试</a>
+      <a href="#layouts">布局</a>
+      <a href="help.html" hreflang="en">帮助</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg">下载</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="top" class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <div class="hero__mark">
+          <div class="logo is-stacked" data-logo role="img" aria-label="Riffle 的 App 图标：几个窗口像一手牌那样呈扇形展开，最前面的窗口上写着 Riffle">
+            <img class="logo__part" src="img/logo/plate.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__card logo__card--back" src="img/logo/card-back.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__card logo__card--middle" src="img/logo/card-middle.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__card logo__card--front" src="img/logo/card-front.webp" alt="" width="512" height="512">
+            <img class="logo__part logo__arrow" src="img/logo/arrow.webp" alt="" width="512" height="512">
+          </div>
+          <h1 class="hero__title">窗口再多，<br>一翻就到。</h1>
+        </div>
+        <p class="hero__lede">免费的 macOS 窗口切换工具。按住 <kbd>⌥</kbd> 再按 <kbd>Tab</kbd>，就能看到所有桌面上的每个窗口，还有实时预览，松开即可切换。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>下载 Riffle</a>
+          <a class="btn btn--glass" href="#try">在这里试试</a>
+        </div>
+        <p class="hero__fine">免费、<a href="https://github.com/dorukyksl/riffle">开源</a>，需要 macOS 26 或更高版本。</p>
+      </div>
+      <div class="hero__show" data-hero-show aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="try" aria-labelledby="try-title" data-try>
+    <span id="try" class="try__anchor" aria-hidden="true"></span>
+    <span class="try__opened" data-opened aria-hidden="true"></span>
+    <div class="try__stage">
+      <div class="section-head try__head">
+        <h2 class="title" id="try-title">就在这里试一试。</h2>
+        <p>这台 MacBook 的三个桌面上都有窗口，其中一个是全屏幕，还有一个收在程序坞里。Riffle 每一个都能切换到。</p>
+      </div>
+      <div class="laptop" data-laptop>
+        <div class="laptop__shadow" aria-hidden="true"></div>
+        <div class="laptop__body">
+          <div class="laptop__base" aria-hidden="true">
+            <div class="laptop__keyboard" data-keyboard></div>
+            <span class="laptop__speaker laptop__speaker--left"></span>
+            <span class="laptop__speaker laptop__speaker--right"></span>
+            <span class="laptop__pad"></span>
+            <span class="laptop__lip"></span>
+            <span class="laptop__turn laptop__turn--front-left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="laptop__turn laptop__turn--front-right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="laptop__hinge" aria-hidden="true"></span>
+          <div class="laptop__lid">
+            <div class="laptop__back" aria-hidden="true"><span class="laptop__sheen"></span></div>
+            <span class="laptop__rim" aria-hidden="true"></span>
+            <span class="laptop__turn laptop__turn--top-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="laptop__turn laptop__turn--top-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <div class="laptop__face">
+              <div class="mac" data-mac>
+                <div class="mac__screen" data-screen>
+                  <div class="mac__bar" data-menubar>
+                    <span class="mac__app" data-front-app>Safari浏览器</span>
+                    <span class="mac__menus" aria-hidden="true"><span>文件</span><span>编辑</span><span>显示</span><span>窗口</span><span>帮助</span></span>
+                    <button type="button" class="mac__extra" data-open-switcher aria-label="Riffle：显示窗口"><svg aria-hidden="true"><use href="#i-cards"/></svg></button>
+                  </div>
+                  <div class="mac__spaces" data-spaces>
+                    <div class="mac__space" data-space="1"></div>
+                    <div class="mac__space" data-space="2"></div>
+                    <div class="mac__space" data-space="3"></div>
+                  </div>
+                  <div class="mac__dock" data-dock aria-hidden="true"></div>
+                </div>
+                <div class="mac__overlay" data-overlay hidden></div>
+                <span class="laptop__dark" aria-hidden="true"></span>
+              </div>
+              <span class="laptop__notch" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="keys" data-keys>
+        <p class="keys__say" data-say aria-live="polite"><kbd>⌥</kbd> 已经替你按住了。按一下键盘上的 <kbd>tab</kbd>。</p>
+        <div class="keys__row">
+          <button type="button" class="key key--mod" data-key="mod" aria-label="Option 键，已经替你按住：按一下即可松开并切换" aria-pressed="true"><small>⌥</small>option</button>
+          <button type="button" class="key key--tab" data-key="tab" aria-label="Tab 键：打开 Riffle，然后移动所选项"><small>⇥</small>tab</button>
+          <button type="button" class="keys__reset" data-reset>重新开始</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layouts" class="layouts" aria-labelledby="layouts-title">
+    <div class="section-head">
+      <h2 class="title" id="layouts-title">五种布局，任你选。</h2>
+      <p>选一种布局，用指针、点按或方向键试试。上面的 MacBook 会跟着变。</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="布局" data-tabs>
+      <button type="button" role="tab" aria-selected="true" data-layout="deck">卡组</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="stage" tabindex="-1">舞台</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="icons" tabindex="-1">图标</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="titles" tabindex="-1">标题</button>
+      <button type="button" role="tab" aria-selected="false" data-layout="list" tabindex="-1">列表</button>
+    </div>
+    <div class="stage-demo" role="tabpanel" aria-label="所选布局的切换器">
+      <div class="stage-demo__wall" data-layout-demo></div>
+      <p class="stage-demo__caption" data-layout-caption aria-live="polite">大卡片，每个窗口都有实时预览。默认布局。</p>
+    </div>
+  </section>
+
+
+
+
+  <section id="search" class="find" aria-labelledby="find-title">
+    <div class="section-head">
+      <h2 class="title" id="find-title">打几个字就找到。</h2>
+      <p>在 Riffle 中按 S，再输入几个字母。打错字、漏了重音符号，或者只输首字母，照样能找到窗口。</p>
+    </div>
+    <div class="find__stage">
+      <div class="find__chips" data-find-chips>
+        <button type="button" data-q="lisbn" aria-pressed="false"><b>lisbn</b> 打错字</button>
+        <button type="button" data-q="resume" aria-pressed="false"><b>resume</b> 没加重音</button>
+        <button type="button" data-q="io" aria-pressed="false"><b>io</b> 首字母</button>
+      </div>
+      <div class="find__panel" data-find></div>
+    </div>
+    <p class="find__say" data-find-say aria-live="polite"></p>
+  </section>
+
+  <section class="yours" aria-labelledby="yours-title">
+    <div class="yours__text">
+      <h2 class="title" id="yours-title">把 ⌘&nbsp;Tab 也交给它。</h2>
+      <p>Riffle 一开始用的是 ⌥&nbsp;Tab，和你熟悉的 App 切换器各用各的。在“设置”中选择 ⌘&nbsp;Tab，Riffle 就会接替它；退出 Riffle 后，原来的切换器就会回来。</p>
+      <div class="seg yours__pick" role="radiogroup" aria-label="Riffle 的快捷键" data-yours>
+        <button type="button" role="radio" aria-checked="true" data-mod="option">⌥ Tab</button>
+        <button type="button" role="radio" aria-checked="false" data-mod="command" tabindex="-1">⌘ Tab</button>
+      </div>
+    </div>
+    <div class="yours__deck" aria-hidden="true">
+      <span class="bigkey bigkey--mod" data-bigkey><small data-bigkey-symbol>⌥</small><span data-bigkey-name>option</span></span>
+      <span class="bigkey bigkey--tab"><small>⇥</small><span>tab</span></span>
+    </div>
+  </section>
+</main>
+
+<div class="end">
+  <section class="closing" aria-labelledby="closing-title">
+    <img src="img/icon-512.webp" alt="" width="512" height="512" loading="lazy">
+    <h2 class="title" id="closing-title">随时可以开始。</h2>
+    <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>下载 Riffle</a>
+    <p class="closing__fine">免费、<a href="https://github.com/dorukyksl/riffle">开源</a>。需要 macOS 26 或更高版本，已在 macOS 27 上测试。Apple 芯片和 Intel 机型都能用。<a href="help.html" hreflang="en">如何安装</a></p>
+    <ul class="facts" aria-label="其他特点">
+      <li><svg aria-hidden="true"><use href="#i-search"/></svg>输入文字，找到任何窗口</li>
+      <li><svg aria-hidden="true"><use href="#i-lightning"/></svg>在切换器中直接关闭或最小化窗口</li>
+      <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Riffle 看到的内容只留在你的 Mac 上</li>
+      <li><svg aria-hidden="true"><use href="#i-translate"/></svg>支持 21 种语言和旁白（VoiceOver）</li>
+    </ul>
+    <a class="featured" href="https://www.trymacapps.com" target="_blank" rel="noopener"><img src="https://www.trymacapps.com/badge.png" alt="TryMacApps 推荐" width="200" height="67" loading="lazy"></a>
+  </section>
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Riffle</span>
+    <nav aria-label="页脚"><a href="#try">试一试</a><a href="#layouts">布局</a><a href="#search">搜索</a><a href="help.html" hreflang="en">帮助</a><a href="zh-hans/alttab-alternative.html">Riffle 与 AltTab</a><a href="mailto:help@appriffle.com">联系作者</a></nav>
+    <span class="footer__also">Riffle 作者的另一款 App：<a href="https://lunille.com/?ref=riffle">Lunille</a>，住在 MacBook 刘海里的小月亮。</span>
+    <span class="footer__badges">
+      <a href="https://www.opensourcealternatives.to" target="_blank" rel="noopener"><img src="img/badges/opensourcealternatives.svg" alt="Open Source Alternatives 收录" width="270" height="20" loading="lazy" decoding="async"></a>
+    </span>
+    <nav class="footer__languages" aria-label="语言"><!-- languages:start --><a href="index.html" hreflang="en" lang="en">English</a><a href="ar.html" hreflang="ar" lang="ar">العربية</a><a href="de.html" hreflang="de" lang="de">Deutsch</a><a href="es.html" hreflang="es" lang="es">Español</a><a href="fr.html" hreflang="fr" lang="fr">Français</a><a href="he.html" hreflang="he" lang="he">עברית</a><a href="id.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="it.html" hreflang="it" lang="it">Italiano</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="ko.html" hreflang="ko" lang="ko">한국어</a><a href="nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="pl.html" hreflang="pl" lang="pl">Polski</a><a href="pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="ru.html" hreflang="ru" lang="ru">Русский</a><a href="sv.html" hreflang="sv" lang="sv">Svenska</a><a href="th.html" hreflang="th" lang="th">ไทย</a><a href="tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="vi.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a><a href="zh-hk.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a><!-- languages:end --></nav>
+  </div>
+</footer>
+</div>
+
+<script>window.RIFFLE_WORDS={"Safari":"Safari浏览器","Notes":"备忘录","Mail":"邮件","Terminal":"终端","Finder":"访达","Preview":"预览","Music":"音乐","Messages":"信息","no open windows":"无打开的窗口","minimized":"已最小化","hidden":"已隐藏","full screen":"全屏幕","on desktop {n}":"位于桌面 {n}","{n} unread":"{n} 条未读","No open windows":"无打开的窗口","Windows":"窗口","Search windows":"搜索窗口","{n} of {total} windows":"{n}/{total} 个窗口","No window matches. Try fewer letters.":"没有匹配的窗口。试试少输几个字母。","Close (W)":"关闭（W）","Minimize (M)":"最小化（M）","<kbd>⌥<\/kbd> is held for you. Tap <kbd>tab<\/kbd>.":"<kbd>⌥<\/kbd> 已经替你按住了。轻点 <kbd>tab<\/kbd>。","<kbd>⌥<\/kbd> is held for you. Press <kbd>tab<\/kbd> on your keyboard.":"<kbd>⌥<\/kbd> 已经替你按住了。按一下键盘上的 <kbd>tab<\/kbd>。","Now press <kbd>tab<\/kbd>.":"现在按一下 <kbd>tab<\/kbd>。","Tap <kbd>tab<\/kbd> to move on, a window to switch to it, or <kbd>option<\/kbd> to let go and switch.":"轻点 <kbd>tab<\/kbd> 选下一个，轻点窗口直接切换，或轻点 <kbd>option<\/kbd> 松开并切换。","<kbd>tab<\/kbd> moves on, <kbd>return<\/kbd> lets go of <kbd>⌥<\/kbd> and switches. <kbd>S<\/kbd> searches, <kbd>W<\/kbd> closes.":"<kbd>tab<\/kbd> 选下一个，<kbd>return<\/kbd> 松开 <kbd>⌥<\/kbd> 并切换。<kbd>S<\/kbd> 搜索，<kbd>W<\/kbd> 关闭。","Your Mac already has a switcher on <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, so it answered. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"你的 Mac 已有切换器在用 <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>，所以出来的是它。这里只需按 <kbd>tab<\/kbd>，<kbd>⌥<\/kbd> 已按住。","<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> always goes to your Mac. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> 始终由你的 Mac 处理。在这里只需按 <kbd>tab<\/kbd>，<kbd>⌥<\/kbd> 已经替你按住了。","<kbd>tab<\/kbd> moves on, or point at a window. Let go of <kbd>⌥<\/kbd> to switch.":"按 <kbd>tab<\/kbd> 选下一个，或将指针移到某个窗口上。松开 <kbd>⌥<\/kbd> 即可切换。","{app} has no open windows, so Riffle brings the app forward.":"{app} 没有打开的窗口，所以 Riffle 把这个 App 移到了最前面。","<strong>{title}<\/strong> was minimized. Riffle brought it back.":"<strong>{title}<\/strong> 之前已最小化，Riffle 把它找回来了。","{app} was hidden. Riffle showed <strong>{title}<\/strong> again.":"{app} 之前已隐藏，Riffle 重新显示了 <strong>{title}<\/strong>。","<strong>{title}<\/strong> is in full screen, on a desktop of its own.":"<strong>{title}<\/strong> 是全屏幕窗口，独占一个桌面。","<strong>{title}<\/strong> was on Desktop {n}. Riffle took you there.":"<strong>{title}<\/strong> 在桌面 {n} 上，Riffle 带你过去了。","<strong>{title}<\/strong> came to the front.":"<strong>{title}<\/strong> 来到了最前面。","Closed <strong>{title}<\/strong> without leaving the switcher.":"不用离开切换器，就关闭了 <strong>{title}<\/strong>。","Minimized <strong>{title}<\/strong>. Riffle still lists it.":"<strong>{title}<\/strong> 已最小化，仍会列在 Riffle 中。","<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: every window, from every desktop.":"<kbd>⌥<\/kbd> <kbd>tab<\/kbd>：所有桌面上的每个窗口。","Or press <kbd>S<\/kbd> and type a few letters.":"或者按 <kbd>S<\/kbd>，再输入几个字母。","Your turn: tap <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> is held for you.":"轮到你了：轻点 <kbd>tab<\/kbd>。<kbd>⌥<\/kbd> 已替你按住。","Your turn: press <kbd>tab<\/kbd> on your keyboard. <kbd>⌥<\/kbd> is held for you.":"轮到你了：按一下键盘上的 <kbd>tab<\/kbd>。<kbd>⌥<\/kbd> 已经替你按住了。","Big cards with a live preview of every window. The default.":"大卡片，每个窗口都有实时预览。默认布局。","The selected window large, the rest on a filmstrip.":"所选窗口放大显示，其余的像胶片一样排成一条。","App icons only, like the Dock. Quick to scan.":"只有 App 图标，就像程序坞，一眼就能扫完。","A compact list of titles. It needs no previews at all.":"紧凑的标题列表，完全不需要预览。","Titles on the left, the selected window large on the right.":"左边是标题，右边放大显示所选窗口。","Sample windows in the chosen layout":"所选布局中的示例窗口","Let go, and “{title}” comes to the front.":"松开按键，“{title}”就会移到最前面。","Windows found":"找到的窗口","Let go, and <strong>{title}<\/strong> comes to the front.":"松开按键，<strong>{title}<\/strong> 就会移到最前面。"}</script>
+<script src="site.js"></script>
+</body>
+</html>

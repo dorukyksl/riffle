@@ -79,12 +79,18 @@
 
 @media (max-width: 480px) { .seg:not(.yours__pick) button { padding: 0 7px; font-size: 0.82rem; } }
 
+/* The comparison's three columns on a small phone: a long word goes to the next line with a hyphen. */
+@media (max-width: 430px) {
+  .versus th, .versus td { padding-inline: 9px 0; font-size: 0.92rem; hyphens: auto; }
+  .versus td small { font-size: 0.84rem; }
+}
+
 /* ------------------------------------------------------------------ right to left */
 /* The page mirrors. What stands for a Mac (its screen, its keyboard, Riffle with the sample windows in it) stays left to
    right; a text inside it finds its own direction (dir="auto" in site.js). */
 [dir="rtl"] :is(.laptop, .sw, .keys__row, .yours__deck, .yours__pick) { direction: ltr; }
 [dir="rtl"] kbd, [dir="rtl"] :is(.keys__say, .find__say) strong { unicode-bidi: isolate; }
-[dir="rtl"] .keys__reset, [dir="rtl"] .bigkey span { unicode-bidi: plaintext; }
+[dir="rtl"] .keys__reset, [dir="rtl"] .bigkey span, [dir="rtl"] .footer__inner > span:first-child { unicode-bidi: plaintext; }
 /* The dusk's dark side goes where the words are. */
 :root[dir="rtl"] {
   --dusk:

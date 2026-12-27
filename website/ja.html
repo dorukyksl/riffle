@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Riffle：macOS用のウインドウスイッチャー</title>
-<meta name="description" content="Riffleは無料のmacOS用ウインドウスイッチャー。Option＋Tabで、すべてのデスクトップのウインドウをライブプレビュー付きで表示し、離せば切り替わります。">
+<title>Riffle：Macの無料ウインドウ切り替えアプリ</title>
+<meta name="description" content="MacでAlt+Tabのようにウインドウを切り替える無料アプリ、Riffle。Option＋Tabで全デスクトップのウインドウをライブプレビュー付きで表示し、離すと切り替わります。">
 <meta name="theme-color" content="#24103f">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Riffle：macOS用のウインドウスイッチャー">
-<meta property="og:description" content="無料のmacOS用ウインドウスイッチャー。Optionキーを押しながらTabキーで、すべてのデスクトップのウインドウを表示。離せば切り替わります。">
+<meta property="og:title" content="Riffle：Macの無料ウインドウ切り替えアプリ">
+<meta property="og:description" content="macOS用の無料ウインドウ切り替えアプリ。Optionキーを押しながらTabキーを押すと、すべてのデスクトップのウインドウが並び、離すと切り替わります。">
 <link rel="canonical" href="https://appriffle.com/ja">
 <meta property="og:url" content="https://appriffle.com/ja">
 <meta property="og:image" content="https://appriffle.com/img/social.jpg">
@@ -20,8 +20,26 @@
 <!-- languages:start -->
 <meta property="og:locale" content="ja_JP">
 <link rel="alternate" hreflang="en" href="https://appriffle.com/">
+<link rel="alternate" hreflang="ar" href="https://appriffle.com/ar">
 <link rel="alternate" hreflang="de" href="https://appriffle.com/de">
+<link rel="alternate" hreflang="es" href="https://appriffle.com/es">
+<link rel="alternate" hreflang="fr" href="https://appriffle.com/fr">
+<link rel="alternate" hreflang="he" href="https://appriffle.com/he">
+<link rel="alternate" hreflang="id" href="https://appriffle.com/id">
+<link rel="alternate" hreflang="it" href="https://appriffle.com/it">
 <link rel="alternate" hreflang="ja" href="https://appriffle.com/ja">
+<link rel="alternate" hreflang="ko" href="https://appriffle.com/ko">
+<link rel="alternate" hreflang="nl" href="https://appriffle.com/nl">
+<link rel="alternate" hreflang="pl" href="https://appriffle.com/pl">
+<link rel="alternate" hreflang="pt-BR" href="https://appriffle.com/pt-br">
+<link rel="alternate" hreflang="ru" href="https://appriffle.com/ru">
+<link rel="alternate" hreflang="sv" href="https://appriffle.com/sv">
+<link rel="alternate" hreflang="th" href="https://appriffle.com/th">
+<link rel="alternate" hreflang="tr" href="https://appriffle.com/tr">
+<link rel="alternate" hreflang="vi" href="https://appriffle.com/vi">
+<link rel="alternate" hreflang="zh-Hans" href="https://appriffle.com/zh-hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://appriffle.com/zh-hant">
+<link rel="alternate" hreflang="zh-HK" href="https://appriffle.com/zh-hk">
 <link rel="alternate" hreflang="x-default" href="https://appriffle.com/">
 <!-- languages:end -->
 <link rel="icon" href="img/icon-64.png" type="image/png">
@@ -79,14 +97,14 @@
             <img class="logo__part logo__card logo__card--front" src="img/logo/card-front.webp" alt="" width="512" height="512">
             <img class="logo__part logo__arrow" src="img/logo/arrow.webp" alt="" width="512" height="512">
           </div>
-          <h1 class="hero__title">ウインドウを、<br>ぱらぱらと。</h1>
+          <h1 class="hero__title">ウインドウを、<br>ぱらぱらめくる。</h1>
         </div>
-        <p class="hero__lede">無料のmacOS用ウインドウスイッチャー。<kbd>⌥</kbd>を押しながら<kbd>Tab</kbd>を押すと、すべてのデスクトップのウインドウがライブプレビュー付きで並びます。離せば切り替わります。</p>
+        <p class="hero__lede">無料で使えるmacOS用のウインドウスイッチャーです。<kbd>⌥</kbd>キーを押しながら<kbd>Tab</kbd>キーを押すと、すべてのデスクトップのウインドウがライブプレビュー付きで並び、離せば切り替わります。</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffleをダウンロード</a>
           <a class="btn btn--glass" href="#try">ここで試す</a>
         </div>
-        <p class="hero__fine">無料の<a href="https://github.com/dorukyksl/riffle">オープンソース</a>。macOS 26以降に対応。</p>
+        <p class="hero__fine">無料の<a href="https://github.com/dorukyksl/riffle">オープンソース</a>アプリ。macOS 26以降に対応。</p>
       </div>
       <div class="hero__show" data-hero-show aria-hidden="true"></div>
     </div>
@@ -98,7 +116,7 @@
     <div class="try__stage">
       <div class="section-head try__head">
         <h2 class="title" id="try-title">ここで試せます。</h2>
-        <p>このMacBookでは、3つのデスクトップにウインドウがあり、1つはフルスクリーン、1つはDockの中です。Riffleならどれにも届きます。</p>
+        <p>このMacBookのデスクトップは3つ。フルスクリーンでもDockの中でも、Riffleならどのウインドウも呼び出せます。</p>
       </div>
       <div class="laptop" data-laptop>
         <div class="laptop__shadow" aria-hidden="true"></div>
@@ -144,7 +162,7 @@
       <div class="keys" data-keys>
         <p class="keys__say" data-say aria-live="polite"><kbd>⌥</kbd>は押したままになっています。キーボードの<kbd>tab</kbd>を押してください。</p>
         <div class="keys__row">
-          <button type="button" class="key key--mod" data-key="mod" aria-label="Optionキー。押したままになっています。押すとキーを離し、切り替わります" aria-pressed="true"><small>⌥</small>option</button>
+          <button type="button" class="key key--mod" data-key="mod" aria-label="Optionキー。押したままの状態です。押すとキーを離したことになり、切り替わります" aria-pressed="true"><small>⌥</small>option</button>
           <button type="button" class="key key--tab" data-key="tab" aria-label="Tabキー。Riffleを開き、選択を移動します"><small>⇥</small>tab</button>
           <button type="button" class="keys__reset" data-reset>最初から</button>
         </div>
@@ -154,8 +172,8 @@
 
   <section id="layouts" class="layouts" aria-labelledby="layouts-title">
     <div class="section-head">
-      <h2 class="title" id="layouts-title">5通りの見せ方。</h2>
-      <p>レイアウトを選んで、ポインタ、クリック、矢印キーで試してみてください。上のMacBookにも反映されます。</p>
+      <h2 class="title" id="layouts-title">選べる5つのレイアウト。</h2>
+      <p>レイアウトを選んで試してみてください。ポインタを合わせても、クリックしても、矢印キーでも操作できます。上のMacBookも同じレイアウトに変わります。</p>
     </div>
     <div class="seg" role="tablist" aria-label="レイアウト" data-tabs>
       <button type="button" role="tab" aria-selected="true" data-layout="deck">デッキ</button>
@@ -176,11 +194,11 @@
   <section id="search" class="find" aria-labelledby="find-title">
     <div class="section-head">
       <h2 class="title" id="find-title">入力して見つける。</h2>
-      <p>RiffleでSキーを押して数文字入力するだけ。打ち間違いがあっても、アクセント記号がなくても、頭文字だけでも見つかります。</p>
+      <p>RiffleでSキーを押して、数文字入力するだけ。タイプミスがあっても、アクセント記号を省いても、頭文字だけでも見つかります。</p>
     </div>
     <div class="find__stage">
       <div class="find__chips" data-find-chips>
-        <button type="button" data-q="lisbn" aria-pressed="false"><b>lisbn</b> 打ち間違い</button>
+        <button type="button" data-q="lisbn" aria-pressed="false"><b>lisbn</b> タイプミス</button>
         <button type="button" data-q="resume" aria-pressed="false"><b>resume</b> アクセントなし</button>
         <button type="button" data-q="io" aria-pressed="false"><b>io</b> 頭文字</button>
       </div>
@@ -191,8 +209,8 @@
 
   <section class="yours" aria-labelledby="yours-title">
     <div class="yours__text">
-      <h2 class="title" id="yours-title">いつもの⌘&nbsp;Tabに。</h2>
-      <p>Riffleは最初は⌥&nbsp;Tabで動き、いつものアプリスイッチャーと並べて使えます。設定で⌘&nbsp;Tabを選ぶとRiffleがその代わりになり、終了すると元に戻ります。</p>
+      <h2 class="title" id="yours-title">⌘&nbsp;TabをRiffleに。</h2>
+      <p>Riffleは最初は⌥&nbsp;Tabで開くので、いつものアプリスイッチャーと一緒に使えます。設定で⌘&nbsp;Tabを選ぶと、アプリスイッチャーの代わりにRiffleが開きます。Riffleを終了すれば元に戻ります。</p>
       <div class="seg yours__pick" role="radiogroup" aria-label="Riffleのショートカット" data-yours>
         <button type="button" role="radio" aria-checked="true" data-mod="option">⌥ Tab</button>
         <button type="button" role="radio" aria-checked="false" data-mod="command" tabindex="-1">⌘ Tab</button>
@@ -210,11 +228,11 @@
     <img src="img/icon-512.webp" alt="" width="512" height="512" loading="lazy">
     <h2 class="title" id="closing-title">いつでもどうぞ。</h2>
     <a class="btn btn--primary" href="https://github.com/dorukyksl/riffle/releases/latest/download/Riffle.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Riffleをダウンロード</a>
-    <p class="closing__fine">無料の<a href="https://github.com/dorukyksl/riffle">オープンソース</a>。macOS 26以降に対応し、macOS 27で動作確認済み。AppleシリコンとIntelの両方で動きます。<a href="help.html" hreflang="en">インストール方法</a></p>
+    <p class="closing__fine">無料の<a href="https://github.com/dorukyksl/riffle">オープンソース</a>アプリ。macOS 26以降に対応し、macOS 27で動作確認済み。AppleシリコンとIntelのどちらのMacでも動きます。<a href="help.html" hreflang="en">インストール方法</a></p>
     <ul class="facts" aria-label="そのほかの特長">
-      <li><svg aria-hidden="true"><use href="#i-search"/></svg>入力してどのウインドウも検索</li>
-      <li><svg aria-hidden="true"><use href="#i-lightning"/></svg>スイッチャーから閉じる・しまう</li>
-      <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Riffleが見たものはMacの外に出ません</li>
+      <li><svg aria-hidden="true"><use href="#i-search"/></svg>文字を入力してウインドウを検索</li>
+      <li><svg aria-hidden="true"><use href="#i-lightning"/></svg>スイッチャーからそのまま閉じる、しまう</li>
+      <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Riffleが見た内容はMacの外に出ません</li>
       <li><svg aria-hidden="true"><use href="#i-translate"/></svg>21の言語とVoiceOverに対応</li>
     </ul>
     <a class="featured" href="https://www.trymacapps.com" target="_blank" rel="noopener"><img src="https://www.trymacapps.com/badge.png" alt="TryMacAppsで紹介されました" width="200" height="67" loading="lazy"></a>
@@ -227,12 +245,12 @@
     <span class="footer__badges">
       <a href="https://www.opensourcealternatives.to" target="_blank" rel="noopener"><img src="img/badges/opensourcealternatives.svg" alt="Open Source Alternativesに掲載されました" width="270" height="20" loading="lazy" decoding="async"></a>
     </span>
-    <nav class="footer__languages" aria-label="言語"><!-- languages:start --><a href="index.html" hreflang="en" lang="en">English</a><a href="de.html" hreflang="de" lang="de">Deutsch</a><a href="ja.html" hreflang="ja" lang="ja" aria-current="page">日本語</a><!-- languages:end --></nav>
+    <nav class="footer__languages" aria-label="言語"><!-- languages:start --><a href="index.html" hreflang="en" lang="en">English</a><a href="ar.html" hreflang="ar" lang="ar">العربية</a><a href="de.html" hreflang="de" lang="de">Deutsch</a><a href="es.html" hreflang="es" lang="es">Español</a><a href="fr.html" hreflang="fr" lang="fr">Français</a><a href="he.html" hreflang="he" lang="he">עברית</a><a href="id.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="it.html" hreflang="it" lang="it">Italiano</a><a href="ja.html" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="ko.html" hreflang="ko" lang="ko">한국어</a><a href="nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="pl.html" hreflang="pl" lang="pl">Polski</a><a href="pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="ru.html" hreflang="ru" lang="ru">Русский</a><a href="sv.html" hreflang="sv" lang="sv">Svenska</a><a href="th.html" hreflang="th" lang="th">ไทย</a><a href="tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="vi.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a><a href="zh-hk.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a><!-- languages:end --></nav>
   </div>
 </footer>
 </div>
 
-<script>window.RIFFLE_WORDS={"Notes":"メモ","Mail":"メール","Terminal":"ターミナル","Preview":"プレビュー","Music":"ミュージック","Messages":"メッセージ","no open windows":"開いているウインドウなし","minimized":"しまわれたウインドウ","hidden":"非表示","full screen":"フルスクリーン","on desktop {n}":"デスクトップ{n}","{n} unread":"未読{n}件","No open windows":"開いているウインドウなし","Windows":"ウインドウ","Search windows":"ウインドウを検索","{n} of {total} windows":"{n} / {total}個のウインドウ","No window matches. Try fewer letters.":"一致するウインドウがありません。文字を減らしてみてください。","Close (W)":"閉じる（W）","Minimize (M)":"しまう（M）","<kbd>⌥<\/kbd> is held for you. Tap <kbd>tab<\/kbd>.":"<kbd>⌥<\/kbd>は押したままになっています。<kbd>tab<\/kbd>をタップしてください。","<kbd>⌥<\/kbd> is held for you. Press <kbd>tab<\/kbd> on your keyboard.":"<kbd>⌥<\/kbd>は押したままになっています。キーボードの<kbd>tab<\/kbd>を押してください。","Now press <kbd>tab<\/kbd>.":"<kbd>tab<\/kbd>を押してください。","Tap <kbd>tab<\/kbd> to move on, a window to switch to it, or <kbd>option<\/kbd> to let go and switch.":"<kbd>tab<\/kbd>で次へ。ウインドウをタップするか、<kbd>option<\/kbd>をタップして離すと切り替わります。","<kbd>tab<\/kbd> moves on, <kbd>return<\/kbd> lets go of <kbd>⌥<\/kbd> and switches. <kbd>S<\/kbd> searches, <kbd>W<\/kbd> closes.":"<kbd>tab<\/kbd>で次へ、<kbd>return<\/kbd>で<kbd>⌥<\/kbd>を離して切り替え。<kbd>S<\/kbd>で検索、<kbd>W<\/kbd>で閉じます。","Your Mac already has a switcher on <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, so it answered. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"お使いのMacではすでに別のスイッチャーが<kbd>⌥<\/kbd> <kbd>Tab<\/kbd>を使っています。ここでは<kbd>tab<\/kbd>だけでOK。<kbd>⌥<\/kbd>は押したままになっています。","<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> always goes to your Mac. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"<kbd>⌘<\/kbd> <kbd>Tab<\/kbd>は必ずMacが受け取ります。ここでは<kbd>tab<\/kbd>だけでOK。<kbd>⌥<\/kbd>は押したままになっています。","<kbd>tab<\/kbd> moves on, or point at a window. Let go of <kbd>⌥<\/kbd> to switch.":"<kbd>tab<\/kbd>で次へ。ポインタでも選べます。<kbd>⌥<\/kbd>を離すと切り替わります。","{app} has no open windows, so Riffle brings the app forward.":"{app}には開いているウインドウがないので、Riffleはアプリを手前に表示します。","<strong>{title}<\/strong> was minimized. Riffle brought it back.":"<strong>{title}<\/strong>はしまわれていました。Riffleが元に戻しました。","{app} was hidden. Riffle showed <strong>{title}<\/strong> again.":"{app}は非表示でした。Riffleが<strong>{title}<\/strong>を再び表示しました。","<strong>{title}<\/strong> is in full screen, on a desktop of its own.":"<strong>{title}<\/strong>はフルスクリーンで、専用のデスクトップにあります。","<strong>{title}<\/strong> was on Desktop {n}. Riffle took you there.":"<strong>{title}<\/strong>はデスクトップ{n}にありました。Riffleがそこへ移動しました。","<strong>{title}<\/strong> came to the front.":"<strong>{title}<\/strong>が手前に表示されました。","Closed <strong>{title}<\/strong> without leaving the switcher.":"スイッチャーを開いたまま<strong>{title}<\/strong>を閉じました。","Minimized <strong>{title}<\/strong>. Riffle still lists it.":"<strong>{title}<\/strong>をしまいました。Riffleの一覧には残ります。","<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: every window, from every desktop.":"<kbd>⌥<\/kbd> <kbd>tab<\/kbd>：すべてのデスクトップの、すべてのウインドウ。","Or press <kbd>S<\/kbd> and type a few letters.":"または<kbd>S<\/kbd>を押して数文字入力します。","Your turn: tap <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> is held for you.":"次はあなたの番です。<kbd>tab<\/kbd>をタップ。<kbd>⌥<\/kbd>は押したままになっています。","Your turn: press <kbd>tab<\/kbd> on your keyboard. <kbd>⌥<\/kbd> is held for you.":"今度はあなたの番です。キーボードの<kbd>tab<\/kbd>を押してください。<kbd>⌥<\/kbd>は押したままになっています。","Big cards with a live preview of every window. The default.":"すべてのウインドウをライブプレビュー付きの大きなカードで。標準のレイアウトです。","The selected window large, the rest on a filmstrip.":"選択したウインドウを大きく、残りはフィルムのように並べて。","App icons only, like the Dock. Quick to scan.":"Dockのようにアプリアイコンだけ。ひと目で見渡せます。","A compact list of titles. It needs no previews at all.":"タイトルだけのコンパクトなリスト。プレビューは不要です。","Titles on the left, the selected window large on the right.":"左にタイトル、右に選択したウインドウを大きく。","Sample windows in the chosen layout":"選んだレイアウトのサンプルウインドウ","Let go, and “{title}” comes to the front.":"キーを離すと、“{title}”が手前に表示されます。","Windows found":"見つかったウインドウ","Let go, and <strong>{title}<\/strong> comes to the front.":"キーを離すと、<strong>{title}<\/strong>が手前に表示されます。"}</script>
+<script>window.RIFFLE_WORDS={"Notes":"メモ","Mail":"メール","Terminal":"ターミナル","Preview":"プレビュー","Music":"ミュージック","Messages":"メッセージ","no open windows":"開いているウインドウなし","minimized":"しまわれたウインドウ","hidden":"非表示","full screen":"フルスクリーン","on desktop {n}":"デスクトップ{n}","{n} unread":"未読{n}件","No open windows":"開いているウインドウなし","Windows":"ウインドウ","Search windows":"ウインドウを検索","{n} of {total} windows":"{n} / {total}個のウインドウ","No window matches. Try fewer letters.":"一致するウインドウがありません。文字を減らしてみてください。","Close (W)":"閉じる（W）","Minimize (M)":"しまう（M）","<kbd>⌥<\/kbd> is held for you. Tap <kbd>tab<\/kbd>.":"<kbd>⌥<\/kbd>は押したままになっています。<kbd>tab<\/kbd>をタップしてください。","<kbd>⌥<\/kbd> is held for you. Press <kbd>tab<\/kbd> on your keyboard.":"<kbd>⌥<\/kbd>は押したままになっています。キーボードの<kbd>tab<\/kbd>を押してください。","Now press <kbd>tab<\/kbd>.":"そのまま<kbd>tab<\/kbd>を押してください。","Tap <kbd>tab<\/kbd> to move on, a window to switch to it, or <kbd>option<\/kbd> to let go and switch.":"<kbd>tab<\/kbd>をタップすると次へ進みます。ウインドウか<kbd>option<\/kbd>をタップすると切り替わります。","<kbd>tab<\/kbd> moves on, <kbd>return<\/kbd> lets go of <kbd>⌥<\/kbd> and switches. <kbd>S<\/kbd> searches, <kbd>W<\/kbd> closes.":"<kbd>tab<\/kbd>で次へ。<kbd>return<\/kbd>を押すと、<kbd>⌥<\/kbd>を離したときと同じように切り替わります。<kbd>S<\/kbd>で検索、<kbd>W<\/kbd>で閉じます。","Your Mac already has a switcher on <kbd>⌥<\/kbd> <kbd>Tab<\/kbd>, so it answered. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"このMacでは別のスイッチャーが<kbd>⌥<\/kbd> <kbd>Tab<\/kbd>を使っているため、そちらが開きました。<kbd>⌥<\/kbd>は押したままになっているので、ここでは<kbd>tab<\/kbd>だけを押してください。","<kbd>⌘<\/kbd> <kbd>Tab<\/kbd> always goes to your Mac. Here you only need <kbd>tab<\/kbd>: <kbd>⌥<\/kbd> is held for you.":"<kbd>⌘<\/kbd> <kbd>Tab<\/kbd>では、いつもMacのアプリスイッチャーが開きます。<kbd>⌥<\/kbd>は押したままになっているので、ここでは<kbd>tab<\/kbd>だけを押してください。","<kbd>tab<\/kbd> moves on, or point at a window. Let go of <kbd>⌥<\/kbd> to switch.":"<kbd>tab<\/kbd>で次へ。ウインドウにポインタを合わせても選べます。<kbd>⌥<\/kbd>を離すと切り替わります。","{app} has no open windows, so Riffle brings the app forward.":"{app}には開いているウインドウがないので、Riffleはアプリを手前に出します。","<strong>{title}<\/strong> was minimized. Riffle brought it back.":"しまってあった<strong>{title}<\/strong>を、Riffleが元に戻しました。","{app} was hidden. Riffle showed <strong>{title}<\/strong> again.":"{app}は非表示になっていました。Riffleが<strong>{title}<\/strong>をもう一度表示しました。","<strong>{title}<\/strong> is in full screen, on a desktop of its own.":"<strong>{title}<\/strong>はフルスクリーンで、専用のデスクトップにあります。","<strong>{title}<\/strong> was on Desktop {n}. Riffle took you there.":"<strong>{title}<\/strong>はデスクトップ{n}にありました。Riffleがそのデスクトップに切り替えました。","<strong>{title}<\/strong> came to the front.":"<strong>{title}<\/strong>が手前に出ました。","Closed <strong>{title}<\/strong> without leaving the switcher.":"スイッチャーを開いたまま<strong>{title}<\/strong>を閉じました。","Minimized <strong>{title}<\/strong>. Riffle still lists it.":"<strong>{title}<\/strong>をしまいました。Riffleの一覧には残っています。","<kbd>⌥<\/kbd> <kbd>tab<\/kbd>: every window, from every desktop.":"<kbd>⌥<\/kbd> <kbd>tab<\/kbd>：すべてのデスクトップの、すべてのウインドウ。","Or press <kbd>S<\/kbd> and type a few letters.":"または、<kbd>S<\/kbd>を押して数文字入力します。","Your turn: tap <kbd>tab<\/kbd>. <kbd>⌥<\/kbd> is held for you.":"次はあなたの番です。<kbd>tab<\/kbd>をタップ。<kbd>⌥<\/kbd>は押したままになっています。","Your turn: press <kbd>tab<\/kbd> on your keyboard. <kbd>⌥<\/kbd> is held for you.":"次はあなたの番です。キーボードの<kbd>tab<\/kbd>を押してください。<kbd>⌥<\/kbd>は押したままになっています。","Big cards with a live preview of every window. The default.":"すべてのウインドウをライブプレビュー付きの大きなカードで。標準のレイアウトです。","The selected window large, the rest on a filmstrip.":"選択したウインドウを大きく、残りはフィルムのコマのように並べて。","App icons only, like the Dock. Quick to scan.":"Dockのようにアプリアイコンだけ。ひと目で見渡せます。","A compact list of titles. It needs no previews at all.":"タイトルだけのコンパクトなリスト。プレビューは不要です。","Titles on the left, the selected window large on the right.":"左にタイトル、右に選択したウインドウを大きく。","Sample windows in the chosen layout":"選んだレイアウトのサンプルウインドウ","Let go, and “{title}” comes to the front.":"キーを離すと、“{title}”が手前に出ます。","Windows found":"見つかったウインドウ","Let go, and <strong>{title}<\/strong> comes to the front.":"キーを離すと、<strong>{title}<\/strong>が手前に出ます。"}</script>
 <script src="site.js"></script>
 </body>
 </html>

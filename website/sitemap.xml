@@ -1,10 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://appriffle.com/</loc></url>
+  <url><loc>https://appriffle.com/ar</loc></url>
   <url><loc>https://appriffle.com/de</loc></url>
+  <url><loc>https://appriffle.com/es</loc></url>
+  <url><loc>https://appriffle.com/fr</loc></url>
+  <url><loc>https://appriffle.com/he</loc></url>
+  <url><loc>https://appriffle.com/id</loc></url>
+  <url><loc>https://appriffle.com/it</loc></url>
   <url><loc>https://appriffle.com/ja</loc></url>
+  <url><loc>https://appriffle.com/ko</loc></url>
+  <url><loc>https://appriffle.com/nl</loc></url>
+  <url><loc>https://appriffle.com/pl</loc></url>
+  <url><loc>https://appriffle.com/pt-br</loc></url>
+  <url><loc>https://appriffle.com/ru</loc></url>
+  <url><loc>https://appriffle.com/sv</loc></url>
+  <url><loc>https://appriffle.com/th</loc></url>
+  <url><loc>https://appriffle.com/tr</loc></url>
+  <url><loc>https://appriffle.com/vi</loc></url>
+  <url><loc>https://appriffle.com/zh-hans</loc></url>
+  <url><loc>https://appriffle.com/zh-hant</loc></url>
+  <url><loc>https://appriffle.com/zh-hk</loc></url>
   <url><loc>https://appriffle.com/help</loc></url>
   <url><loc>https://appriffle.com/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/ar/alttab-alternative</loc></url>
   <url><loc>https://appriffle.com/de/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/es/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/fr/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/he/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/id/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/it/alttab-alternative</loc></url>
   <url><loc>https://appriffle.com/ja/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/ko/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/nl/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/pl/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/pt-br/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/ru/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/sv/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/th/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/tr/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/vi/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/zh-hans/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/zh-hant/alttab-alternative</loc></url>
+  <url><loc>https://appriffle.com/zh-hk/alttab-alternative</loc></url>
 </urlset>
