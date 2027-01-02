@@ -94,7 +94,7 @@ enum SettingsSearch {
 
         // General
         add(.general, L.t("Girişte başlat", "Launch at login"), SettingsAnchor.launchAtLogin)
-        add(.general, L.t("Menü çubuğunda göster", "Show in menu bar"), SettingsAnchor.menuBar)
+        add(.general, L.t("Menü çubuğunda göster", "Show in menu bar"), SettingsAnchor.menuBar, [MenuBarText.wayBack])
         add(.general, L.t("Dil", "Language"), SettingsAnchor.language, AppLanguage.pickerOrder.map(\.nativeName))
         add(.general, L.t("Davranış", "Behavior"), SettingsAnchor.delay)
         add(.general, L.t("Görünme gecikmesi", "Appearance delay"), SettingsAnchor.delay, [AppearanceDelay.caption(for: Prefs.shared.profiles)])
@@ -192,6 +192,7 @@ enum SettingsSearch {
             L.t("Desteyi pencere sayısına göre boyutlandırır: birkaç pencere büyük görünür, çok sayıda pencere hepsi sığacak kadar küçülür.",
                 "Sizes the deck by how many windows there are: a few windows show large, many shrink until they all fit."),
         ])
+        add(.appearance, ListWidthText.title, SettingsAnchor.appearance("listWidth"), ListWidth.allCases.map(ListWidthText.name))
         add(.appearance, L.t("Başlık", "Title"), SettingsAnchor.appearance("title"), [
             L.t("Pencere başlığı", "Window title"), L.t("Uygulama adı", "App name"), L.t("Uygulama adı — pencere başlığı", "App name — window title"),
         ])
@@ -211,6 +212,7 @@ enum SettingsSearch {
             L.t("Seçtiğin pencere, ekrandaki gerçek yerinde ve gerçek boyutunda belirir.", "The selected window appears at its real place and size on screen."),
         ])
         add(.appearance, PreviewOnlyText.title, SettingsAnchor.appearance("previewOnly"), [PreviewOnlyText.caption])
+        add(.appearance, WarmPreviewsText.title, SettingsAnchor.appearance("warmPreviews"), [WarmPreviewsText.caption])
         add(.appearance, L.t("Hareket", "Motion"), SettingsAnchor.appearance("animations"))
         add(.appearance, L.t("Panel animasyonları", "Switcher animations"), SettingsAnchor.appearance("animations"), [
             L.t("Seçimin kayması, kartların solması ve panelin belirmesi. Sistem Ayarları'nda “Hareketi azalt” açıkken hareket durur, yalnızca yumuşak geçişler kalır.",
@@ -258,6 +260,7 @@ enum SettingsSearch {
             L.t("Pencereleri bulmak, öne getirmek ve ⌥'nin bırakılmasını algılamak için gerekli.",
                 "Required to find and focus windows and to notice when ⌥ is released."),
             L.t("İzin Ver…", "Grant…"), PermissionText.addByHand, PermissionText.allowAllApps,
+            PermissionText.aboutTheWarning,
         ])
         add(.permissions, PermissionText.screenPane, SettingsAnchor.screenRecording, [
             L.t("Ekran ve Sistem Sesi Kaydı", "Screen & System Audio Recording"),

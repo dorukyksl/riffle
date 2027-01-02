@@ -37,6 +37,11 @@ struct Departures {
         return true
     }
 
+    /// Whether the request made at `time` is still the latest one, and the user hasn't been there since.
+    func isWaiting(_ subject: Subject, askedAt time: TimeInterval) -> Bool {
+        asked[subject]?.at == time
+    }
+
     func isLeavingWithoutWindows(_ pid: pid_t, at now: TimeInterval) -> Bool {
         asked[.app(pid)].map { now - $0.at < Departures.windowlessPatience } ?? false
     }
@@ -56,6 +61,21 @@ struct Departures {
     /// keeps going, since an app that wants to ask something often comes forward to do it.
     mutating func appCameForward(_ pid: pid_t) {
         if stayed[.app(pid)] != nil { forget(.app(pid)) }
+    }
+}
+
+/// Why an app ignores being asked to quit: macOS lets nothing through while a dialog holds up the app. When the dialog was
+/// there before the request, quitting means giving up on it, so it gets its own Cancel button pressed and the app is asked
+/// once more. One that came up after the request is the app's answer to it ("Save changes?"): that's for the user.
+struct HoldingDialog: Equatable {
+    var wid: CGWindowID
+    var isModal: Bool
+    var canCancel: Bool
+    /// Something is running in it (an export, a download): its Cancel would undo work.
+    var showsProgress: Bool
+
+    func shouldCancel(openBefore: Set<CGWindowID>) -> Bool {
+        isModal && canCancel && !showsProgress && openBefore.contains(wid)
     }
 }
 

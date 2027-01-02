@@ -72,6 +72,26 @@ final class DepartureTests: XCTestCase {
         XCTAssertFalse(departures.ask(window, at: 102))
     }
 
+    /// Word with its Grant File Access dialog open ignores being asked to quit.
+    func testQuittingGivesUpOnADialogThatWasAlreadyOpen() {
+        let dialog = HoldingDialog(wid: 9, isModal: true, canCancel: true, showsProgress: false)
+        XCTAssertTrue(dialog.shouldCancel(openBefore: [8, 9]))
+        XCTAssertFalse(dialog.shouldCancel(openBefore: [8]), "it came up after the request: the app is asking the user something")
+        XCTAssertFalse(HoldingDialog(wid: 9, isModal: true, canCancel: true, showsProgress: true).shouldCancel(openBefore: [9]), "an export is running")
+        XCTAssertFalse(HoldingDialog(wid: 9, isModal: true, canCancel: false, showsProgress: false).shouldCancel(openBefore: [9]))
+        XCTAssertFalse(HoldingDialog(wid: 9, isModal: false, canCancel: true, showsProgress: false).shouldCancel(openBefore: [9]))
+    }
+
+    func testARequestStopsWaitingWhenTheUserGoesThereOrAsksAgain() {
+        var departures = Departures()
+        _ = departures.ask(app, at: 100)
+        XCTAssertTrue(departures.isWaiting(app, askedAt: 100))
+        _ = departures.ask(app, at: 100 + Departures.patience)
+        XCTAssertFalse(departures.isWaiting(app, askedAt: 100))
+        departures.forget(app)
+        XCTAssertFalse(departures.isWaiting(app, askedAt: 100 + Departures.patience))
+    }
+
     // MARK: - Closing
 
     private func close(_ kept: CloseAnswer, found: CloseAnswer? = nil, cancels: Bool = false) -> (CloseAnswer, String) {

@@ -35,6 +35,8 @@ final class SettingsArchiveTests: XCTestCase {
         settings.swipeFingers = .four
         settings.searchBrowserTabs = true
         settings.previewOnly = true
+        settings.warmPreviews = false
+        settings.listWidth = .extraWide
         settings.panelKeys.vimKeys = true
         settings.panelKeys.custom[.close] = .key(13)
         settings.panelKeys.custom[.quit] = PanelKeyBindings.Choice.none

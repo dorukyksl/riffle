@@ -54,6 +54,36 @@ enum SettingsAudit {
             capture(SettingsWindow.shared.currentWindow, "settings-preview-only.png")
             (prefs.previewSelectedWindow, prefs.previewOnly) = previewBefore
         }
+        // Without the menu bar icon: how to get back here.
+        let iconBefore = prefs.showMenuBarIcon
+        steps.append {
+            navigation.query = ""
+            prefs.showMenuBarIcon = false
+            SettingsWindow.shared.show(section: .general, offscreen: true)
+        }
+        steps.append {}
+        steps.append {
+            capture(SettingsWindow.shared.currentWindow, "settings-no-menu-bar-icon.png")
+            prefs.showMenuBarIcon = iconBefore
+        }
+        // The settings of 1.2: the list's width (on, with the list chosen) and previews kept ready.
+        let styleBefore = prefs.style
+        let added: [(String, () -> String)] = [("list-width", { ListWidthText.title }), ("warm-previews", { WarmPreviewsText.title })]
+        for (name, title) in added {
+            steps.append {
+                prefs.style = .list
+                navigation.query = title()
+                let index = SettingsSearch.index(profiles: prefs.profiles, exceptions: prefs.appExceptions)
+                if let entry = SettingsSearch.results(for: navigation.query, in: index).first { navigation.open(entry) }
+            }
+            steps.append {}
+            steps.append {}
+            steps.append {}
+            steps.append {
+                capture(SettingsWindow.shared.currentWindow, "settings-\(name).png")
+                prefs.style = styleBefore
+            }
+        }
         // App shortcuts, with one recorded and one waiting for its keys.
         let shortcutsBefore = prefs.appShortcuts
         steps.append {

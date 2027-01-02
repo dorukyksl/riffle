@@ -49,6 +49,88 @@ final class ThumbnailQueueTests: XCTestCase {
         XCTAssertNil(queue.next(running: 3, runningBackground: 2))
     }
 
+    func testSteppingLeavesNoTrailOfCaptures() {
+        var queue = CaptureQueue(limit: 3)
+        queue.add([request(1), request(2), request(9)], priority: .interactive)
+        queue.add([request(5)], priority: .background)
+        // The selection went on from 1 to 2: 9 isn't next to it any more.
+        queue.keepInteractive(only: [1, 2, 3])
+        queue.add([request(2), request(3), request(1)], priority: .interactive)
+        XCTAssertEqual(drain(&queue), [2, 3, 1, 5])
+    }
+
+    func testClosingTheSwitcherDropsWhatItWaitedFor() {
+        var queue = CaptureQueue(limit: 3)
+        queue.add([request(5)], priority: .background)
+        queue.add([request(1), request(2), request(3)], priority: .interactive)
+        // 2 has never had a picture: it's still taken, without hurry.
+        queue.endSession { $0 == 2 }
+        let first = queue.next(running: 0, runningBackground: 0)
+        XCTAssertEqual(first?.0.wid, 5)
+        XCTAssertEqual(first?.1, .background)
+        XCTAssertEqual(drain(&queue), [2])
+        queue.add([request(7)], priority: .interactive)
+        queue.endSession { _ in false }
+        XCTAssertEqual(drain(&queue), [])
+    }
+
+    func testOnlyThePicturesALayoutShowsAreTaken() {
+        XCTAssertEqual(PreviewScope(style: .deck, previewsInPlace: false), .every)
+        XCTAssertEqual(PreviewScope(style: .stage, previewsInPlace: true), .every)
+        XCTAssertEqual(PreviewScope(style: .list, previewsInPlace: false), .nearSelection)
+        XCTAssertEqual(PreviewScope(style: .appIcons, previewsInPlace: false), .none)
+        XCTAssertEqual(PreviewScope(style: .titles, previewsInPlace: true), .nearSelection)
+        // From the selection on, around the end.
+        XCTAssertEqual(PreviewScope.every.rows(count: 5, selected: 3), [3, 4, 0, 1, 2])
+        XCTAssertEqual(PreviewScope.nearSelection.rows(count: 30, selected: 4), [4, 5, 3])
+        XCTAssertEqual(PreviewScope.nearSelection.rows(count: 30, selected: 29), [29, 0, 28])
+        XCTAssertEqual(PreviewScope.nearSelection.rows(count: 30, selected: 0), [0, 1, 29])
+        XCTAssertEqual(PreviewScope.nearSelection.rows(count: 2, selected: 0), [0, 1])
+        XCTAssertEqual(PreviewScope.nearSelection.rows(count: 1, selected: 0), [0])
+        XCTAssertEqual(PreviewScope.nearSelection.rows(count: 0, selected: 0), [])
+        XCTAssertEqual(PreviewScope.every.rows(count: 3, selected: 9), [2, 0, 1])
+        XCTAssertEqual(PreviewScope.none.rows(count: 3, selected: 1), [])
+    }
+
+    func testPicturesAreKeptReadyOnlyIfSomeLayoutShowsThem() {
+        XCTAssertTrue(PreviewScope.isWarmingUseful(style: .deck, shortcutStyles: [nil], previewsInPlace: false))
+        XCTAssertFalse(PreviewScope.isWarmingUseful(style: .titles, shortcutStyles: [nil, .appIcons], previewsInPlace: false))
+        XCTAssertTrue(PreviewScope.isWarmingUseful(style: .titles, shortcutStyles: [nil, .list], previewsInPlace: false))
+        XCTAssertTrue(PreviewScope.isWarmingUseful(style: .titles, shortcutStyles: [], previewsInPlace: true))
+    }
+
+    func testLowMemoryLetsGoOfTheOldestPictures() {
+        let pictures = (1...6).map { (wid: CGWindowID($0), capturedAt: TimeInterval($0)) }
+        XCTAssertEqual(PreviewMemory.evictions(of: pictures, keeping: 2, sparing: []), [4, 3, 2, 1])
+        XCTAssertEqual(PreviewMemory.evictions(of: pictures, keeping: 2, sparing: [1]), [4, 3, 2])
+        XCTAssertEqual(PreviewMemory.evictions(of: pictures, keeping: 10, sparing: []), [])
+        XCTAssertLessThan(PreviewMemory.kept(critical: true), PreviewMemory.kept(critical: false))
+    }
+
+    func testMemoryIsFreedOnceTheSwitcherIsClosed() throws {
+        let service = ThumbnailService()
+        let wids = (1...30).map { CGWindowID($0) }
+        let context = try XCTUnwrap(CGContext(data: nil, width: 2, height: 2, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        let picture = try XCTUnwrap(context.makeImage())
+        wids.forEach { service.inject(picture, for: $0) }
+        func left() -> Int { wids.filter { service.image(for: $0) != nil }.count }
+        var open = true, dropped = Set<CGWindowID>()
+        service.isInUse = { open }
+        service.isHiddenWindow = { $0 == wids.last }
+        service.onReleased = { dropped.formUnion($0) }
+        // The switcher is open: nothing disappears from it, whatever macOS says.
+        service.relieveMemory(critical: false)
+        XCTAssertEqual(left(), 30)
+        open = false
+        service.sessionEnded(warms: true)
+        XCTAssertEqual(left(), PreviewMemory.kept(critical: false) + 1)
+        XCTAssertNotNil(service.image(for: wids[29]), "a hidden app's picture can't be taken again")
+        XCTAssertEqual(dropped.count, 30 - left())
+        service.relieveMemory(critical: true)
+        XCTAssertEqual(left(), PreviewMemory.kept(critical: true))
+    }
+
     func testLargeCaptureMatchesTheScreen() {
         let retina = (frame: CGRect(x: 0, y: 0, width: 1512, height: 982), scale: CGFloat(2))
         let external = (frame: CGRect(x: 1512, y: 0, width: 2560, height: 1440), scale: CGFloat(1))

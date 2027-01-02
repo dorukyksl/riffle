@@ -157,6 +157,28 @@ final class TileLayoutTests: XCTestCase {
         XCTAssertEqual(decoded, [.small, .medium, .large, .auto])
     }
 
+    func testTheListGrowsWithItsWidthSettingAndStaysOnScreen() {
+        for screen in [CGFloat(1024), 1280, 1512, 1920, 2560, 3440, 5120] {
+            let limit = (screen * 0.9 - 2 * SwitcherUI.padding).rounded()
+            var last: CGFloat = 0
+            for width in [ListWidth.regular, .wide, .extraWide] {
+                let columns = TileLayout.listColumns(width, screen: screen, limit: limit)
+                let total = columns.rows + TileLayout.listGap + columns.preview
+                XCTAssertLessThanOrEqual(total, limit, "\(width) on \(screen)")
+                XCTAssertGreaterThan(columns.preview, 300, "\(width) on \(screen)")
+                XCTAssertGreaterThanOrEqual(total, last, "\(width) on \(screen)")
+                last = total
+            }
+        }
+        // The standard list is as it was before there was a setting.
+        let usual = TileLayout.listColumns(.regular, screen: 1512, limit: 1320)
+        XCTAssertEqual(usual.rows, 454)
+        XCTAssertEqual(usual.preview, 544)
+        // On an ultrawide display the widest list makes use of the room.
+        let wide = TileLayout.listColumns(.extraWide, screen: 3440, limit: 3050)
+        XCTAssertGreaterThan(wide.rows + wide.preview, 2000)
+    }
+
     func testListStyleIsOneColumn() {
         let layout = TileLayout.compute(aspects: Array(repeating: 1, count: 5), style: .list, size: .medium, available: CGSize(width: 1400, height: 800))
         XCTAssertEqual(Set(layout.frames.map(\.minX)).count, 1)
@@ -201,9 +223,10 @@ final class KeyCodeTests: XCTestCase {
 final class WindowEligibilityTests: XCTestCase {
     private let element = AXUIElementCreateApplication(getpid())
 
-    private func snapshot(role: String? = kAXWindowRole, subrole: String?, title: String = "Doc", main: Bool = false, fullscreen: Bool = false) -> AXWindowSnapshot {
+    private func snapshot(role: String? = kAXWindowRole, subrole: String?, title: String = "Doc", main: Bool = false, fullscreen: Bool = false,
+                          modal: Bool = false) -> AXWindowSnapshot {
         AXWindowSnapshot(element: element, wid: 42, role: role, subrole: subrole, title: title, isMinimized: false,
-                         isFullscreen: fullscreen, isMain: main, frame: CGRect(x: 0, y: 0, width: 800, height: 600))
+                         isFullscreen: fullscreen, isMain: main, frame: CGRect(x: 0, y: 0, width: 800, height: 600), saysModal: modal)
     }
 
     private func description(layer: Int = 0, size: CGSize = CGSize(width: 800, height: 600)) -> CGWindowDescription {
@@ -220,8 +243,18 @@ final class WindowEligibilityTests: XCTestCase {
     }
 
     func testDialogsNeedATitle() {
-        XCTAssertTrue(WindowEligibility.admit(snapshot(subrole: kAXDialogSubrole, title: "Save"), description()))
-        XCTAssertFalse(WindowEligibility.admit(snapshot(subrole: kAXDialogSubrole, title: ""), description()))
+        XCTAssertTrue(WindowEligibility.admit(snapshot(subrole: kAXDialogSubrole, title: "Save"), description(), displays: []) { _ in false })
+        XCTAssertFalse(WindowEligibility.admit(snapshot(subrole: kAXDialogSubrole, title: ""), description(), displays: []) { _ in false })
+    }
+
+    /// Only above the other windows while its app is in front: it must not come and go with that.
+    func testADialogThatHoldsUpItsAppIsKnownAtEveryLevel() {
+        let open = snapshot(subrole: kAXDialogSubrole, title: "Open", modal: true)
+        XCTAssertTrue(WindowEligibility.admit(open, description(layer: 8), displays: []) { _ in false })
+        XCTAssertTrue(WindowEligibility.admit(open, description(), displays: []) { _ in false })
+        XCTAssertFalse(WindowEligibility.admit(snapshot(subrole: kAXDialogSubrole, title: "Inspector"), description(layer: 8), displays: []) { _ in false })
+        XCTAssertFalse(WindowEligibility.admit(open, description(layer: 1000), displays: []) { _ in false }, "an overlay, not a dialog of macOS")
+        XCTAssertFalse(WindowEligibility.admit(snapshot(subrole: "AXUnknown", title: "Popup", modal: true), description(layer: 8), displays: []) { _ in false })
     }
 
     func testAboveNormalLevelOnlyMainOrFullscreen() {
@@ -231,10 +264,27 @@ final class WindowEligibilityTests: XCTestCase {
     }
 
     func testCustomRootsNeedTitleAndSize() {
-        XCTAssertTrue(WindowEligibility.admit(snapshot(subrole: nil, title: "Game"), description()))
-        XCTAssertFalse(WindowEligibility.admit(snapshot(subrole: nil, title: ""), description()))
-        XCTAssertFalse(WindowEligibility.admit(snapshot(subrole: nil, title: "Tiny"), description(size: CGSize(width: 40, height: 20))))
-        XCTAssertFalse(WindowEligibility.admit(snapshot(role: "AXGroup", subrole: nil, title: "Group"), description()))
+        func admit(_ snapshot: AXWindowSnapshot, _ size: CGWindowDescription) -> Bool {
+            WindowEligibility.admit(snapshot, size, displays: []) { _ in false }
+        }
+        XCTAssertTrue(admit(snapshot(subrole: nil, title: "Game"), description()))
+        XCTAssertFalse(admit(snapshot(subrole: nil, title: ""), description()))
+        XCTAssertFalse(admit(snapshot(subrole: nil, title: "Tiny"), description(size: CGSize(width: 40, height: 20))))
+        XCTAssertFalse(admit(snapshot(role: "AXGroup", subrole: nil, title: "Group"), description()))
+    }
+
+    /// Chrome's find bar as macOS 27.3 reports it: a titled window of no known kind, attached to the browser window.
+    func testPartsOfAnotherWindowAreNotWindows() {
+        let screen = [CGRect(x: 0, y: 0, width: 1512, height: 982)]
+        let bar = snapshot(subrole: "AXUnknown", title: "Find in page")
+        let size = description(size: CGSize(width: 403, height: 84))
+        XCTAssertFalse(WindowEligibility.admit(bar, size, displays: screen) { _ in true })
+        XCTAssertTrue(WindowEligibility.admit(bar, size, displays: screen) { _ in false })
+        // Windows that say what they are stay, attached or not.
+        for window in [snapshot(subrole: kAXStandardWindowSubrole), snapshot(subrole: kAXDialogSubrole, title: "Save"),
+                       snapshot(subrole: nil, title: "Game", main: true)] {
+            XCTAssertTrue(WindowEligibility.admit(window, description(), displays: screen) { _ in true })
+        }
     }
 
     func testUnknownToWindowServerRejected() {
@@ -569,6 +619,43 @@ final class BrowserTabTests: XCTestCase {
             XCTAssertTrue(BrowserTabs.listScript(bundleID: id, family: family).hasPrefix("if application id \"\(id)\" is running then"))
             let tab = BrowserTab(ref: .init(pid: 1, window: 9, index: 3), bundleID: id, title: "t", url: "u")
             XCTAssertTrue(BrowserTabs.selectScript(tab, family: family).hasPrefix("if application id \"\(id)\" is running then"))
+        }
+    }
+
+    func testOtherChromiumBrowsersAreRecognisedByTheirScripting() throws {
+        let chromium = """
+        <class name="tab" code="CrTb"><property name="URL" code="URL " type="text"/></class>
+        <property name="active tab index" code="acTI" type="integer"/>
+        """
+        XCTAssertTrue(BrowserTabs.speaksChromium(chromium))
+        XCTAssertFalse(BrowserTabs.speaksChromium(#"<class name="tab" code="bTab"/><property name="current tab" code="cTab"/>"#))
+        // A bundle of a browser Riffle has never heard of, and one without any scripting.
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("riffle-browser-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        func bundle(_ name: String, definition: String?) throws -> URL {
+            let app = folder.appendingPathComponent(name + ".app"), resources = app.appendingPathComponent("Contents/Resources")
+            try FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)
+            let info: NSDictionary = definition == nil ? [:] : ["OSAScriptingDefinition": "scripting.sdef"]
+            try info.write(to: app.appendingPathComponent("Contents/Info.plist"))
+            try definition?.write(to: resources.appendingPathComponent("scripting.sdef"), atomically: true, encoding: .utf8)
+            return app
+        }
+        XCTAssertEqual(BrowserTabs.family(of: "org.example.new-browser", bundle: try bundle("New", definition: chromium)), .chromium)
+        XCTAssertNil(BrowserTabs.family(of: "org.example.editor", bundle: try bundle("Editor", definition: nil)))
+        XCTAssertEqual(BrowserTabs.family(of: "com.apple.Safari", bundle: nil), .safari)
+        // An identifier that could end the script's text and go on with a command of its own.
+        XCTAssertNil(BrowserTabs.family(of: "org.example\" & do shell script \"x", bundle: try bundle("Bad", definition: chromium)))
+        XCTAssertFalse(BrowserTabs.isSafeInScript("a\"b"))
+        XCTAssertFalse(BrowserTabs.isSafeInScript(""))
+    }
+
+    /// The browsers on this Mac still describe themselves the way the detection expects.
+    func testInstalledChromiumBrowsersAreRecognised() throws {
+        let installed = BrowserTabs.browsers.filter { $0.value == .chromium }.keys
+            .compactMap { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) }
+        try XCTSkipIf(installed.isEmpty, "no Chromium browser here")
+        for app in installed {
+            XCTAssertEqual(BrowserTabs.scriptingDefinition(of: app).map(BrowserTabs.speaksChromium), true, app.lastPathComponent)
         }
     }
 

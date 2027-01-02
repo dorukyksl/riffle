@@ -16,6 +16,8 @@ enum SwitcherSize: String, Codable, CaseIterable {
     /// Added later, so stored after the others: smaller than small, bigger than large.
     case extraSmall, extraLarge
 }
+/// How much of the screen the list layout takes: its titles and its preview grow together.
+enum ListWidth: String, Codable, CaseIterable { case regular, wide, extraWide }
 enum ThemeMode: String, Codable, CaseIterable { case system, dark, light }
 enum GlassStyle: String, Codable, CaseIterable { case regular, clear }
 enum ScreenChoice: String, Codable, CaseIterable {
@@ -131,6 +133,8 @@ final class Prefs: ObservableObject {
     @Published var swipeFingers: SwipeFingers { didSet { save(swipeFingers, "swipeFingers") } }
     @Published var searchBrowserTabs: Bool { didSet { save(searchBrowserTabs, "searchBrowserTabs") } }
     @Published var previewOnly: Bool { didSet { save(previewOnly, "previewOnly") } }
+    @Published var warmPreviews: Bool { didSet { save(warmPreviews, "warmPreviews") } }
+    @Published var listWidth: ListWidth { didSet { save(listWidth, "listWidth") } }
 
     /// Stored settings Riffle couldn't read at launch (kept in Recovered): General tells about them until dismissed.
     @Published var recoveredSettings: [RecoveredSetting] { didSet { save(recoveredSettings, "recoveredSettings") } }
@@ -185,6 +189,8 @@ final class Prefs: ObservableObject {
         swipeFingers = settings.swipeFingers
         searchBrowserTabs = settings.searchBrowserTabs
         previewOnly = settings.previewOnly
+        warmPreviews = settings.warmPreviews
+        listWidth = settings.listWidth
         recoveredSettings = UserDefaults.standard.data(forKey: "recoveredSettings")
             .flatMap { try? JSONDecoder().decode([RecoveredSetting].self, from: $0) } ?? []
         previousSettings = UserDefaults.standard.data(forKey: "previousSettings")
@@ -214,7 +220,8 @@ final class Prefs: ObservableObject {
                          panelAnimations: panelAnimations, mouseHoverSelects: mouseHoverSelects,
                          hapticFeedback: hapticFeedback, showMenuBarIcon: showMenuBarIcon, appExceptions: appExceptions, panelKeys: panelKeys,
                          appShortcuts: appShortcuts, swipeFingers: swipeFingers,
-                         searchBrowserTabs: searchBrowserTabs, previewOnly: previewOnly)
+                         searchBrowserTabs: searchBrowserTabs, previewOnly: previewOnly,
+                         warmPreviews: warmPreviews, listWidth: listWidth)
     }
 
     /// Puts every setting in place at once.
@@ -243,6 +250,8 @@ final class Prefs: ObservableObject {
         swipeFingers = settings.swipeFingers
         searchBrowserTabs = settings.searchBrowserTabs
         previewOnly = settings.previewOnly
+        warmPreviews = settings.warmPreviews
+        listWidth = settings.listWidth
         // Last: Settings is laid out again in the new language.
         language = settings.language
     }

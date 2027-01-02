@@ -171,15 +171,27 @@ final class WindowStore {
     private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
 
     /// Call before quitting an app. False: it was asked a moment ago, don't ask again.
-    func willQuit(_ pid: pid_t) -> Bool {
+    func willQuit(_ pid: pid_t) -> Bool { willQuit(pid, isSecondTry: false) }
+
+    private func willQuit(_ pid: pid_t, isSecondTry: Bool) -> Bool {
         let now = Self.now
         guard let app = apps[pid] else { return true }
         guard departures.ask(.app(pid), at: now) else { return false }
         notifyChange()
+        let openBefore = isSecondTry ? [] : Set(WindowServerInfo.onScreen(of: pid) + windows.values.filter { $0.pid == pid && $0.isModal }.map(\.wid))
         DispatchQueue.main.asyncAfter(deadline: .now() + Departures.patience) { [weak self, weak app] in
             guard let self, let app, self.apps[pid] === app, !app.running.isTerminated else { return }
-            self.logWhatStayed("quit: \(Log.app(app.bundleID, pid: pid)) is still open after \(Departures.patience) s", app: app)
-            if self.departures.ranOut(.app(pid), askedAt: now, at: Self.now) { self.notifyChange() }
+            let giveUp = { [weak self, weak app] in
+                guard let self, let app, self.apps[pid] === app, !app.running.isTerminated else { return }
+                self.logWhatStayed("quit: \(Log.app(app.bundleID, pid: pid)) is still open after \(Departures.patience) s", app: app)
+                if self.departures.ranOut(.app(pid), askedAt: now, at: Self.now) { self.notifyChange() }
+            }
+            guard !isSecondTry, self.departures.isWaiting(.app(pid), askedAt: now) else { return giveUp() }
+            WindowActions.cancelDialog(holding: pid, openBefore: openBefore) { [weak self] cancelled in
+                guard cancelled else { return giveUp() }
+                guard let self, self.departures.isWaiting(.app(pid), askedAt: now), self.willQuit(pid, isSecondTry: true) else { return }
+                WindowActions.quit(pid: pid)
+            }
         }
         // By now it's listed again even without windows.
         DispatchQueue.main.asyncAfter(deadline: .now() + Departures.windowlessPatience + 0.05) { [weak self] in self?.notifyChange() }
@@ -484,8 +496,10 @@ final class WindowStore {
         }
         let outcome = WindowServerReconcile.evaluate(WindowServerReconcile.Input(
             ownPID: ownPID, topology: fresh, descriptions: descriptions, displays: DisplayBounds.online(),
-            tracked: windows.values.map { WindowServerReconcile.Tracked(wid: $0.wid, pid: $0.pid, isMinimized: $0.isMinimized) },
+            tracked: windows.values.map { WindowServerReconcile.Tracked(wid: $0.wid, pid: $0.pid, isMinimized: $0.isMinimized,
+                                                                               wasOnScreen: $0.wasOnScreen) },
             trackedPIDs: Set(apps.keys), hiddenPIDs: Set(apps.values.filter(\.isHidden).map(\.pid)), examined: examined))
+        for window in windows.values where descriptions[window.wid]?.isOnScreen == true { window.wasOnScreen = true }
         if !outcome.vanished.isEmpty {
             outcome.vanished.forEach(removeWindow)
             Log.info("pruned \(outcome.vanished.count) vanished window(s)")
@@ -553,6 +567,8 @@ final class WindowStore {
             window.title = title
             window.isMinimized = snapshot.isMinimized
             window.isFullscreen = snapshot.isFullscreen
+            window.isModal = snapshot.isModal
+            window.wasOnScreen = description?.isOnScreen ?? false
             window.frame = frame
             window.confirmedAt = ProcessInfo.processInfo.systemUptime
             if !spaces.isEmpty { window.spaceIDs = spaces }
@@ -563,6 +579,8 @@ final class WindowStore {
             let window = TrackedWindow(wid: snapshot.wid, pid: app.pid, app: app, element: snapshot.element, title: title,
                                        isMinimized: snapshot.isMinimized, isFullscreen: snapshot.isFullscreen, frame: frame,
                                        spaceIDs: spaces, focusStamp: newStamp ?? lowest)
+            window.isModal = snapshot.isModal
+            window.wasOnScreen = description?.isOnScreen ?? false
             windows[snapshot.wid] = window
             observe(window)
             onWindowAdded?(snapshot.wid)
@@ -874,10 +892,11 @@ final class WindowStore {
                 let title = snapshot.title.withoutFormatCharacters
                 // Entering or leaving full screen only arrives as a move/resize: still worth redrawing the switcher for.
                 let changed = window.isMinimized != snapshot.isMinimized || window.isFullscreen != snapshot.isFullscreen
-                    || (!title.isEmpty && title != window.title)
+                    || window.isModal != snapshot.isModal || (!title.isEmpty && title != window.title)
                 if !title.isEmpty { window.title = title }
                 window.isMinimized = snapshot.isMinimized
                 window.isFullscreen = snapshot.isFullscreen
+                window.isModal = snapshot.isModal
                 if let frame = snapshot.frame { window.frame = frame }
                 if changed { self.notifyChange() }
             }
@@ -930,7 +949,7 @@ final class WindowStore {
             guard let description = descriptions[wid], description.layer == 0, description.isOnScreen, description.alpha > 0,
                   description.bounds.width >= WindowEligibility.minimumSize.width,
                   description.bounds.height >= WindowEligibility.minimumSize.height,
-                  let app = apps[description.pid] else { continue }
+                  let app = apps[description.pid], !PrivateAPI.isAttached(wid) else { continue }
             let window = TrackedWindow(wid: wid, pid: app.pid, app: app, element: nil,
                                        title: (description.name ?? "").withoutFormatCharacters, isMinimized: false, isFullscreen: false,
                                        frame: description.bounds, spaceIDs: PrivateAPI.spaces(forWindow: wid), focusStamp: pending.stamp)
@@ -984,10 +1003,10 @@ final class WindowStore {
             }
         }
         var filterWindows = windows.values.map { window in
-            WindowFilter.Window(wid: window.wid, pid: window.pid, title: window.title, isMinimized: window.isMinimized,
-                                isFullscreen: window.isFullscreen, frame: window.frame,
-                                spaceIDs: window.spaceIDs.isEmpty ? foundSpaces[window.wid] ?? [] : window.spaceIDs,
-                                isOnScreen: onScreen[window.wid], focusStamp: window.focusStamp)
+            var value = filterWindow(window)
+            if value.spaceIDs.isEmpty { value.spaceIDs = foundSpaces[window.wid] ?? [] }
+            value.isOnScreen = onScreen[window.wid]
+            return value
         }
         var filterApps = apps.values.map { app in
             WindowFilter.App(pid: app.pid, bundleID: app.bundleID, name: app.name, isHidden: app.isHidden,
@@ -1020,12 +1039,32 @@ final class WindowStore {
         }
     }
 
+    private func filterWindow(_ window: TrackedWindow) -> WindowFilter.Window {
+        WindowFilter.Window(wid: window.wid, pid: window.pid, title: window.title, isMinimized: window.isMinimized,
+                            isFullscreen: window.isFullscreen, isModal: window.isModal, frame: window.frame,
+                            spaceIDs: window.spaceIDs, focusStamp: window.focusStamp)
+    }
+
+    /// The window that stands for the focused one: itself, or the one a dialog belongs to (`WindowFilter.hosts`).
+    var currentFocusedHost: CGWindowID? {
+        guard let wid = currentFocusedWID, let window = windows[wid] else { return nil }
+        guard window.isModal else { return wid }
+        return WindowFilter.hosts(among: windows.values.filter { $0.pid == window.pid }.map(filterWindow))[wid] ?? wid
+    }
+
+    /// An app's windows, most recently used first, without the dialogs another of them stands for.
+    func switchableWindows(of pid: pid_t) -> [CGWindowID] {
+        let own = windows.values.filter { $0.pid == pid }.map(filterWindow)
+        return WindowFilter.withoutHosted(own).sorted { $0.focusStamp > $1.focusStamp }.map(\.wid)
+    }
+
     private func makeItem(_ window: TrackedWindow) -> SwitcherItem? {
         guard let app = window.app else { return nil }
         let visible = topology.visibleSpaceIDs
         let onOtherSpace = !window.isMinimized && !window.spaceIDs.isEmpty && !window.spaceIDs.contains(where: visible.contains)
         let spaceIndex = onOtherSpace ? topology.desktopNumber(of: window.spaceIDs) : nil
-        return SwitcherItem(kind: .window(window.wid), pid: window.pid, appName: app.name, title: window.title, icon: app.icon,
+        // A dialog only gets a card when it stands for its whole app: then it goes by the app's name.
+        return SwitcherItem(kind: .window(window.wid), pid: window.pid, appName: app.name, title: window.isModal ? "" : window.title, icon: app.icon,
                             isMinimized: window.isMinimized, isHidden: app.isHidden, isFullscreen: window.isFullscreen,
                             otherSpaceIndex: spaceIndex, frame: window.frame, bundleID: app.bundleID,
                             bundlePath: DockBadges.key(for: app.bundleURL), isStillOpen: isStillOpen(window.pid, window.wid))

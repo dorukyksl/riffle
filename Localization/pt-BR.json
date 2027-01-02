@@ -312,12 +312,20 @@
   "Off": "Desativado",
   "Find browser tabs in search": "Encontrar abas do navegador na busca",
   "Browser tab": "Aba do navegador",
-  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "As abas em segundo plano do Safari, Chrome, Edge, Brave e Vivaldi aparecem na busca; escolher uma traz a aba para a frente. Só os títulos e endereços das abas são lidos, neste Mac. O macOS pede permissão uma vez para cada navegador.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Sem permissão para %1$@. Ative em Riffle nos Ajustes do Sistema → Privacidade e Segurança → Automação.",
   "Open Automation Settings": "Abrir ajustes de Automação",
   "Browser tab: press ↩ to bring it forward": "Aba do navegador: pressione ↩ para trazê-la para a frente",
   "Only the preview, no panel": "Só a pré-visualização, sem painel",
   "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Enquanto você percorre, só a janela selecionada aparece, no lugar dela, com o nome na parte de baixo da tela. A busca continua abrindo o painel.",
   "Still open": "Ainda aberto",
-  "Still open: it may be asking you something": "Ainda aberto: pode estar perguntando algo"
+  "Still open: it may be asking you something": "Ainda aberto: pode estar perguntando algo",
+  "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.": "Sem o ícone, abra o Riffle de novo em Aplicativos ou pelo Spotlight para voltar aos Ajustes.",
+  "List width": "Largura da lista",
+  "Standard": "Padrão",
+  "Wide": "Larga",
+  "Extra wide": "Muito larga",
+  "Keep previews ready in the background": "Manter as pré-visualizações prontas em segundo plano",
+  "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.": "Captura uma nova imagem de uma janela quando você sai dela, para que as pré-visualizações já estejam lá quando o seletor abrir. Se desativado, as imagens só são capturadas com o seletor aberto, o que gasta menos bateria.",
+  "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "As abas em segundo plano do Safari, Chrome, Edge, Brave, Vivaldi e de outros navegadores Chromium que permitem isso aparecem na busca; escolher uma traz a aba para a frente. Só os títulos e endereços das abas são lidos, neste Mac. O macOS pede permissão uma vez para cada navegador.",
+  "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.": "O macOS avisa que não pode proteger seus dados de um app permitido aqui, seja ele qual for, e lista tudo o que um app assim poderia fazer. O Riffle usa essa permissão para detectar seu atalho, listar suas janelas, agir nas que você escolhe e mostrar os avisos do Dock. O conteúdo das suas janelas nunca sai deste Mac."
 }

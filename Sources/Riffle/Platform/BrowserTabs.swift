@@ -33,20 +33,58 @@ enum BrowserTabText {
     }
     static var openAutomation: String { L.t("Otomasyon ayarlarını aç", "Open Automation Settings") }
     static var caption: String {
-        L.t("Safari, Chrome, Edge, Brave ve Vivaldi'nin arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.",
-            "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.")
+        L.t("Safari, Chrome, Edge, Brave, Vivaldi ve buna izin veren diğer Chromium tarayıcılarının arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.",
+            "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.")
     }
 }
 
 enum BrowserTabs {
     enum Family { case safari, chromium }
 
-    /// The browsers whose tabs can be read, by bundle identifier.
+    /// The best known browsers whose tabs can be read, by bundle identifier. Others are recognised by what they say a
+    /// script can do (`family(of:bundle:)`).
     static let browsers: [String: Family] = [
         "com.apple.Safari": .safari, "com.apple.SafariTechnologyPreview": .safari,
         "com.google.Chrome": .chromium, "com.google.Chrome.beta": .chromium, "com.google.Chrome.canary": .chromium,
         "com.brave.Browser": .chromium, "com.microsoft.edgemac": .chromium, "com.vivaldi.Vivaldi": .chromium,
     ]
+
+    /// How a browser's tabs are read; nil for an app that isn't one. One that isn't on the list (Helium, Opera, a beta) counts
+    /// when it offers scripts the same tabs as Chromium.
+    static func family(of bundleID: String, bundle: URL?) -> Family? {
+        if let known = browsers[bundleID] { return known }
+        guard let bundle, isSafeInScript(bundleID) else { return nil }
+        recognisedLock.lock()
+        defer { recognisedLock.unlock() }
+        if let answer = recognised[bundleID] { return answer }
+        let answer: Family? = scriptingDefinition(of: bundle).map(speaksChromium) == true ? .chromium : nil
+        recognised[bundleID] = .some(answer)
+        return answer
+    }
+
+    private static let recognisedLock = NSLock()
+    /// What each app seen so far turned out to be.
+    private static var recognised = [String: Family?]()
+
+    /// The identifier goes into a script as it is, so only the characters an identifier is made of are let through.
+    static func isSafeInScript(_ bundleID: String) -> Bool {
+        !bundleID.isEmpty && bundleID.utf8.allSatisfy {
+            (0x30...0x39).contains($0) || (0x41...0x5A).contains($0) || (0x61...0x7A).contains($0) || $0 == 0x2E || $0 == 0x2D || $0 == 0x5F
+        }
+    }
+
+    /// What an app lets scripts do, as its bundle describes it.
+    static func scriptingDefinition(of bundle: URL) -> String? {
+        let contents = bundle.appendingPathComponent("Contents")
+        guard let info = NSDictionary(contentsOf: contents.appendingPathComponent("Info.plist")),
+              let name = info["OSAScriptingDefinition"] as? String, !name.contains("/") else { return nil }
+        return try? String(contentsOf: contents.appendingPathComponent("Resources").appendingPathComponent(name), encoding: .utf8)
+    }
+
+    /// Chromium's tabs (class CrTb) and the number of the one showing, which `listScript` and `selectScript` go by.
+    static func speaksChromium(_ definition: String) -> Bool {
+        definition.contains("code=\"CrTb\"") && definition.contains("name=\"active tab index\"")
+    }
 
     private static let fieldSeparator = Character(UnicodeScalar(31))
     private static let rowSeparator = Character(UnicodeScalar(30))
@@ -137,20 +175,27 @@ enum BrowserTabs {
         }
     }
 
-    static func runningBrowsers() -> [(pid: pid_t, id: String, name: String, family: Family)] {
-        NSWorkspace.shared.runningApplications.compactMap { app in
-            guard let id = app.bundleIdentifier, let family = browsers[id], !app.isTerminated else { return nil }
+    typealias RunningBrowser = (pid: pid_t, id: String, name: String, family: Family)
+
+    /// The browsers among `apps`. Off the main thread: an app seen for the first time has its bundle looked into.
+    private static func browsers(among apps: [NSRunningApplication]) -> [RunningBrowser] {
+        apps.compactMap { app in
+            guard let id = app.bundleIdentifier, !app.isTerminated, let family = family(of: id, bundle: app.bundleURL) else { return nil }
             return (app.processIdentifier, id, app.localizedName ?? id, family)
         }
+    }
+
+    private static var regularApps: [NSRunningApplication] {
+        NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
     }
 
     /// Asks macOS for each open browser that hasn't been asked yet, one question at a time, then reports the names of
     /// those it isn't allowed for (main thread). For Settings, when the setting is turned on or shown.
     static func askOpenBrowsers(_ done: @escaping (_ denied: [String]) -> Void) {
-        let open = runningBrowsers()
+        let apps = regularApps
         DispatchQueue.global(qos: .userInitiated).async {
             var denied = [String]()
-            for browser in open {
+            for browser in browsers(among: apps) {
                 var answer = consent(browser.id, ask: false)
                 if answer == .notAsked { answer = consent(browser.id, ask: true) }
                 if answer == .denied { denied.append(browser.name) }
@@ -167,30 +212,34 @@ enum BrowserTabs {
     /// Every running browser's background tabs, read side by side in the background; `done` on the main thread. A
     /// browser Riffle isn't allowed to reach yet, or that takes over two seconds, adds none.
     static func fetch(_ done: @escaping ([BrowserTab]) -> Void) {
-        let running = runningBrowsers().map { ($0.pid, $0.id, $0.family) }
-        guard !running.isEmpty else { return done([]) }
-        let group = DispatchGroup()
-        let lock = NSLock()
-        var tabs = [BrowserTab]()
-        for (pid, id, family) in running {
-            group.enter()
-            DispatchQueue.global(qos: .userInitiated).async {
-                let allowed = consent(id, ask: false)
-                if allowed != .allowed { Log.info("browser tabs: \(id) skipped, Automation is \(allowed.map { "\($0)" } ?? "unknown")") }
-                let found = allowed == .allowed
-                    ? run(listScript(bundleID: id, family: family), for: id).map { parse($0, pid: pid, bundleID: id) } ?? [] : []
-                lock.lock()
-                tabs += found
-                lock.unlock()
-                group.leave()
+        let apps = regularApps
+        DispatchQueue.global(qos: .userInitiated).async {
+            let group = DispatchGroup()
+            let lock = NSLock()
+            var tabs = [BrowserTab]()
+            for (pid, id, _, family) in browsers(among: apps) {
+                group.enter()
+                DispatchQueue.global(qos: .userInitiated).async {
+                    let allowed = consent(id, ask: false)
+                    if allowed != .allowed { Log.info("browser tabs: \(id) skipped, Automation is \(allowed.map { "\($0)" } ?? "unknown")") }
+                    let found = allowed == .allowed
+                        ? run(listScript(bundleID: id, family: family), for: id).map { parse($0, pid: pid, bundleID: id) } ?? [] : []
+                    lock.lock()
+                    tabs += found
+                    lock.unlock()
+                    group.leave()
+                }
             }
+            group.notify(queue: .main) { done(tabs) }
         }
-        group.notify(queue: .main) { done(tabs) }
     }
 
     static func select(_ tab: BrowserTab) {
-        guard let family = browsers[tab.bundleID] else { return }
-        DispatchQueue.global(qos: .userInteractive).async { _ = run(selectScript(tab, family: family), for: tab.bundleID) }
+        let bundle = NSRunningApplication(processIdentifier: tab.ref.pid)?.bundleURL
+        DispatchQueue.global(qos: .userInteractive).async {
+            guard let family = family(of: tab.bundleID, bundle: bundle) else { return }
+            _ = run(selectScript(tab, family: family), for: tab.bundleID)
+        }
     }
 
     /// Runs a script with osascript, giving up after `timeout`. Its output, or nil when it failed or ran out of time. The

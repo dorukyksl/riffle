@@ -7,11 +7,9 @@ enum AppShortcuts {
         let store = WindowStore.shared
         let running = NSRunningApplication.runningApplications(withBundleIdentifier: shortcut.bundleID).first { !$0.isTerminated }
         let pid = running?.processIdentifier
-        let windows = pid.map { pid in
-            store.windows.values.filter { $0.pid == pid }.sorted { $0.focusStamp > $1.focusStamp }.map(\.wid)
-        } ?? []
+        let windows = pid.map(store.switchableWindows(of:)) ?? []
         let isFront = pid != nil && NSWorkspace.shared.frontmostApplication?.processIdentifier == pid
-        let step = AppShortcutStep.next(isRunning: running != nil, isFront: isFront, windows: windows, focused: store.currentFocusedWID)
+        let step = AppShortcutStep.next(isRunning: running != nil, isFront: isFront, windows: windows, focused: store.currentFocusedHost)
         Log.info("app shortcut → \(shortcut.bundleID): \(step)")
         switch step {
         case .open:

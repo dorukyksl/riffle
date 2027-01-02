@@ -179,6 +179,60 @@ final class SearchRankingTests: XCTestCase {
         XCTAssertEqual(positions("ｄｏｃｓ", "Google Docs"), [7, 8, 9, 10])
     }
 
+    func testChineseInPinyin() {
+        // In full, still being typed, by initials, and a mix.
+        for word in ["wendang", "wend", "wd", "wdang", "wendangzhong", "WenDang"] {
+            XCTAssertEqual(positions(word, "项目文档中心").map { $0.prefix(2) }, [2, 3], word)
+        }
+        XCTAssertEqual(tier("weixin", "微信"), .prefix)
+        XCTAssertEqual(tier("wendang", "项目文档"), .wordStart)
+        XCTAssertEqual(tier("xmwd", "项目文档"), .initials)
+        // zh, ch and sh count as one initial, or as their first letter.
+        XCTAssertEqual(positions("shzh", "上海中心"), [0, 1, 2])
+        XCTAssertEqual(positions("shhzh", "上海中心"), [0, 1, 2])
+        XCTAssertNotNil(tier("zhx", "中心"))
+        XCTAssertNotNil(tier("zx", "中心"))
+        // Characters read differently from word to word, and ü.
+        for (word, title) in [("yinhang", "银行"), ("xingzou", "行走"), ("zhongyao", "重要"), ("chongqing", "重庆"), ("changdu", "长度"),
+                              ("xiaozhang", "校长"), ("huiyi", "会议"), ("kuaiji", "会计"), ("yinyue", "音乐"), ("kuaile", "快乐"),
+                              ("lvse", "绿色"), ("luse", "绿色"), ("nvhai", "女孩"), ("xi'an", "西安"), ("beiwanglu", "備忘錄"), ("yinhang", "銀行")] {
+            XCTAssertEqual(positions(word, title)?.count, title.count, "\(word) → \(title)")
+        }
+        // Letters and digits in the title are typed as they are; what separates them isn't.
+        XCTAssertEqual(positions("wordwendang", "Word文档"), [0, 1, 2, 3, 4, 5])
+        XCTAssertEqual(positions("baogao2026", "季度报告 - 2026"), [2, 3, 7, 8, 9, 10])
+    }
+
+    func testPinyinStaysOutOfTheWay() {
+        // Characters in a row only, one letter only at the front, and never Japanese.
+        XCTAssertNil(tier("wx", "文档中心"))
+        XCTAssertNil(tier("wz", "文档中心"))
+        XCTAssertNotNil(tier("w", "文档中心"))
+        XCTAssertNil(tier("z", "文档中心"))
+        XCTAssertNil(tier("dongjing", "東京タワー"))
+        XCTAssertNil(tier("chrome", "从前有一个人在山上种花种树日日夜夜"))
+        // A title with the letters themselves goes first, whatever the order.
+        let items = [item("Notes", "文档", wid: 1), item("Notes", "Wendang notes", wid: 2)]
+        XCTAssertEqual(ranked(items, "wendang"), [2, 1])
+        // By app name too, and together with a word of the title.
+        XCTAssertEqual(ranked([item("微信", "聊天", wid: 3), item("Safari", "Apple", wid: 4)], "weixin lt"), [3])
+    }
+
+    func testPinyinStaysFast() {
+        let words = "项目文档中心季度报告会议记录银行账户音乐播放列表重要通知设计草稿软件开发计划预算审批流程客户名单"
+        let characters = Array(words)
+        let items = (0..<300).map { index in
+            item("微信", String((0..<40).map { characters[(index * 7 + $0 * 3) % characters.count] }) + " \(index)", wid: CGWindowID(index))
+        }
+        _ = FuzzySearch.rank(items, query: "wendang")
+        for query in ["w", "wd", "wendang", "xiangmuwendang", "zzzzzzzzzzzz", "shshshshshsh"] {
+            let clock = ContinuousClock()
+            let fastest = (0..<3).map { _ in clock.measure { _ = FuzzySearch.rank(items, query: query) } }.min()!
+            XCTAssertLessThan(fastest, .milliseconds(60), query)
+            print("pinyin \(query): \(fastest)")
+        }
+    }
+
     func testKorean() {
         XCTAssertEqual(positions("문서", "한글 문서 - 메모장"), [3, 4])
         XCTAssertEqual(tier("한글", "한글".decomposedStringWithCanonicalMapping), .exact)

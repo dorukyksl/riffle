@@ -312,12 +312,20 @@
   "Off": "Wyłączone",
   "Find browser tabs in search": "Znajduj karty przeglądarki w wyszukiwaniu",
   "Browser tab": "Karta przeglądarki",
-  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Karty w tle w Safari, Chrome, Edge, Brave i Vivaldi pojawiają się w wyszukiwaniu; wybranie jednej przenosi ją na wierzch. Odczytywane są tylko tytuły i adresy kart, na tym Macu. macOS pyta raz o każdą przeglądarkę.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "Brak zgody dla %1$@. Włącz ją pod Riffle w Ustawieniach systemowych → Prywatność i ochrona → Automatyzacja.",
   "Open Automation Settings": "Otwórz ustawienia automatyzacji",
   "Browser tab: press ↩ to bring it forward": "Karta przeglądarki: naciśnij ↩, aby ją przenieść na wierzch",
   "Only the preview, no panel": "Tylko podgląd, bez panelu",
   "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "Podczas przełączania widać tylko wybrane okno, na jego miejscu, z nazwą na dole ekranu. Wyszukiwanie nadal otwiera panel.",
   "Still open": "Nadal otwarte",
-  "Still open: it may be asking you something": "Nadal otwarte: może czekać na odpowiedź"
+  "Still open: it may be asking you something": "Nadal otwarte: może czekać na odpowiedź",
+  "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.": "Gdy nie ma ikony, otwórz Riffle ponownie z Aplikacji lub Spotlight, aby wrócić do Ustawień.",
+  "List width": "Szerokość listy",
+  "Standard": "Standardowa",
+  "Wide": "Szeroka",
+  "Extra wide": "Bardzo szeroka",
+  "Keep previews ready in the background": "Utrzymuj podglądy gotowe w tle",
+  "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.": "Robi nowy obraz okna, gdy je opuszczasz, dzięki czemu podglądy są widoczne od razu po otwarciu przełącznika. Gdy opcja jest wyłączona, obrazy powstają tylko przy otwartym przełączniku, co zużywa mniej baterii.",
+  "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Karty w tle w Safari, Chrome, Edge, Brave, Vivaldi i innych przeglądarkach Chromium, które na to pozwalają, pojawiają się w wyszukiwaniu; wybranie jednej przenosi ją na wierzch. Odczytywane są tylko tytuły i adresy kart, na tym Macu. macOS pyta raz o każdą przeglądarkę.",
+  "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.": "macOS ostrzega, że nie może ochronić Twoich danych przed aplikacją, której tu zezwolisz, niezależnie od tego, jaka to aplikacja, i wymienia wszystko, co taka aplikacja mogłaby zrobić. Riffle używa tego uprawnienia, by wychwycić Twój skrót, wyświetlić listę okien, wykonać działania na tych, które wybierzesz, i pokazać plakietki z Docka. Zawartość Twoich okien nigdy nie opuszcza tego Maca."
 }

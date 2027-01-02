@@ -66,6 +66,10 @@ final class TrackedWindow {
     var spaceIDs: [CGSSpaceID]
     /// Most-recently-used ordering: higher means used more recently.
     var focusStamp: UInt64
+    /// Holds up its app until it's answered (`AXWindowSnapshot.isModal`).
+    var isModal = false
+    /// Whether it was on screen when it was last looked at (`WindowServerReconcile`).
+    var wasOnScreen = false
     /// When AX or a scan last confirmed this window: a scan that started earlier must not remove it.
     var confirmedAt = ProcessInfo.processInfo.systemUptime
 

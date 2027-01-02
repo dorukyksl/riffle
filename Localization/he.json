@@ -312,12 +312,20 @@
   "Off": "כבוי",
   "Find browser tabs in search": "מציאת כרטיסיות דפדפן בחיפוש",
   "Browser tab": "כרטיסיית דפדפן",
-  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "כרטיסיות ברקע של Safari,‏ Chrome,‏ Edge,‏ Brave ו‑Vivaldi מופיעות בחיפוש; בחירה באחת מביאה אותה לקדמה. רק הכותרות והכתובות של הכרטיסיות נקראות, ב‑Mac הזה. macOS מבקש רשות פעם אחת לכל דפדפן.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "אין הרשאה עבור %1$@. אפשר להפעיל תחת Riffle בהגדרות המערכת ← פרטיות ואבטחה ← אוטומציה.",
   "Open Automation Settings": "פתיחת הגדרות האוטומציה",
   "Browser tab: press ↩ to bring it forward": "כרטיסיית דפדפן: הקש ↩ כדי להביא אותה לקדמה",
   "Only the preview, no panel": "תצוגה מקדימה בלבד, בלי לוח",
   "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "בזמן המעבר מוצג רק החלון הנבחר, במקומו, ושמו בתחתית המסך. החיפוש עדיין פותח את הלוח.",
   "Still open": "עדיין פתוח",
-  "Still open: it may be asking you something": "עדיין פתוח: ייתכן שמחכה לתשובה ממך"
+  "Still open: it may be asking you something": "עדיין פתוח: ייתכן שמחכה לתשובה ממך",
+  "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.": "בלי הסמל, פתחו שוב את Riffle מתוך ״יישומים״ או Spotlight כדי לחזור להגדרות.",
+  "List width": "רוחב הרשימה",
+  "Standard": "רגיל",
+  "Wide": "רחב",
+  "Extra wide": "רחב מאוד",
+  "Keep previews ready in the background": "שמירת תצוגות מקדימות מוכנות ברקע",
+  "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.": "מצלם תמונה חדשה של חלון כשעוזבים אותו, כך שהתצוגות המקדימות מוכנות ברגע שהמחליף נפתח. כשהאפשרות כבויה, תמונות מצולמות רק כשהמחליף פתוח, וכך נחסכת סוללה.",
+  "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "כרטיסיות ברקע של Safari,‏ Chrome,‏ Edge,‏ Brave,‏ Vivaldi ודפדפני Chromium אחרים שמאפשרים זאת מופיעות בחיפוש; בחירה באחת מביאה אותה לקדמה. רק הכותרות והכתובות של הכרטיסיות נקראות, ב‑Mac הזה. macOS מבקש רשות פעם אחת לכל דפדפן.",
+  "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.": "macOS מזהיר שאינו יכול להגן על הנתונים שלכם מפני יישום שאתם מאשרים כאן, יהיה אשר יהיה, ומפרט את כל מה שיישום כזה יכול לעשות. Riffle משתמש בהרשאה כדי לזהות את קיצור המקלדת, להציג את רשימת החלונות, לפעול על אלה שאתם בוחרים ולהציג את תגי ה‑Dock. תוכן החלונות שלכם לעולם אינו יוצא מה‑Mac הזה."
 }

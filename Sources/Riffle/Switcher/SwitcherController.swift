@@ -82,6 +82,12 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         ui.delegate = self
         ModifierMonitor.shared.onChange = { [weak self] in self?.modifiersChanged() }
         WindowStore.shared.onChange = { [weak self] in self?.storeChanged() }
+        ThumbnailService.shared.isInUse = { [weak self] in self?.session != nil }
+        ThumbnailService.shared.onReleased = { [weak self] wids in
+            guard let self else { return }
+            self.ui.releaseThumbnails(of: wids)
+            self.mirrors.forEach { $0.releaseThumbnails(of: wids) }
+        }
         ThumbnailService.shared.addListener { [weak self] wid in
             self?.ui.updateThumbnail(wid)
             self?.activeMirrors.forEach { $0.ui.updateThumbnail(wid) }
@@ -318,14 +324,14 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
     private func initialIndex(_ items: [SwitcherItem], order: WindowOrder, reverse: Bool) -> Int {
         guard !items.isEmpty else { return 0 }
         // In the other orders the window you're in can be anywhere in the list: start next to it.
-        if order != .recentlyUsed, let focused = WindowStore.shared.currentFocusedWID,
+        if order != .recentlyUsed, let focused = WindowStore.shared.currentFocusedHost,
            let current = items.firstIndex(where: { $0.wid == focused }) {
             return (current + (reverse ? items.count - 1 : 1)) % items.count
         }
         if reverse { return items.count - 1 }
         guard items.count > 1 else { return 0 }
         // The first row is normally the window you're in: start on the previous one, like ⌘⇥ does.
-        if let focused = WindowStore.shared.currentFocusedWID, items[0].wid == focused { return 1 }
+        if let focused = WindowStore.shared.currentFocusedHost, items[0].wid == focused { return 1 }
         if items[0].pid == NSWorkspace.shared.frontmostApplication?.processIdentifier { return 1 }
         return 0
     }
@@ -356,6 +362,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             NSAccessibility.post(element: ui.panel, notification: .announcementRequested,
                                  userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
         }
+        if previewScope == .nearSelection { requestThumbnails(stepping: true) }
         updatePreview()
     }
 
@@ -432,6 +439,7 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
         showsOnlyPreview = false
         orderOutMirrors()
         if keepPanel { ui.fadeOutImmediately() } else { ui.orderOut() }
+        ThumbnailService.shared.sessionEnded(warms: Prefs.shared.warmPreviews)
     }
 
     private func modifiersChanged() {
@@ -700,20 +708,33 @@ final class SwitcherController: NSObject, SwitcherUIDelegate {
             .joined(separator: "\n")
     }
 
-    private func requestThumbnails() {
-        // The icon and title styles draw no thumbnails, unless the selected window is previewed in place.
-        guard let session, ![.appIcons, .titles].contains(ui.effectiveStyle) || Prefs.shared.previewSelectedWindow else { return }
-        let store = WindowStore.shared
-        // The selection and what follows it first: that's what the user looks at.
-        let rotated = Array(session.items[min(session.selectedIndex, session.items.count)...]) + Array(session.items.prefix(session.selectedIndex))
-        let requests = rotated.compactMap { item -> ThumbnailService.Request? in
-            guard let wid = item.wid else { return nil }
-            if let window = store.windows[wid] {
-                return ThumbnailService.Request(wid: wid, frame: window.frame, isMinimized: window.isMinimized, isHidden: window.app?.isHidden ?? false)
-            }
-            return store.ownWindow(wid) == nil ? nil : ThumbnailService.Request(wid: wid, frame: item.frame, isMinimized: item.isMinimized)
+    /// Which cards' pictures this session's layout shows.
+    private var previewScope: PreviewScope {
+        PreviewScope(style: ui.effectiveStyle, previewsInPlace: Prefs.shared.previewSelectedWindow)
+    }
+
+    /// `stepping`: only the selection moved, the rows are the same.
+    private func requestThumbnails(stepping: Bool = false) {
+        let scope = previewScope
+        guard let session, scope != .none else { return }
+        let rows = scope.rows(count: session.items.count, selected: session.selectedIndex)
+        let service = ThumbnailService.shared
+        service.show(rows.compactMap { thumbnailRequest(for: session.items[$0]) }, freshness: 0.8)
+        guard !stepping, scope == .nearSelection, Prefs.shared.warmPreviews else { return }
+        // The other rows keep the pictures they have; one without any gets its first when nothing else is waiting, so the
+        // pointer never lands on a row with nothing to show.
+        let bare = session.items.enumerated().filter { row, item in
+            !rows.contains(row) && item.wid.map { service.image(for: $0) == nil } == true
         }
-        ThumbnailService.shared.refresh(requests, freshness: 0.8)
+        if !bare.isEmpty { service.refresh(bare.compactMap { thumbnailRequest(for: $0.element) }, freshness: 5, priority: .background) }
+    }
+
+    private func thumbnailRequest(for item: SwitcherItem) -> ThumbnailService.Request? {
+        guard let wid = item.wid else { return nil }
+        if let window = WindowStore.shared.windows[wid] {
+            return ThumbnailService.Request(wid: wid, frame: window.frame, isMinimized: window.isMinimized, isHidden: window.app?.isHidden ?? false)
+        }
+        return WindowStore.shared.ownWindow(wid) == nil ? nil : ThumbnailService.Request(wid: wid, frame: item.frame, isMinimized: item.isMinimized)
     }
 
     private func updatePreview() {

@@ -616,13 +616,12 @@ final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindo
             body = heroHeight + sectionGap + stripHeight
             emptyLabel.frame = CGRect(x: padding, y: top + stageHeight / 2 - 10, width: width, height: 20)
         case .list:
-            let listWidth = min(max(visible.width * 0.3, 360), 470).rounded()
-            let previewWidth = min(max(visible.width * 0.36, 440), 700).rounded()
-            width = min(listWidth + 20 + previewWidth, maxWidth)
+            let (listWidth, previewWidth) = TileLayout.listColumns(Prefs.shared.listWidth, screen: visible.width, limit: maxWidth)
+            width = listWidth + TileLayout.listGap + previewWidth
             let list = TileLayout.compute(aspects: items.map(\.aspectRatio), style: .list, size: size,
                                           available: CGSize(width: listWidth, height: maxBody), rightToLeft: rightToLeft)
             layout = list
-            let heroHeight = min((width - listWidth - 20) * 0.62 + HeroView.infoGap + HeroView.infoHeight, maxBody).rounded()
+            let heroHeight = min(previewWidth * 0.62 + HeroView.infoGap + HeroView.infoHeight, maxBody).rounded()
             body = max(min(list.contentSize.height, maxBody), heroHeight)
             // Right to left the list takes the right side and its stage the left.
             let listX = rightToLeft ? padding + width - listWidth : padding
@@ -631,8 +630,8 @@ final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindo
             container.frame = CGRect(x: 0, y: 0, width: listWidth, height: max(list.contentSize.height, body))
             placeTiles(items, list, offset: .zero)
             hero.isHidden = false
-            hero.frame = CGRect(x: rightToLeft ? padding : padding + listWidth + 20, y: top + ((body - heroHeight) / 2).rounded(),
-                                width: width - listWidth - 20, height: heroHeight)
+            hero.frame = CGRect(x: rightToLeft ? padding : padding + listWidth + TileLayout.listGap, y: top + ((body - heroHeight) / 2).rounded(),
+                                width: previewWidth, height: heroHeight)
             emptyLabel.frame = CGRect(x: listX, y: top + body / 2 - 10, width: listWidth, height: 20)
         case .titles:
             hero.isHidden = true
@@ -915,6 +914,11 @@ final class SwitcherUI: NSObject, TileViewDelegate, NSTextFieldDelegate, NSWindo
             tile.setThumbnail(image, fades: SwitcherUI.animatesFades, moves: SwitcherUI.animatesMotion)
         }
         if !heroIsSharp, hero.item?.wid == wid { hero.update(image, for: wid) }
+    }
+
+    /// Lets go of these windows' pictures in the tiles kept for later: the cache gave them up to free memory.
+    func releaseThumbnails(of wids: Set<CGWindowID>) {
+        for tile in keeper.tiles where tile.item.wid.map(wids.contains) == true { tile.setThumbnail(nil) }
     }
 
     func tileFrameOnScreen(_ index: Int) -> CGRect? {

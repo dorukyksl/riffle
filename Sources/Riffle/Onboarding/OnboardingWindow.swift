@@ -73,6 +73,12 @@ enum PermissionText {
             "Allow it for all apps, not only chosen ones: Riffle has to reach every window.")
     }
 
+    /// What macOS 27.3 warns of when the permission is given, and what Riffle does with it.
+    static var aboutTheWarning: String {
+        L.t("macOS, burada izin verdiğin her uygulama için verilerini ondan koruyamayacağı uyarısını gösterir ve böyle bir uygulamanın yapabileceği her şeyi sıralar. Riffle bu izni kısayolunu yakalamak, pencerelerini listelemek, seçtiğin pencerelerde işlem yapmak ve Dock rozetlerini göstermek için kullanır. Pencerelerinde olanlar bu Mac'ten çıkmaz.",
+            "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.")
+    }
+
     static var allowAllAppsShort: String {
         L.t("Sistem Ayarları'nda tüm uygulamalar için izin ver", "Allow it for all apps in System Settings")
     }
@@ -289,16 +295,23 @@ private struct OnboardingView: View {
 /// The way in when Grant… adds nothing: + under the list, or Riffle dragged in from Finder; and from macOS 27.3, all apps.
 struct AddByHand: View {
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(Permissions.addsByHand ? L.sentences([PermissionText.addByHand, PermissionText.allowAllApps]) : PermissionText.addByHand)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Button(PermissionText.showInFinder) { Permissions.revealInFinder() }
-                .controlSize(.small)
-                .fixedSize()
+        VStack(alignment: .leading, spacing: 8) {
+            if Permissions.addsByHand { note(PermissionText.aboutTheWarning) }
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                note(Permissions.addsByHand ? L.sentences([PermissionText.addByHand, PermissionText.allowAllApps]) : PermissionText.addByHand)
+                Button(PermissionText.showInFinder) { Permissions.revealInFinder() }
+                    .controlSize(.small)
+                    .fixedSize()
+            }
         }
+    }
+
+    private func note(_ text: String) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

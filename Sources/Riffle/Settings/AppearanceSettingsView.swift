@@ -2,8 +2,30 @@ import SwiftUI
 
 // MARK: - Appearance
 
+enum ListWidthText {
+    static var title: String { L.t("Liste genişliği", "List width") }
+    static func name(_ width: ListWidth) -> String {
+        switch width {
+        case .regular: return L.t("Standart", "Standard")
+        case .wide: return L.t("Geniş", "Wide")
+        case .extraWide: return L.t("Çok geniş", "Extra wide")
+        }
+    }
+}
+
+enum WarmPreviewsText {
+    static var title: String { L.t("Önizlemeleri arka planda hazır tut", "Keep previews ready in the background") }
+    static var caption: String {
+        L.t("Bir pencereden ayrıldığında resmi yenilenir, böylece panel açılır açılmaz önizlemeler hazır olur. Kapalıyken resimler yalnızca panel açıkken çekilir ve daha az pil harcanır.",
+            "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.")
+    }
+}
+
 struct AppearanceSettings: View {
     @ObservedObject private var prefs = Prefs.shared
+
+    /// The list is the chosen style, or some shortcut's own.
+    private var usesList: Bool { prefs.style == .list || prefs.profiles.contains { $0.style == .list } }
 
     var body: some View {
         Form {
@@ -30,6 +52,11 @@ struct AppearanceSettings: View {
                              "Sizes the deck by how many windows there are: a few windows show large, many shrink until they all fit."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
+                Picker(ListWidthText.title, selection: $prefs.listWidth) {
+                    ForEach(ListWidth.allCases, id: \.self) { Text(ListWidthText.name($0)).tag($0) }
+                }
+                .disabled(!usesList)
+                .settingsAnchor(SettingsAnchor.appearance("listWidth"))
                 Picker(L.t("Başlık", "Title"), selection: $prefs.titleContent) {
                     Text(L.t("Pencere başlığı", "Window title")).tag(TitleContent.windowTitle)
                     Text(L.t("Uygulama adı", "App name")).tag(TitleContent.appName)
@@ -83,6 +110,13 @@ struct AppearanceSettings: View {
                 .disabled(!prefs.previewSelectedWindow)
                 .padding(.leading, 18)
                 .settingsAnchor(SettingsAnchor.appearance("previewOnly"))
+                Toggle(isOn: $prefs.warmPreviews) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(WarmPreviewsText.title)
+                        Text(WarmPreviewsText.caption).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .settingsAnchor(SettingsAnchor.appearance("warmPreviews"))
             } header: {
                 Text(L.t("Ayrıntılar", "Details"))
             }

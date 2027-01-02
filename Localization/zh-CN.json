@@ -312,12 +312,20 @@
   "Off": "关闭",
   "Find browser tabs in search": "在搜索中查找浏览器标签页",
   "Browser tab": "浏览器标签页",
-  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Safari、Chrome、Edge、Brave 和 Vivaldi 的后台标签页会出现在搜索结果中；选择后，该标签页会被带到最前面。只读取标签页的标题和地址，且仅在这台 Mac 上。macOS 会为每个浏览器询问一次。",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "未获准访问 %1$@。请在“系统设置”→“隐私与安全性”→“自动化”中 Riffle 下方开启。",
   "Open Automation Settings": "打开“自动化”设置",
   "Browser tab: press ↩ to bring it forward": "浏览器标签页：按 ↩ 将其带到最前面",
   "Only the preview, no panel": "仅预览，不显示面板",
   "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "切换时只在原位显示所选窗口，名称显示在屏幕底部。搜索时仍会打开面板。",
   "Still open": "仍未关闭",
-  "Still open: it may be asking you something": "仍处于打开状态：可能正在等待你的回应"
+  "Still open: it may be asking you something": "仍处于打开状态：可能正在等待你的回应",
+  "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.": "没有图标时，从“应用程序”或“聚焦”再次打开 Riffle 即可回到设置。",
+  "List width": "列表宽度",
+  "Standard": "标准",
+  "Wide": "宽",
+  "Extra wide": "特宽",
+  "Keep previews ready in the background": "在后台准备好预览",
+  "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.": "离开窗口时拍摄新的画面，这样切换器一打开就能看到预览。关闭后，只在切换器打开时拍摄画面，更省电。",
+  "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "Safari、Chrome、Edge、Brave、Vivaldi 和其他支持此功能的 Chromium 浏览器的后台标签页会出现在搜索结果中；选择后，该标签页会被带到最前面。只读取标签页的标题和地址，且仅在这台 Mac 上。macOS 会为每个浏览器询问一次。",
+  "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.": "对于你在此允许的任何 App，macOS 都会警告无法保护你的数据不受其影响，并列出这类 App 可能做到的一切。Riffle 将此权限用于捕捉你的快捷键、列出窗口、操作你选择的窗口，以及显示程序坞的标记。窗口中的内容绝不会离开这台 Mac。"
 }

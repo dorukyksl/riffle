@@ -6,8 +6,9 @@ import Foundation
 /// and turns the result into `SwitcherItem`s.
 ///
 /// In order: exceptions, full-screen windows, whose windows and where leave rows out; minimized windows and windows of
-/// hidden apps stay, go to the end or go; "one window per app" keeps each app's most recently used one; the rest is
-/// sorted. Apps without windows join last (whose, not where: they aren't anywhere), among the others or at the very end.
+/// hidden apps stay, go to the end or go; a dialog that holds up its app joins the window it belongs to; "one window per
+/// app" keeps each app's most recently used one; the rest is sorted. Apps without windows join last (whose, not where:
+/// they aren't anywhere), among the others or at the very end.
 enum WindowFilter {
     struct Window: Equatable {
         var wid: CGWindowID
@@ -15,6 +16,8 @@ enum WindowFilter {
         var title = ""
         var isMinimized = false
         var isFullscreen = false
+        /// A dialog that holds up its app until it's answered.
+        var isModal = false
         /// Global coordinates, top-left origin.
         var frame = CGRect.zero
         /// The Spaces it's on as best known (a minimized window keeps the one it was last seen on); empty when unknown.
@@ -79,7 +82,7 @@ enum WindowFilter {
             return found
         }
 
-        var rows = [Row]()
+        var listed = [(window: Window, app: App, placement: ShowOption)]()
         for window in windows {
             guard let app = appsByPID[window.pid], includes(app.pid, profile.apps, context.anchor),
                   isInPlace(window, profile.place, context), profile.showFullscreen || !window.isFullscreen,
@@ -88,8 +91,15 @@ enum WindowFilter {
             if window.isMinimized { placement = placement.combined(with: profile.minimized) }
             if app.isHidden { placement = placement.combined(with: profile.hiddenApps) }
             guard placement != .hide else { continue }
-            rows.append(Row(kind: .window(window.wid), app: app, title: window.title, group: placement == .showAtEnd ? 1 : 0,
-                            stamp: window.focusStamp, desktop: desktopNumber(window, context), id: UInt64(window.wid)))
+            listed.append((window, app, placement))
+        }
+        // Only among the windows that are listed: a dialog whose app has no other row keeps its own.
+        let standing = Dictionary(withoutHosted(listed.map(\.window)).map { ($0.wid, $0.focusStamp) }, uniquingKeysWith: max)
+        var rows = listed.compactMap { window, app, placement in
+            standing[window.wid].map { stamp in
+                Row(kind: .window(window.wid), app: app, title: window.title, group: placement == .showAtEnd ? 1 : 0,
+                    stamp: stamp, desktop: desktopNumber(window, context), id: UInt64(window.wid))
+            }
         }
 
         if profile.onePerApp {
@@ -113,6 +123,40 @@ enum WindowFilter {
 
         rows.sort { precedes($0, $1, by: profile.order, ignoringGroups: false) }
         return rows.map(\.kind)
+    }
+
+    /// The window that stands for each dialog that holds up its app. Picking that window brings the dialog with it: its app
+    /// keeps it on top. It's the app's most recently used window on the same desktop that isn't minimized, and when there is
+    /// none, the newest of several such dialogs. A dialog that's all its app has there stands for itself: nothing else
+    /// leads to it.
+    static func hosts(among windows: [Window]) -> [CGWindowID: CGWindowID] {
+        var hosts = [CGWindowID: CGWindowID]()
+        for dialog in windows where dialog.isModal {
+            let around = windows.filter { other in
+                other.pid == dialog.pid && !other.isMinimized
+                    && (other.spaceIDs.isEmpty || dialog.spaceIDs.isEmpty || !Set(other.spaceIDs).isDisjoint(with: dialog.spaceIDs))
+            }
+            let plain = around.filter { !$0.isModal }
+            let host = (plain.isEmpty ? around : plain).max { ($0.focusStamp, $0.wid) < ($1.focusStamp, $1.wid) }
+            if let host, host.wid != dialog.wid { hosts[dialog.wid] = host.wid }
+        }
+        return hosts
+    }
+
+    /// The windows without the dialogs another one stands for. That one counts as used when its dialog was.
+    static func withoutHosted(_ windows: [Window]) -> [Window] {
+        guard windows.contains(where: \.isModal) else { return windows }
+        let hosts = hosts(among: windows)
+        var stamps = [CGWindowID: UInt64]()
+        for window in windows {
+            let standing = hosts[window.wid] ?? window.wid
+            stamps[standing] = max(stamps[standing] ?? 0, window.focusStamp)
+        }
+        return windows.filter { hosts[$0.wid] == nil }.map { window in
+            var window = window
+            window.focusStamp = stamps[window.wid] ?? window.focusStamp
+            return window
+        }
     }
 
     private static func includes(_ pid: pid_t, _ scope: AppScope, _ anchor: Anchor) -> Bool {

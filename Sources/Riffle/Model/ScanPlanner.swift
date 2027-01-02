@@ -106,6 +106,8 @@ enum WindowServerReconcile {
         let wid: CGWindowID
         let pid: pid_t
         let isMinimized: Bool
+        /// Whether it was on screen when it was last looked at.
+        var wasOnScreen = true
     }
 
     struct Input {
@@ -127,6 +129,7 @@ enum WindowServerReconcile {
         var backgroundTabs = Set<CGWindowID>()
         /// The Spaces of tracked windows that are on one (unlisted ones keep what they had: minimized windows can drop off).
         var spaces = [CGWindowID: [CGSSpaceID]]()
+        /// Apps to read again: they own windows the model doesn't know, or one that may have closed.
         var appsWithUnknownWindows = Set<pid_t>()
         var untrackedOwners = Set<pid_t>()
     }
@@ -151,6 +154,15 @@ enum WindowServerReconcile {
         }
         guard layoutKnown else { return outcome }
         outcome.backgroundTabs = TabGroups.backgroundTabs(surfaces, hiddenPIDs: input.hiddenPIDs)
+        // Gone from the screen while its desktop shows, for no reason we know: most likely closed, and kept by its app to
+        // show again (macOS doesn't always tell). A scan of the app settles it, once: what it still finds then is a window.
+        for window in input.tracked where window.wasOnScreen && !window.isMinimized && !input.hiddenPIDs.contains(window.pid)
+            && !outcome.backgroundTabs.contains(window.wid) && input.descriptions[window.wid]?.isOnScreen == false {
+            let spaces = input.topology.windowSpaces[window.wid] ?? []
+            if spaces.isEmpty || spaces.contains(where: input.topology.visibleSpaceIDs.contains) {
+                outcome.appsWithUnknownWindows.insert(window.pid)
+            }
+        }
         let tracked = Set(input.tracked.map(\.wid))
         // Candidates come from the Space lists only: surfaces on no Space and off screen (background tabs, parked
         // helpers) can never be listed by AX, and asking would never end.

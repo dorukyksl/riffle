@@ -241,6 +241,26 @@ final class WindowServerReconcileTests: XCTestCase {
         XCTAssertEqual(outcome.vanished, [99])
     }
 
+    /// Apps keep some windows they closed, to show them again: the surface stays, off screen, and macOS doesn't always tell.
+    func testAnAppWhoseWindowLeftTheScreenIsReadAgain() {
+        func apps(_ windowSpaces: [CGWindowID: [CGSSpaceID]], onScreen: Bool = false, minimized: Bool = false, wasOnScreen: Bool = true,
+                  hidden: Set<pid_t> = []) -> Set<pid_t> {
+            let closed = describe(11, pid: 5, frame: CGRect(x: 600, y: 400, width: 400, height: 300), onScreen: onScreen)
+            let window = WindowServerReconcile.Tracked(wid: 11, pid: 5, isMinimized: minimized, wasOnScreen: wasOnScreen)
+            let outcome = WindowServerReconcile.evaluate(input(topology(windowSpaces), [describe(10, pid: 5), closed], tracked: [tracked(10), window],
+                                                               hidden: hidden))
+            XCTAssertTrue(outcome.vanished.isEmpty, "only the app can say that it's gone")
+            return outcome.appsWithUnknownWindows
+        }
+        XCTAssertEqual(apps([10: [1]]), [5], "on no desktop")
+        XCTAssertEqual(apps([10: [1], 11: [1]]), [5], "on the desktop that shows")
+        XCTAssertEqual(apps([10: [1], 11: [1]], onScreen: true), [])
+        XCTAssertEqual(apps([10: [1], 11: [2]]), [], "on another desktop it isn't on screen")
+        XCTAssertEqual(apps([10: [1]], minimized: true), [])
+        XCTAssertEqual(apps([10: [1]], hidden: [5]), [])
+        XCTAssertEqual(apps([10: [1]], wasOnScreen: false), [], "a scan found it there all the same: not again and again")
+    }
+
     func testWithoutTheSpaceLayoutOnlyClosedWindowsGo() {
         // SkyLight gave nothing: every window would look like it's on no Space. A background tab, a Space change or an
         // unknown window can't be told then; a closed window still can.
@@ -416,7 +436,7 @@ final class PhantomWindowTests: XCTestCase {
         XCTAssertTrue(WindowEligibility.admit(snapshot(), description(CGRect(x: -700, y: 40, width: 800, height: 600)), displays: displays))
         XCTAssertTrue(WindowEligibility.admit(snapshot(), description(CGRect(x: 2000, y: -150, width: 800, height: 600)), displays: displays))
         XCTAssertTrue(WindowEligibility.admit(snapshot(), description(CGRect(x: 40, y: 40, width: 240, height: 36)), displays: displays))
-        XCTAssertTrue(WindowEligibility.admit(snapshot(subrole: kAXDialogSubrole, title: "Save"), description(), displays: displays))
+        XCTAssertTrue(WindowEligibility.admit(snapshot(subrole: kAXDialogSubrole, title: "Save"), description(), displays: displays) { _ in false })
     }
 
     func testMinimizedAndFullScreenWindowsAreNeverPhantoms() {

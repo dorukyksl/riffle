@@ -5,12 +5,12 @@ enum SettingsKey: String, CaseIterable, CodingKey {
     case profiles, style, size, theme, glass, screen, language, showDelayMs, showBadges, showSpaceNumbers
     case previewSelectedWindow, titleContent, titleTruncation, pointerFollowsSwitch, pointerOnlyAcrossDisplays, panelAnimations
     case mouseHoverSelects, hapticFeedback, showMenuBarIcon, appExceptions, panelKeys, appShortcuts, swipeFingers
-    case searchBrowserTabs, previewOnly
+    case searchBrowserTabs, previewOnly, warmPreviews, listWidth
 
     /// Settings added after files were first exported: a file from before has none of them, and they keep their
     /// defaults rather than making the file incomplete.
     static let addedLater: Set<SettingsKey> = [.pointerOnlyAcrossDisplays, .appShortcuts, .swipeFingers, .searchBrowserTabs,
-                                                       .previewOnly]
+                                                       .previewOnly, .warmPreviews, .listWidth]
 }
 
 /// Every setting a person chooses, all at once: what export, import and "reset all" deal in. Window positions, one-time
@@ -42,6 +42,9 @@ struct SettingsSnapshot: Equatable {
     var swipeFingers: SwipeFingers = .off
     var searchBrowserTabs = false
     var previewOnly = false
+    /// Pictures of windows are taken while the switcher is closed too, so they're there when it opens.
+    var warmPreviews = true
+    var listWidth: ListWidth = .regular
 
     /// A new setup's settings. Its language is the Mac's own; its shortcuts follow the Mac's Modifier Keys settings.
     static func defaults(language: AppLanguage = .system, profiles: [ShortcutProfile] = ShortcutProfile.defaults) -> SettingsSnapshot {
@@ -84,6 +87,8 @@ struct SettingsSnapshot: Equatable {
         case .swipeFingers: return decode(\.swipeFingers)
         case .searchBrowserTabs: return decode(\.searchBrowserTabs)
         case .previewOnly: return decode(\.previewOnly)
+        case .warmPreviews: return decode(\.warmPreviews)
+        case .listWidth: return decode(\.listWidth)
         case .style: return decode(\.style)
         case .size: return decode(\.size)
         case .theme: return decode(\.theme)
@@ -140,6 +145,8 @@ struct SettingsSnapshot: Equatable {
         case .swipeFingers: return encode(swipeFingers)
         case .searchBrowserTabs: return encode(searchBrowserTabs)
         case .previewOnly: return encode(previewOnly)
+        case .warmPreviews: return encode(warmPreviews)
+        case .listWidth: return encode(listWidth)
         }
     }
 
@@ -197,5 +204,7 @@ extension SettingsSnapshot: Encodable {
         try container.encode(swipeFingers, forKey: .swipeFingers)
         try container.encode(searchBrowserTabs, forKey: .searchBrowserTabs)
         try container.encode(previewOnly, forKey: .previewOnly)
+        try container.encode(warmPreviews, forKey: .warmPreviews)
+        try container.encode(listWidth, forKey: .listWidth)
     }
 }

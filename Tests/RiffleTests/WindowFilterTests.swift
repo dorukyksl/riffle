@@ -227,6 +227,46 @@ final class WindowFilterTests: XCTestCase {
 
     // MARK: - Apps without windows
 
+    // MARK: - Dialogs that hold up their app
+
+    private let word = App(pid: 7, bundleID: "com.microsoft.Word", name: "Word", activationStamp: 70)
+    private let dialog = Window(wid: 73, pid: 7, title: "Grant File Access", isModal: true, spaceIDs: [1], focusStamp: 70)
+
+    func testADialogThatHoldsUpItsAppIsNoCardOfItsOwn() {
+        let documents = [Window(wid: 71, pid: 7, title: "Report", spaceIDs: [1], focusStamp: 5),
+                         Window(wid: 72, pid: 7, title: "Letter", spaceIDs: [1], focusStamp: 8)]
+        XCTAssertEqual(rows(profile(), windows: windows + documents + [dialog], apps: apps + [word]),
+                       ["w72", "w11", "w21", "w31", "w41", "w12", "w71"],
+                       "the window used last stands for it, and counts as used when the dialog was")
+        XCTAssertEqual(rows(profile { $0.onePerApp = true }, windows: documents + [dialog], apps: [word]), ["w72"])
+    }
+
+    func testADialogThatIsAllItsAppHasKeepsACard() {
+        XCTAssertEqual(rows(profile(), windows: [dialog], apps: [word]), ["w73"])
+        let (elsewhere, minimized) = (Window(wid: 71, pid: 7, spaceIDs: [2], focusStamp: 90), Window(wid: 72, pid: 7, isMinimized: true, spaceIDs: [1], focusStamp: 90))
+        XCTAssertEqual(rows(profile(), windows: [elsewhere, dialog], apps: [word]), ["w71", "w73"], "the other one is on another desktop")
+        XCTAssertEqual(rows(profile(), windows: [minimized, dialog], apps: [word]), ["w72", "w73"])
+        XCTAssertEqual(rows(profile { $0.minimized = .hide }, windows: [minimized, dialog], apps: [word]), ["w73"])
+        XCTAssertEqual(rows(profile(), windows: [Window(wid: 11, pid: 1, focusStamp: 90), dialog], apps: [apps[0], word]), ["w11", "w73"],
+                       "another app's window never stands for it")
+    }
+
+    func testOnlyTheNewestOfSeveralSuchDialogsGetsACard() {
+        let second = Window(wid: 74, pid: 7, title: "Open", isModal: true, focusStamp: 80)
+        XCTAssertEqual(rows(profile(), windows: [dialog, second], apps: [word]), ["w74"])
+    }
+
+    func testAnAppShowingOnlySuchADialogIsNotAnAppWithoutWindows() {
+        XCTAssertEqual(rows(profile { $0.windowlessApps = .show }, windows: [dialog], apps: [word]), ["w73"])
+    }
+
+    func testWindowsWithoutSuchADialogStayAsTheyAre() {
+        XCTAssertEqual(WindowFilter.withoutHosted(windows), windows)
+        XCTAssertEqual(WindowFilter.hosts(among: windows), [:])
+    }
+
+    // MARK: - Apps without windows
+
     func testAppsWithoutWindowsInTheirPlace() {
         XCTAssertEqual(rows(profile { $0.windowlessApps = .show }), ["a5", "w11", "w21", "w31", "w41", "w12", "a6"])
         XCTAssertEqual(rows(profile { $0.windowlessApps = .show; $0.order = .alphabetical }),

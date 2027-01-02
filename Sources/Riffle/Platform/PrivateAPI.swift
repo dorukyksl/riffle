@@ -41,6 +41,10 @@ enum PrivateAPI {
     private typealias PostEventRecordToFn = @convention(c) (
         UnsafeMutablePointer<ProcessSerialNumber>, UnsafeMutablePointer<UInt8>
     ) -> CGError
+    private typealias WindowQueryFn = @convention(c) (CGSConnectionID, CFArray, UInt32) -> Unmanaged<CFTypeRef>?
+    private typealias WindowQueryCopyFn = @convention(c) (CFTypeRef) -> Unmanaged<CFTypeRef>?
+    private typealias WindowIteratorAdvanceFn = @convention(c) (CFTypeRef) -> Bool
+    private typealias WindowIteratorParentFn = @convention(c) (CFTypeRef) -> CGWindowID
     private typealias SpaceSetFrontPSNFn = @convention(c) (CGSConnectionID, CGSSpaceID, ProcessSerialNumber) -> CGError
     private typealias SetSymbolicHotKeyEnabledFn = @convention(c) (Int32, Bool) -> CGError
     private typealias IsSymbolicHotKeyEnabledFn = @convention(c) (Int32) -> Bool
@@ -57,6 +61,10 @@ enum PrivateAPI {
     private static let setFrontProcessWithOptions = resolve("_SLPSSetFrontProcessWithOptions", SetFrontProcessWithOptionsFn.self)
     private static let postEventRecordTo = resolve("SLPSPostEventRecordTo", PostEventRecordToFn.self)
     private static let spaceSetFrontPSN = resolve("SLSSpaceSetFrontPSN", SpaceSetFrontPSNFn.self)
+    private static let windowQuery = resolve("SLSWindowQueryWindows", WindowQueryFn.self)
+    private static let windowQueryCopy = resolve("SLSWindowQueryResultCopyWindows", WindowQueryCopyFn.self)
+    private static let windowIteratorAdvance = resolve("SLSWindowIteratorAdvance", WindowIteratorAdvanceFn.self)
+    private static let windowIteratorParent = resolve("SLSWindowIteratorGetParentID", WindowIteratorParentFn.self)
     private static let setSymbolicHotKeyEnabled = resolve("CGSSetSymbolicHotKeyEnabled", SetSymbolicHotKeyEnabledFn.self)
     private static let isSymbolicHotKeyEnabled = resolve("CGSIsSymbolicHotKeyEnabled", IsSymbolicHotKeyEnabledFn.self)
     private static let axGetWindow = resolve("_AXUIElementGetWindow", AXGetWindowFn.self)
@@ -92,6 +100,15 @@ enum PrivateAPI {
         let ids = [NSNumber(value: wid)] as CFArray
         let result = fn(connection, 7 /* all Spaces */, ids)?.takeRetainedValue() as? [NSNumber]
         return result?.map { $0.uint64Value } ?? []
+    }
+
+    /// Whether a window is attached to another one and moves with it, as a browser's find bar is. False when that can't
+    /// be told.
+    static func isAttached(_ wid: CGWindowID) -> Bool {
+        guard let windowQuery, let windowQueryCopy, let windowIteratorAdvance, let windowIteratorParent,
+              let query = windowQuery(connection, [NSNumber(value: wid)] as CFArray, 1)?.takeRetainedValue(),
+              let windows = windowQueryCopy(query)?.takeRetainedValue(), windowIteratorAdvance(windows) else { return false }
+        return windowIteratorParent(windows) != 0
     }
 
     /// UUID of the display whose menu bar is active (the one the user is working on).

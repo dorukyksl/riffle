@@ -12,6 +12,13 @@ struct CGWindowDescription {
 }
 
 enum WindowServerInfo {
+    /// The app's windows on screen now, of every kind.
+    static func onScreen(of pid: pid_t) -> [CGWindowID] {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+        return list.filter { ($0[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == pid }
+            .compactMap { ($0[kCGWindowNumber as String] as? NSNumber)?.uint32Value }
+    }
+
     static func describe(_ wids: [CGWindowID]) -> [CGWindowID: CGWindowDescription] {
         guard !wids.isEmpty else { return [:] }
         let pointers = wids.map { UnsafeRawPointer(bitPattern: UInt($0)) }
@@ -60,6 +67,7 @@ enum WindowEligibility {
     /// Narrower or shorter than this, a surface is a helper (the 0×0 and 1×1 windows some frameworks keep around): a
     /// titled window can't get this small.
     static let phantomEdge: CGFloat = 20
+    static let modalLevel = Int(CGWindowLevelForKey(.modalPanelWindow))
     /// Below this the WindowServer draws nothing anyone could see.
     static let minimumAlpha: Double = 0.05
 
@@ -67,19 +75,25 @@ enum WindowEligibility {
         admit(snapshot, description, displays: DisplayBounds.online())
     }
 
-    static func admit(_ snapshot: AXWindowSnapshot, _ description: CGWindowDescription?, displays: [CGRect]) -> Bool {
+    /// `isAttached`: whether the WindowServer has a window attached to another one; only asked about windows of no known kind.
+    static func admit(_ snapshot: AXWindowSnapshot, _ description: CGWindowDescription?, displays: [CGRect],
+                      isAttached: (CGWindowID) -> Bool = PrivateAPI.isAttached) -> Bool {
         // Unknown to the WindowServer: already closed, or not a real surface.
         guard let description else { return false }
         let subrole = snapshot.subrole
         if subrole == "AXFloatingWindow" || subrole == "AXSystemDialog" || subrole == "AXSystemFloatingWindow" { return false }
-        // Above the normal level only the app's main window or a fullscreen window counts.
-        guard description.layer == 0 || snapshot.isFullscreen || snapshot.isMain else { return false }
+        // Above the normal level only the app's main window, a fullscreen window or a dialog that holds up its app counts
+        // (that one is on the level macOS has for it while its app is in front, and on the normal one otherwise).
+        guard description.layer == 0 || snapshot.isFullscreen || snapshot.isMain
+            || (snapshot.isModal && description.layer == modalLevel) else { return false }
         if isPhantom(snapshot, description, displays: displays) { return false }
         let isSubstantial = description.bounds.width >= minimumSize.width && description.bounds.height >= minimumSize.height
         if snapshot.role == kAXWindowRole && snapshot.isMain { return true }
         if subrole == kAXStandardWindowSubrole { return true }
         if subrole == kAXDialogSubrole { return !snapshot.title.isEmpty }
-        if snapshot.role == kAXWindowRole && !snapshot.title.isEmpty && isSubstantial { return true }
+        // No kind given: a game, or a part of another window. Chrome's find bar is a titled window of its own, attached to
+        // the browser window; whoever wants it goes to that window.
+        if snapshot.role == kAXWindowRole && !snapshot.title.isEmpty && isSubstantial { return !isAttached(snapshot.wid) }
         return false
     }
 

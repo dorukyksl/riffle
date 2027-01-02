@@ -211,6 +211,14 @@ struct SettingsRootView: View {
 
 // MARK: - General
 
+enum MenuBarText {
+    /// How to get back to Settings once the icon is gone.
+    static var wayBack: String {
+        L.t("Simge yokken Ayarlar'a dönmek için Riffle'ı Uygulamalar'dan ya da Spotlight'tan yeniden aç.",
+            "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.")
+    }
+}
+
 private struct GeneralSettings: View {
     @ObservedObject private var prefs = Prefs.shared
     @State private var launchAtLogin = LoginItem.isEnabled
@@ -224,8 +232,14 @@ private struct GeneralSettings: View {
                     get: { launchAtLogin },
                     set: { LoginItem.set($0); launchAtLogin = LoginItem.isEnabled }))
                     .settingsAnchor(SettingsAnchor.launchAtLogin)
-                Toggle(L.t("Menü çubuğunda göster", "Show in menu bar"), isOn: $prefs.showMenuBarIcon)
-                    .settingsAnchor(SettingsAnchor.menuBar)
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle(L.t("Menü çubuğunda göster", "Show in menu bar"), isOn: $prefs.showMenuBarIcon)
+                    if !prefs.showMenuBarIcon {
+                        Text(MenuBarText.wayBack).font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .settingsAnchor(SettingsAnchor.menuBar)
                 Picker(L.t("Dil", "Language"), selection: $prefs.language) {
                     ForEach(AppLanguage.pickerOrder) { language in
                         Text(language.nativeName).tag(language)

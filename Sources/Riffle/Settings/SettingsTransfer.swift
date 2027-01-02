@@ -223,6 +223,8 @@ enum SettingsTransfer {
         case "swipeFingers": return SwipeText.title
         case "searchBrowserTabs": return BrowserTabText.title
         case "previewOnly": return PreviewOnlyText.title
+        case "warmPreviews": return WarmPreviewsText.title
+        case "listWidth": return ListWidthText.title
         case "shortcutsPaused": return L.t("Kısayolları Duraklat", "Pause Shortcuts")
         default: return key
         }

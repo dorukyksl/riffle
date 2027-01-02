@@ -30,6 +30,19 @@ extension AXUIElement {
 
     var windowID: CGWindowID? { PrivateAPI.windowID(of: self) }
 
+    /// Whether anything of these roles is inside it. Looks at a dialog's worth of elements, not at a whole document.
+    func contains(roles: Set<String>, limit: Int = 300) -> Bool {
+        var queue = elements(kAXChildrenAttribute)
+        var seen = 0
+        while !queue.isEmpty, seen < limit {
+            let element = queue.removeFirst()
+            seen += 1
+            if let role = element.string(kAXRoleAttribute), roles.contains(role) { return true }
+            queue += element.elements(kAXChildrenAttribute)
+        }
+        return false
+    }
+
     func setMessagingTimeout(_ seconds: Float) {
         AXUIElementSetMessagingTimeout(self, seconds)
     }
@@ -82,12 +95,16 @@ struct AXWindowSnapshot {
     let isFullscreen: Bool
     let isMain: Bool
     let frame: CGRect?
+    /// A dialog that holds up its whole app until it's answered, as Word's Grant File Access does. Only what calls itself a
+    /// dialog counts: an app's other windows never do, whatever else they say.
+    var isModal: Bool { saysModal && subrole == kAXDialogSubrole }
+    var saysModal = false
 }
 
 enum AXReader {
     private static let windowAttributes: [String] = [
         kAXRoleAttribute, kAXSubroleAttribute, kAXTitleAttribute, kAXMinimizedAttribute,
-        kAXFullScreenAttribute, kAXMainAttribute, kAXPositionAttribute, kAXSizeAttribute,
+        kAXFullScreenAttribute, kAXMainAttribute, kAXPositionAttribute, kAXSizeAttribute, kAXModalAttribute,
     ]
 
     enum Read {
@@ -144,7 +161,8 @@ enum AXReader {
             isMinimized: bool(kAXMinimizedAttribute),
             isFullscreen: bool(kAXFullScreenAttribute),
             isMain: bool(kAXMainAttribute),
-            frame: frame
+            frame: frame,
+            saysModal: bool(kAXModalAttribute)
         ))
     }
 

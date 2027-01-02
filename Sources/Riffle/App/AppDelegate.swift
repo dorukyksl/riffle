@@ -30,6 +30,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
                          arguments: Array(CommandLine.arguments.dropFirst(index + 3)))
             return
         }
+        if let index = CommandLine.arguments.firstIndex(of: "--diag-dialog") {
+            DialogTest.run(outputDirectory: CommandLine.arguments[safe: index + 1] ?? NSTemporaryDirectory() + "riffle-dialog",
+                           app: CommandLine.arguments[safe: index + 2] ?? "com.apple.calculator",
+                           arguments: Array(CommandLine.arguments.dropFirst(index + 3)))
+            return
+        }
         if let index = CommandLine.arguments.firstIndex(of: "--diag-languages") {
             let rest = Array(CommandLine.arguments.dropFirst(index + 1))
             LanguageAudit.run(outputDirectory: rest.first ?? NSTemporaryDirectory() + "riffle-languages", codes: Array(rest.dropFirst()))
@@ -171,24 +177,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         guard !store.isStarted else { return store.reattachObservers() }
         store.onWindowRemoved = { ThumbnailService.shared.evict($0) }
         ThumbnailService.shared.isTracked = { wid in WindowStore.shared.windows[wid] != nil || WindowStore.shared.ownWindow(wid) != nil }
+        ThumbnailService.shared.isHiddenWindow = { wid in WindowStore.shared.windows[wid]?.app?.isHidden == true }
+        ThumbnailService.shared.watchMemory()
         // A new window isn't in ScreenCaptureKit's list yet: look again on its first capture.
         store.onWindowAdded = { _ in ThumbnailService.shared.invalidateShareableContent() }
         store.onWindowLostFocus = { wid in
             // The window you just left is the one most likely to have changed: refresh its thumbnail quietly.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                 // Not for windows that just went off screen (minimized, app hidden): their last picture is the good one.
-                guard let window = WindowStore.shared.windows[wid], !SwitcherController.shared.isActive, !window.isMinimized,
-                      window.app?.isHidden != true else { return }
+                guard AppDelegate.keepsPreviewsReady, let window = WindowStore.shared.windows[wid], !SwitcherController.shared.isActive,
+                      !window.isMinimized, window.app?.isHidden != true else { return }
                 ThumbnailService.shared.refresh([.init(wid: wid, frame: window.frame, isMinimized: false)], freshness: 1.5, priority: .background)
             }
         }
         store.start {
             Log.info("first scan: \(store.windows.count) windows in \(String(format: "%.0f", store.lastScanDuration * 1000)) ms")
+            guard AppDelegate.keepsPreviewsReady else { return }
             // Warm the thumbnail cache so the very first summon already shows real previews.
             let requests = store.windows.values.sorted { $0.focusStamp > $1.focusStamp }
                 .map { ThumbnailService.Request(wid: $0.wid, frame: $0.frame, isMinimized: $0.isMinimized, isHidden: $0.app?.isHidden ?? false) }
             ThumbnailService.shared.refresh(requests, freshness: 0, priority: .background)
         }
+    }
+
+    /// Whether pictures are taken while the switcher is closed: the setting is on, and some layout in use shows them.
+    private static var keepsPreviewsReady: Bool {
+        let prefs = Prefs.shared
+        return prefs.warmPreviews && PreviewScope.isWarmingUseful(style: prefs.style, shortcutStyles: prefs.profiles.filter(\.isEnabled).map(\.style),
+                                                                  previewsInPlace: prefs.previewSelectedWindow)
     }
 
     /// Accessibility was taken away: no switcher (a summon shows the welcome window instead), no event tap, and ⌘⇥ back to
@@ -206,7 +222,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     /// taken before go too, so no picture outlives the permission. Cards show app icons instead.
     private func stopPreviews() {
         let store = WindowStore.shared
-        for wid in Array(store.windows.keys) + store.ownWindows.compactMap(\.cgWindowID) { ThumbnailService.shared.evict(wid) }
+        let wids = Set(Array(store.windows.keys) + store.ownWindows.compactMap(\.cgWindowID))
+        wids.forEach(ThumbnailService.shared.evict)
+        ThumbnailService.shared.onReleased(wids)
     }
 
     private func permissionsChanged(_ effects: [PermissionTracker.Effect]) {

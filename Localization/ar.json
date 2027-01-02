@@ -312,12 +312,20 @@
   "Off": "إيقاف",
   "Find browser tabs in search": "العثور على علامات تبويب المتصفح في البحث",
   "Browser tab": "علامة تبويب في المتصفح",
-  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "تظهر علامات التبويب الخلفية في Safari وChrome وEdge وBrave وVivaldi في البحث، واختيار إحداها يُحضرها إلى المقدمة. تُقرأ عناوين علامات التبويب وروابطها فقط، على هذا الـ Mac. يطلب macOS الإذن مرة واحدة لكل متصفح.",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "غير مسموح لـ %1$@. فعّله تحت Riffle في إعدادات النظام ← الخصوصية والأمن ← الأتمتة.",
   "Open Automation Settings": "فتح إعدادات الأتمتة",
   "Browser tab: press ↩ to bring it forward": "علامة تبويب في المتصفح: اضغط ↩ لإحضارها إلى المقدمة",
   "Only the preview, no panel": "المعاينة فقط، بدون اللوحة",
   "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "أثناء التنقل تظهر النافذة المحددة فقط في مكانها، واسمها أسفل الشاشة. البحث لا يزال يفتح اللوحة.",
   "Still open": "لا يزال مفتوحًا",
-  "Still open: it may be asking you something": "لا يزال مفتوحًا: قد يكون بانتظار إجابتك"
+  "Still open: it may be asking you something": "لا يزال مفتوحًا: قد يكون بانتظار إجابتك",
+  "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.": "من دون الأيقونة، افتح Riffle مجددًا من التطبيقات أو Spotlight للعودة إلى الإعدادات.",
+  "List width": "عرض القائمة",
+  "Standard": "قياسي",
+  "Wide": "عريض",
+  "Extra wide": "عريض جدًا",
+  "Keep previews ready in the background": "إبقاء المعاينات جاهزة في الخلفية",
+  "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.": "يلتقط صورة جديدة للنافذة عند مغادرتها، فتكون المعاينات جاهزة لحظة فتح المبدّل. عند إيقافه، لا تُلتقط الصور إلا والمبدّل مفتوح، ما يستهلك طاقة أقل من البطارية.",
+  "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "تظهر علامات التبويب الخلفية في Safari وChrome وEdge وBrave وVivaldi ومتصفحات Chromium الأخرى التي تسمح بذلك في البحث، واختيار إحداها يُحضرها إلى المقدمة. تُقرأ عناوين علامات التبويب وروابطها فقط، على هذا الـ Mac. يطلب macOS الإذن مرة واحدة لكل متصفح.",
+  "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.": "ينبّهك macOS إلى أنه لا يستطيع حماية بياناتك من أي تطبيق تسمح له هنا، أيًا كان، ويسرد كل ما يمكن لمثل هذا التطبيق فعله. يستخدم Riffle هذا الإذن لالتقاط اختصارك وسرد نوافذك والتصرف في النوافذ التي تختارها وإظهار شارات شريط الأيقونات. ولا يغادر محتوى نوافذك هذا الـ Mac أبدًا."
 }

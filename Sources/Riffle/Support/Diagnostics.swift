@@ -71,7 +71,22 @@ enum Diagnostics {
             ("switcher", { show(style: .deck) }),
             ("switcher stage", { SwitcherController.shared.cancel(); show(style: .stage) }),
             ("switcher list", { SwitcherController.shared.cancel(); show(style: .list) }),
-            ("switcher icons", { SwitcherController.shared.cancel(); show(style: .appIcons) }),
+            ("switcher list at its widest", {
+                let panelWidth = { NSApp.windows.filter { $0 is NSPanel && $0.isVisible }.map(\.frame.width).max() ?? 0 }
+                let usual = panelWidth()
+                SwitcherController.shared.cancel()
+                // Without the pictures kept ready, too.
+                (Prefs.shared.listWidth, Prefs.shared.warmPreviews) = (.extraWide, false)
+                show(style: .list)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                    report["listPanelWidths"] = ["standard": usual, "extraWide": panelWidth(), "screen": NSScreen.main?.frame.width ?? 0]
+                }
+            }),
+            ("switcher icons", {
+                SwitcherController.shared.cancel()
+                (Prefs.shared.listWidth, Prefs.shared.warmPreviews) = (.regular, true)
+                show(style: .appIcons)
+            }),
             ("switcher titles", { SwitcherController.shared.cancel(); show(style: .titles) }),
             ("search", {
                 SwitcherController.shared.cancel()

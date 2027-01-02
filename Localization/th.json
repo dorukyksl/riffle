@@ -312,12 +312,20 @@
   "Off": "ปิด",
   "Find browser tabs in search": "ค้นหาแท็บของเบราว์เซอร์ในการค้นหา",
   "Browser tab": "แท็บเบราว์เซอร์",
-  "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "แท็บเบื้องหลังของ Safari, Chrome, Edge, Brave และ Vivaldi จะแสดงในการค้นหา เมื่อเลือกแท็บใดก็จะนำแท็บนั้นมาด้านหน้า Riffle อ่านเฉพาะชื่อและที่อยู่ของแท็บบน Mac เครื่องนี้ macOS จะขออนุญาตหนึ่งครั้งต่อเบราว์เซอร์",
   "Not allowed for %1$@. Turn it on under Riffle in System Settings → Privacy & Security → Automation.": "ยังไม่ได้รับอนุญาตสำหรับ %1$@ เปิดได้ใต้ Riffle ในการตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย → การทำงานอัตโนมัติ",
   "Open Automation Settings": "เปิดการตั้งค่าการทำงานอัตโนมัติ",
   "Browser tab: press ↩ to bring it forward": "แท็บเบราว์เซอร์: กด ↩ เพื่อนำมาด้านหน้า",
   "Only the preview, no panel": "แสดงเฉพาะตัวอย่าง ไม่แสดงแผง",
   "While you cycle, only the selected window shows, in place, with its name at the bottom of the screen. Search still opens the panel.": "ระหว่างสลับ จะเห็นเฉพาะหน้าต่างที่เลือก ณ ตำแหน่งจริง พร้อมชื่อที่ด้านล่างของหน้าจอ การค้นหายังคงเปิดแผง",
   "Still open": "ยังเปิดอยู่",
-  "Still open: it may be asking you something": "ยังเปิดอยู่: อาจกำลังรอคำตอบจากคุณ"
+  "Still open: it may be asking you something": "ยังเปิดอยู่: อาจกำลังรอคำตอบจากคุณ",
+  "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.": "เมื่อไม่มีไอคอน ให้เปิด Riffle อีกครั้งจากแอปพลิเคชันหรือ Spotlight เพื่อกลับไปที่การตั้งค่า",
+  "List width": "ความกว้างของรายการ",
+  "Standard": "มาตรฐาน",
+  "Wide": "กว้าง",
+  "Extra wide": "กว้างมาก",
+  "Keep previews ready in the background": "เตรียมภาพตัวอย่างไว้ในเบื้องหลัง",
+  "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.": "ถ่ายภาพหน้าต่างใหม่เมื่อคุณออกจากหน้าต่างนั้น ภาพตัวอย่างจึงพร้อมทันทีที่ตัวสลับเปิด เมื่อปิดไว้ จะถ่ายภาพเฉพาะขณะที่ตัวสลับเปิดอยู่ ซึ่งใช้แบตเตอรี่น้อยกว่า",
+  "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.": "แท็บเบื้องหลังของ Safari, Chrome, Edge, Brave, Vivaldi และเบราว์เซอร์ Chromium อื่นๆ ที่อนุญาตจะแสดงในการค้นหา เมื่อเลือกแท็บใดก็จะนำแท็บนั้นมาด้านหน้า Riffle อ่านเฉพาะชื่อและที่อยู่ของแท็บบน Mac เครื่องนี้ macOS จะขออนุญาตหนึ่งครั้งต่อเบราว์เซอร์",
+  "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.": "macOS เตือนว่าไม่สามารถปกป้องข้อมูลของคุณจากแอปที่คุณอนุญาตที่นี่ได้ ไม่ว่าจะเป็นแอปใดก็ตาม และแสดงทุกสิ่งที่แอปแบบนั้นอาจทำได้ Riffle ใช้สิทธิ์นี้เพื่อตรวจจับปุ่มลัดของคุณ แสดงรายการหน้าต่าง จัดการหน้าต่างที่คุณเลือก และแสดงเครื่องหมายบน Dock สิ่งที่อยู่ในหน้าต่างของคุณจะไม่ออกจาก Mac เครื่องนี้"
 }

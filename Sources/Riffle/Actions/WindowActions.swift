@@ -82,14 +82,18 @@ enum WindowActions {
             }
             let app = AXUIElementCreateApplication(target.pid)
             app.setMessagingTimeout(0.25)
-            guard let focused = AXReader.focusedWindow(ofApp: app), let focusedWID = focused.windowID,
-                  focusedWID != target.wid else { return }
-            // That read can take a while on a busy app: a newer request may own the screen by now.
+            guard let focused = AXReader.focusedWindow(ofApp: app), let focusedWID = focused.windowID else { return }
+            // The window may have come with a dialog that holds up its app. It's on top, and has to be answered first: so the
+            // keyboard belongs to it, not to the window under it.
+            let top = app.elements(kAXWindowsAttribute).first.flatMap { AXReader.snapshot(of: $0) }
+            let wanted = top?.isModal == true ? top?.wid ?? target.wid : target.wid
+            guard focusedWID != wanted else { return }
+            // Those reads can take a while on a busy app: a newer request may own the screen by now.
             guard generations.isCurrent(token) else { return }
             if var psn = PrivateAPI.processSerialNumber(for: target.pid) {
-                PrivateAPI.makeKeyWindow(&psn, window: target.wid)
+                PrivateAPI.makeKeyWindow(&psn, window: wanted)
             }
-            raise(target)
+            if let top, top.wid == wanted { top.element.perform(kAXRaiseAction) } else { raise(target) }
         }
     }
 
@@ -122,7 +126,7 @@ enum WindowActions {
                 cancel: { window?.element(kAXCancelButtonAttribute).map { CloseAnswer.pressing($0.perform(kAXPressAction)) } == .pressed })
             guard answer != .pressed else { return }
             let name = Log.app(NSRunningApplication(processIdentifier: pid)?.bundleIdentifier, pid: pid)
-            Log.warn("close: \(name) #\(wid) \(answer == .noButton ? "has no close button" : "couldn't be closed (\(answer))")")
+            Log.warn("close: \(name) #\(wid) \(answer == .noButton ? "has no close button to press" : "couldn't be closed (\(answer))")")
             DispatchQueue.main.async { NSSound.beep() }
         }
         let lane = lanes.queue(for: pid)
@@ -142,7 +146,13 @@ enum WindowActions {
         let read = AXUIElementCopyAttributeValue(window, kAXCloseButtonAttribute as CFString, &raw)
         if let answer = CloseAnswer.reading(read) { return answer }
         guard let raw, CFGetTypeID(raw) == AXUIElementGetTypeID() else { return .noButton }
-        return .pressing((raw as! AXUIElement).perform(kAXPressAction))
+        let button = raw as! AXUIElement
+        // A dialog can have the button and not let anyone press it, as Word's do: pressing would do nothing and report success.
+        var enabled: CFTypeRef?
+        if AXUIElementCopyAttributeValue(button, kAXEnabledAttribute as CFString, &enabled) == .success, (enabled as? Bool) == false {
+            return .noButton
+        }
+        return .pressing(button.perform(kAXPressAction))
     }
 
     static func toggleMinimized(_ element: AXUIElement?, isMinimized: Bool, isFullscreen: Bool) {
@@ -172,6 +182,29 @@ enum WindowActions {
         }
         // True only means it was asked: `Departures` sees whether it went.
         if !running.terminate() { Log.warn("quit: \(Log.app(running.bundleIdentifier, pid: pid)) refused to terminate") }
+    }
+
+    /// Presses Cancel in the dialog that keeps an app from quitting, if that's what does (`HoldingDialog`). `done` runs on
+    /// main, a moment after the press so the app is done with the dialog.
+    static func cancelDialog(holding pid: pid_t, openBefore: Set<CGWindowID>, done: @escaping (Bool) -> Void) {
+        let lane = lanes.queue(for: pid)
+        lane.async {
+            let app = AXUIElementCreateApplication(pid)
+            app.setMessagingTimeout(0.5)
+            guard let front = AXReader.focusedWindow(ofApp: app), let snapshot = AXReader.snapshot(of: front) else {
+                return DispatchQueue.main.async { done(false) }
+            }
+            let cancel = front.element(kAXCancelButtonAttribute)
+            let dialog = HoldingDialog(wid: snapshot.wid, isModal: snapshot.isModal,
+                                       canCancel: cancel?.values([kAXEnabledAttribute])?[kAXEnabledAttribute] as? Bool == true,
+                                       showsProgress: front.contains(roles: [kAXProgressIndicatorRole, kAXBusyIndicatorRole]))
+            guard dialog.shouldCancel(openBefore: openBefore), let cancel,
+                  CloseAnswer.pressing(cancel.perform(kAXPressAction)) == .pressed else {
+                return DispatchQueue.main.async { done(false) }
+            }
+            Log.info("quit: \(Log.app(NSRunningApplication(processIdentifier: pid)?.bundleIdentifier, pid: pid)) was held up by a dialog (#\(dialog.wid)): cancelled it, asking again")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { done(true) }
+        }
     }
 
     static func toggleHidden(pid: pid_t) {

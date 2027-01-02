@@ -45,6 +45,7 @@ enum WindowAudit {
         var apps = [[String: Any]]()
         var problems = [String]()
         let ownPID = ProcessInfo.processInfo.processIdentifier
+        let cards = store.items(for: Prefs.shared.profiles[0], screen: NSScreen.main)
         for running in NSWorkspace.shared.runningApplications where running.processIdentifier != ownPID
             && (running.activationPolicy == .regular || store.apps[running.processIdentifier] != nil) {
             let pid = running.processIdentifier
@@ -79,12 +80,12 @@ enum WindowAudit {
                 if let snapshot = axByWID[wid] {
                     let description = WindowServerInfo.describe([wid])[wid]
                     row["ax"] = ["role": snapshot.role ?? "-", "subrole": snapshot.subrole ?? "-", "titleLength": snapshot.title.count,
-                                 "minimized": snapshot.isMinimized, "main": snapshot.isMain, "fullscreen": snapshot.isFullscreen]
+                                 "minimized": snapshot.isMinimized, "main": snapshot.isMain, "modal": snapshot.isModal, "fullscreen": snapshot.isFullscreen]
                     row["admitted"] = WindowEligibility.admit(snapshot, description)
                 } else {
                     row["ax"] = "not listed by AX"
                 }
-                if onScreen && !tracked { problems.append("\(app) #\(wid): on screen but not tracked (\(row["ax"] is String ? "AX doesn't list it" : "admitted: \(row["admitted"] ?? "?")"))") }
+                if onScreen && !tracked && !PrivateAPI.isAttached(wid) { problems.append("\(app) #\(wid): on screen but not tracked (\(row["ax"] is String ? "AX doesn't list it" : "admitted: \(row["admitted"] ?? "?")"))") }
                 candidates.append(row)
             }
             // What the switcher would draw for the windows it does track.
@@ -114,6 +115,9 @@ enum WindowAudit {
                 "hidden": running.isHidden, "tracked": tracked != nil, "observer": tracked?.observer != nil,
                 "axWindowsError": windowsError.rawValue, "axWindowCount": axElements.count,
                 "windowServerCandidates": candidates, "trackedWindows": thumbnails,
+                // What the first shortcut would list for it. A dialog that holds up its app has no card of its own, unless
+                // it's all there is: then it goes by the app's name (title length 0).
+                "cards": cards.filter { $0.pid == pid }.map(DiagnosticRecord.row),
             ])
         }
         return ["problems": problems, "apps": apps, "trackedCount": store.windows.count]
@@ -222,6 +226,80 @@ enum QuitTest {
         }
         Log.flush()
         exit(0)
+    }
+}
+
+/// `Riffle --diag-dialog <folder> <app path or bundle id> [arguments…]`: opens an app that puts up a dialog, and records
+/// which cards it gets, what picking its first card brings to the front and whether closing that card closes the window,
+/// to <folder>/dialog.json. Quits the app it opened when it's done. Titles are kept only as their length.
+enum DialogTest {
+    static func run(outputDirectory: String, app target: String, arguments: [String]) {
+        Prefs.persists = false
+        Log.echoToStdout = true
+        let output = URL(fileURLWithPath: outputDirectory, isDirectory: true)
+        try? FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        let store = WindowStore.shared
+        var report = [String: Any]()
+        func finish(_ app: NSRunningApplication?) {
+            app?.forceTerminate()
+            if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]) {
+                try? data.write(to: output.appendingPathComponent("dialog.json"))
+            }
+            Log.flush()
+            exit(0)
+        }
+        func cards(_ pid: pid_t) -> [SwitcherItem] {
+            store.items(for: Prefs.shared.profiles[0], screen: NSScreen.main).filter { $0.pid == pid }
+        }
+        func describe(_ pid: pid_t) -> [String] {
+            // A title length of 0: the card goes by the app's name.
+            cards(pid).map { item in "\(DiagnosticRecord.row(item)) dialog=\(item.wid.flatMap { store.windows[$0] }?.isModal == true)" }
+        }
+        store.start {
+            let url = target.hasSuffix(".app") ? URL(fileURLWithPath: target) : NSWorkspace.shared.urlForApplication(withBundleIdentifier: target)
+            guard let url else { return finish(nil) }
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.activates = true
+            configuration.arguments = arguments
+            configuration.createsNewApplicationInstance = true
+            let before = NSWorkspace.shared.frontmostApplication
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { app, _ in
+                DispatchQueue.main.async {
+                    guard let app else { return finish(nil) }
+                    let pid = app.processIdentifier
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                        report["cardsWhileInFront"] = describe(pid)
+                        report["focusedStandsFor"] = store.currentFocusedHost.map { "#\($0)" } ?? "nothing"
+                        before?.activate(options: [])
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                            report["cardsFromAnotherApp"] = describe(pid)
+                            guard let wid = cards(pid).first?.wid, let window = store.windows[wid] else { return finish(app) }
+                            store.markFocused(wid)
+                            WindowActions.focus(.init(wid: wid, pid: pid, element: window.element, isMinimized: window.isMinimized, spaceIDs: window.spaceIDs))
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                                let element = AXUIElementCreateApplication(pid)
+                                let front = AXReader.focusedWindow(ofApp: element).flatMap { AXReader.snapshot(of: $0) }
+                                report["afterPicking"] = ["picked": "#\(wid)", "appInFront": NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
+                                                          "focused": front.map { "#\($0.wid) dialog=\($0.isModal)" } ?? "nothing",
+                                                          "topToBottom": WindowServerInfo.onScreen(of: pid).map { "#\($0)" }]
+                                _ = store.willClose(window)
+                                WindowActions.close(window.element, wid: wid, pid: pid, isFullscreen: false)
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                                    report["closed"] = WindowServerInfo.describe([wid])[wid]?.isOnScreen != true
+                                    // As opening the panel does.
+                                    store.pruneVanishedWindows()
+                                    store.refreshForSummon()
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                                        report["cardsAfterClosing"] = describe(pid)
+                                        finish(app)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

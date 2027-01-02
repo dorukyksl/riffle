@@ -28,6 +28,12 @@ final class ThumbnailService {
     var maxPixelSize: CGFloat = 720
     /// Whether a window is still one Riffle shows; a capture that lands after its window closed is dropped.
     var isTracked: (CGWindowID) -> Bool = { _ in true }
+    /// Whether the switcher is open and may be showing these pictures: none is thrown away then.
+    var isInUse: () -> Bool = { false }
+    /// A hidden app's window, whose picture can't be taken again for now.
+    var isHiddenWindow: (CGWindowID) -> Bool = { _ in false }
+    /// Pictures let go of to free memory: whoever holds on to them drops them too.
+    var onReleased: (Set<CGWindowID>) -> Void = { _ in }
 
     private var cache = [CGWindowID: CGImage]()            // main thread
     private var capturedAt = [CGWindowID: TimeInterval]()  // main thread
@@ -40,6 +46,9 @@ final class ThumbnailService {
     private var listeners = [UUID: (CGWindowID) -> Void]()
     /// Thumbnails kept at most; the ones captured longest ago go first.
     private let cacheLimit = 96
+    private var memoryPressure: DispatchSourceMemoryPressure?
+    /// Memory ran low while the switcher was open: seen to once it closes. True when it was critical.
+    private var reliefWaiting: Bool?
 
     private let lock = NSLock()
     private var scWindows = [CGWindowID: SCWindow]()      // lock
@@ -86,6 +95,48 @@ final class ThumbnailService {
         }
         queue.add(fresh, priority: priority)
         pump()
+    }
+
+    /// What the open switcher needs now, most important first, in place of what it asked for before: stepping through a
+    /// long list leaves no trail of captures for rows already passed.
+    func show(_ requests: [Request], freshness: TimeInterval) {
+        queue.keepInteractive(only: Set(requests.map(\.wid)))
+        refresh(requests, freshness: freshness)
+    }
+
+    /// The switcher closed: captures still waiting for it aren't worth making any more. A window without any picture yet is
+    /// kept for the background when `warms`, so the next summon has something to show.
+    func sessionEnded(warms: Bool) {
+        queue.endSession { warms && cache[$0] == nil }
+        if let critical = reliefWaiting { relieveMemory(critical: critical) }
+    }
+
+    // MARK: - Memory
+
+    /// Lets go of older pictures whenever macOS says memory is running low.
+    func watchMemory() {
+        guard memoryPressure == nil else { return }
+        let source = DispatchSource.makeMemoryPressureSource(eventMask: [.warning, .critical], queue: .main)
+        source.setEventHandler { [weak self, weak source] in
+            guard let self, let source else { return }
+            self.relieveMemory(critical: source.data.contains(.critical))
+        }
+        source.activate()
+        memoryPressure = source
+    }
+
+    func relieveMemory(critical: Bool) {
+        guard !isInUse() else {
+            reliefWaiting = critical || reliefWaiting == true
+            return
+        }
+        reliefWaiting = nil
+        let released = PreviewMemory.evictions(of: cache.keys.map { ($0, capturedAt[$0] ?? 0) }, keeping: PreviewMemory.kept(critical: critical),
+                                               sparing: critical ? [] : Set(cache.keys.filter(isHiddenWindow)))
+        guard !released.isEmpty else { return }
+        released.forEach(evict)
+        onReleased(Set(released))
+        Log.info("memory is \(critical ? "critical" : "low"): let go of \(released.count) previews, kept \(cache.count)")
     }
 
     private func pump() {
@@ -317,6 +368,20 @@ struct CaptureQueue {
             background.removeAll { wids.contains($0.wid) }
             background.insert(contentsOf: fresh, at: 0)
         }
+    }
+
+    /// Drops the waiting interactive requests for other windows than these.
+    mutating func keepInteractive(only wids: Set<CGWindowID>) {
+        interactive.removeAll { !wids.contains($0.wid) }
+    }
+
+    /// Nobody waits for the cards any more: their requests go, except those `keeps` wants, which go on behind the
+    /// background's own.
+    mutating func endSession(keeping keeps: (CGWindowID) -> Bool) {
+        let kept = interactive.filter { keeps($0.wid) }
+        let waiting = Set(background.map(\.wid))
+        background += kept.filter { !waiting.contains($0.wid) }
+        interactive = []
     }
 
     /// The next capture to start, given what runs already.

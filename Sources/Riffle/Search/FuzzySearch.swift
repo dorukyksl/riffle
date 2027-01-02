@@ -7,7 +7,7 @@ import Foundation
 ///
 /// Folding is Turkish-aware: "goruntu" finds "Görüntü", "istanbul" finds "İSTANBUL" and "ılık" finds "Ilık" — case,
 /// width, dotted/dotless i and Latin diacritics are all ignored. Marks that are part of a letter stay: Thai and Indic
-/// vowel signs, kana voicing marks, Cyrillic й.
+/// vowel signs, kana voicing marks, Cyrillic й. Chinese is also found as it's typed in pinyin (`Pinyin`).
 enum FuzzySearch {
     /// How a query word matched, worst first.
     enum Tier: Int, Comparable {
@@ -73,7 +73,7 @@ enum FuzzySearch {
         guard let token = matcher.tokens(of: word).first else { return nil }
         let field = Field()
         matcher.prepare(text, into: field)
-        guard let hit = matcher.match(token, in: field) ?? matcher.typo(token, in: field) else { return nil }
+        guard let hit = matcher.match(token, in: field) ?? matcher.pinyin(token, in: field) ?? matcher.typo(token, in: field) else { return nil }
         return Match(tier: hit.tier, score: hit.score, positions: field.offsets(hit.codes))
     }
 
@@ -446,11 +446,15 @@ enum FuzzySearch {
             field.upper = upper
         }
 
-        /// The better of a word's matches in the app name and the title, falling back to typos only when neither
-        /// matches otherwise. Ties go to the app name.
+        /// The better of a word's matches in the app name and the title, falling back to pinyin and then to typos only when
+        /// neither matches otherwise. Ties go to the app name.
         mutating func best(_ token: Token, app: Field, title: Field) -> (hit: Hit, inApp: Bool)? {
             var inApp = match(token, in: app)
             var inTitle = match(token, in: title)
+            if inApp == nil && inTitle == nil {
+                inApp = pinyin(token, in: app)
+                inTitle = pinyin(token, in: title)
+            }
             if inApp == nil && inTitle == nil {
                 inApp = typo(token, in: app)
                 inTitle = typo(token, in: title)
@@ -596,6 +600,73 @@ enum FuzzySearch {
             guard pieces >= 2 else { return nil }
             let score = Tier.initials.base + (skipped[first] == 0 ? 150 : 0) - 40 * min(skipped[first], 5) - 15 * min(first, 20)
             return Hit(tier: .initials, score: score, codes: matched)
+        }
+
+        /// The token as pinyin for characters in a row: each one's syllable, or its first letter (or zh, ch, sh), and the
+        /// last as far as it's been typed. Letters between the characters are typed as they are ("wordwendang" for
+        /// "Word文档"), spaces and punctuation left out. A match in the title's own letters always comes first.
+        func pinyin(_ token: Token, in field: Field) -> Hit? {
+            // An apostrophe only keeps syllables apart: "xi'an".
+            let t = token.codes.filter { $0 != 0x27 && $0 != 0x2019 }
+            guard !t.isEmpty, t.count <= 48, t.contains(where: { (0x61...0x7A).contains($0) }), t.allSatisfy({ $0 < 0x80 }) else { return nil }
+            let codes = field.codes, flags = field.flags, lower = field.lower, upper = field.upper
+            guard lower < upper, codes[lower..<upper].contains(where: Pinyin.isChinese), !codes[lower..<upper].contains(where: Pinyin.isKana) else { return nil }
+            let m = t.count, width = upper - lower
+            /// Where the rest of the token from a letter has been tried against the text from a place, and didn't fit.
+            var failed = [Bool](repeating: false, count: m * width)
+            var matched = [Int]()
+            var abbreviated = false
+
+            /// The rest of the token from `j`, against the text from `i` on. Leaves what matched in `matched`.
+            func fits(_ j: Int, _ i: Int) -> Bool {
+                guard j < m else { return true }
+                guard i < upper, !failed[j * width + i - lower] else { return false }
+                let readings = Pinyin.readings(of: codes[i])
+                if readings.isEmpty {
+                    if codes[i] == t[j] {
+                        matched.append(i)
+                        if fits(j + 1, i + 1) { return true }
+                        matched.removeLast()
+                    } else if j > 0, flags[i] & Flag.word == 0, fits(j, i + 1) {
+                        return true
+                    }
+                } else {
+                    var tried = Set<Int>()
+                    for reading in readings {
+                        var shared = 0
+                        while shared < reading.count, j + shared < m, t[j + shared] == reading[shared] { shared += 1 }
+                        guard shared > 0 else { continue }
+                        var lengths = [Int]()
+                        if shared == reading.count || j + shared == m { lengths.append(shared) }
+                        if shared >= 2, reading[1] == 0x68 { lengths.append(2) }
+                        lengths.append(1)
+                        for length in lengths where tried.insert(length).inserted {
+                            matched.append(i)
+                            if fits(j + length, i + 1) {
+                                if length < reading.count, j + length < m || length == 1 { abbreviated = true }
+                                return true
+                            }
+                            matched.removeLast()
+                        }
+                    }
+                }
+                failed[j * width + i - lower] = true
+                return false
+            }
+
+            var wordsBefore = 0
+            for start in lower..<upper where flags[start] & Flag.word != 0 && flags[start] & (Flag.start | Flag.anywhere) != 0 {
+                // One letter stands for too many characters to look for anywhere but at the front.
+                if m == 1, start > lower { break }
+                abbreviated = false
+                if fits(0, start), matched.contains(where: { Pinyin.isChinese(codes[$0]) }) {
+                    let tier: Tier = abbreviated ? .initials : (start == lower ? .prefix : .wordStart)
+                    return Hit(tier: tier, score: tier.base - 100 - 15 * min(wordsBefore, 20), codes: matched)
+                }
+                matched.removeAll()
+                wordsBefore += 1
+            }
+            return nil
         }
 
         /// The token's letters in order, starting on a word start; the alignment keeps runs together and favours

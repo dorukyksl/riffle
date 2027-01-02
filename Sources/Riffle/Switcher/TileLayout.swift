@@ -276,6 +276,21 @@ struct TileLayout {
                           viewportHeight: viewport, titleSize: title)
     }
 
+    /// Between the list and its preview.
+    static let listGap: CGFloat = 20
+
+    /// The list layout's two columns on a screen `screen` points wide, together at most `limit` with the gap between them.
+    static func listColumns(_ width: ListWidth, screen: CGFloat, limit: CGFloat) -> (rows: CGFloat, preview: CGFloat) {
+        func part(_ share: CGFloat, _ least: CGFloat, _ most: CGFloat) -> CGFloat { min(max(screen * share, least), most).rounded() }
+        let rows: CGFloat, preview: CGFloat
+        switch width {
+        case .regular: (rows, preview) = (part(0.3, 360, 470), part(0.36, 440, 700))
+        case .wide: (rows, preview) = (part(0.34, 420, 680), part(0.42, 500, 1000))
+        case .extraWide: (rows, preview) = (part(0.4, 480, 900), part(0.48, 560, 1400))
+        }
+        return (rows, min(preview, limit - rows - listGap))
+    }
+
     private static func list(_ count: Int, _ size: SwitcherSize, _ available: CGSize) -> TileLayout {
         let rowHeight: CGFloat
         let icon: CGFloat
@@ -286,7 +301,7 @@ struct TileLayout {
         case .large: rowHeight = 54; icon = 36
         case .extraLarge: rowHeight = 66; icon = 44
         }
-        let width = min(available.width, min(max(available.width * 0.48, 560), 780)).rounded()
+        let width = available.width.rounded()
         var frames = [CGRect]()
         var rows = [Range<Int>]()
         for index in 0..<count {

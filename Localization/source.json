@@ -4,8 +4,8 @@
     "tr": "Riffle'dan Çık",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:375",
-      "Sources/Riffle/App/AppDelegate.swift:478"
+      "Sources/Riffle/App/AppDelegate.swift:393",
+      "Sources/Riffle/App/AppDelegate.swift:496"
     ],
     "code": "appMenu.addItem(withTitle: L.t(\"Riffle'dan Çık\", \"Quit Riffle\"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: \"q\")"
   },
@@ -14,7 +14,7 @@
     "tr": "Riffle'ın Erişilebilirlik iznine ihtiyacı var",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:414"
+      "Sources/Riffle/App/AppDelegate.swift:432"
     ],
     "code": "item.button?.toolTip = needsAccessibility ? L.t(\"Riffle'ın Erişilebilirlik iznine ihtiyacı var\", \"Riffle needs Accessibility\") : \"Riffle\""
   },
@@ -23,7 +23,7 @@
     "tr": "Güncelleme Mevcut…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:436"
+      "Sources/Riffle/App/AppDelegate.swift:454"
     ],
     "code": "let update = NSMenuItem(title: L.t(\"Güncelleme Mevcut…\", \"Update Available…\"), action: #selector(checkForUpdates), keyEquivalent: \"\")"
   },
@@ -32,7 +32,7 @@
     "tr": "Erişilebilirlik İzni Ver…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:444"
+      "Sources/Riffle/App/AppDelegate.swift:462"
     ],
     "code": "let grant = NSMenuItem(title: L.t(\"Erişilebilirlik İzni Ver…\", \"Grant Accessibility…\"), action: #selector(grantAccessibility), keyEquivalent: \"\")"
   },
@@ -41,7 +41,7 @@
     "tr": "Riffle bu izin olmadan pencere değiştiremez",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:446"
+      "Sources/Riffle/App/AppDelegate.swift:464"
     ],
     "code": "grant.subtitle = L.t(\"Riffle bu izin olmadan pencere değiştiremez\", \"Riffle can't switch windows without it\")"
   },
@@ -50,7 +50,7 @@
     "tr": "Pencereleri Göster",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:464"
+      "Sources/Riffle/App/AppDelegate.swift:482"
     ],
     "code": "let show = NSMenuItem(title: L.t(\"Pencereleri Göster\", \"Show Windows\") + \"  (\\(shortcut))\", action: #selector(showSwitcher), keyEquivalent: \"\")"
   },
@@ -59,7 +59,7 @@
     "tr": "Pencerelerde Ara…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:466"
+      "Sources/Riffle/App/AppDelegate.swift:484"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"Pencerelerde Ara…\", \"Search Windows…\"), action: #selector(showSearch), keyEquivalent: \"\"))"
   },
@@ -68,7 +68,7 @@
     "tr": "Ayarlar…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:468"
+      "Sources/Riffle/App/AppDelegate.swift:486"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"Ayarlar…\", \"Settings…\"), action: #selector(openSettings), keyEquivalent: \",\"))"
   },
@@ -77,7 +77,7 @@
     "tr": "İzinler ve Kurulum…",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:469"
+      "Sources/Riffle/App/AppDelegate.swift:487"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"İzinler ve Kurulum…\", \"Permissions & Setup…\"), action: #selector(openOnboarding), keyEquivalent: \"\"))"
   },
@@ -86,7 +86,7 @@
     "tr": "Kısayolları Sürdür",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:471"
+      "Sources/Riffle/App/AppDelegate.swift:489"
     ],
     "code": "menu.addItem(NSMenuItem(title: paused ? L.t(\"Kısayolları Sürdür\", \"Resume Shortcuts\") : L.t(\"Kısayolları Duraklat\", \"Pause Shortcuts\"),"
   },
@@ -95,7 +95,7 @@
     "tr": "Riffle Hakkında",
     "format": false,
     "uses": [
-      "Sources/Riffle/App/AppDelegate.swift:474"
+      "Sources/Riffle/App/AppDelegate.swift:492"
     ],
     "code": "menu.addItem(NSMenuItem(title: L.t(\"Riffle Hakkında\", \"About Riffle\"), action: #selector(openAbout), keyEquivalent: \"\"))"
   },
@@ -338,9 +338,9 @@
     "tr": "Riffle'a hoş geldin",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:104",
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:127",
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:195"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:110",
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:133",
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:201"
     ],
     "code": "window.title = L.t(\"Riffle'a hoş geldin\", \"Welcome to Riffle\")"
   },
@@ -349,7 +349,7 @@
     "tr": "Riffle, macOS'un kendi ⌘⇥ değiştiricisinin yerini alır ve kapanınca onu geri açar.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:175"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:181"
     ],
     "code": "? L.t(\"Riffle, macOS'un kendi ⌘⇥ değiştiricisinin yerini alır ve kapanınca onu geri açar.\","
   },
@@ -358,7 +358,7 @@
     "tr": "macOS'un kendi ⌘⇥ değiştiricisi olduğu gibi kalır.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:177"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:183"
     ],
     "code": ": L.t(\"macOS'un kendi ⌘⇥ değiştiricisi olduğu gibi kalır.\", \"macOS keeps its own ⌘⇥ switcher.\")"
   },
@@ -367,7 +367,7 @@
     "tr": "Pencereler arasında %1$@ ile ışık hızında geçiş. Riffle'ın çalışması için Erişilebilirlik izni gerekir, önizlemeler için bir izin daha. Riffle'ın gördüğü hiçbir şey bu Mac'ten dışarı çıkmaz.",
     "format": true,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:197"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:203"
     ],
     "code": "Text(L.f(\"Pencereler arasında %1$@ ile ışık hızında geçiş. Riffle'ın çalışması için Erişilebilirlik izni gerekir, önizlemeler için bir izin daha. Riffle'ın gördüğü hiçbir şey bu Mac'ten dışarı çıkmaz.\","
   },
@@ -376,7 +376,7 @@
     "tr": "Pencereleri bulmak, öne getirmek ve kısayol tuşunun bırakıldığını anlamak için.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:207"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:213"
     ],
     "code": "detail: L.t(\"Pencereleri bulmak, öne getirmek ve kısayol tuşunun bırakıldığını anlamak için.\","
   },
@@ -385,7 +385,7 @@
     "tr": "Canlı pencere önizlemeleri için. Ses kaydedilmez, hiçbir görüntü saklanmaz ya da gönderilmez.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:216"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:222"
     ],
     "code": "detail: L.t(\"Canlı pencere önizlemeleri için. Ses kaydedilmez, hiçbir görüntü saklanmaz ya da gönderilmez.\","
   },
@@ -394,8 +394,8 @@
     "tr": "Kısayol",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:234",
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:238"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:240",
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:244"
     ],
     "code": "Text(L.t(\"Kısayol\", \"Shortcut\")).font(.headline)"
   },
@@ -404,7 +404,7 @@
     "tr": "Mac açılınca Riffle'ı başlat",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:256"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:262"
     ],
     "code": "Toggle(L.t(\"Mac açılınca Riffle'ı başlat\", \"Start Riffle when you log in\"), isOn: Binding("
   },
@@ -413,7 +413,7 @@
     "tr": "Hazırsın! %1$@ ile dene.",
     "format": true,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:263"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:269"
     ],
     "code": "Label(L.f(\"Hazırsın! %1$@ ile dene.\", \"You're set! Try %1$@.\", shortcut), systemImage: \"checkmark.seal.fill\")"
   },
@@ -422,7 +422,7 @@
     "tr": "Ekran kaydı izni yeniden başlattıktan sonra etkinleşir.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:270"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:276"
     ],
     "code": ".help(L.t(\"Ekran kaydı izni yeniden başlattıktan sonra etkinleşir.\", \"Screen recording takes effect after a restart.\"))"
   },
@@ -431,7 +431,7 @@
     "tr": "Önizlemeler Olmadan Devam Et",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:274"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:280"
     ],
     "code": "Button(L.t(\"Önizlemeler Olmadan Devam Et\", \"Continue Without Previews\"), action: continueWithoutPreviews)"
   },
@@ -440,7 +440,7 @@
     "tr": "Bitti",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:277"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:283"
     ],
     "code": "Button(L.t(\"Bitti\", \"Done\"), action: close)"
   },
@@ -449,7 +449,7 @@
     "tr": "Verildi",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:327"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:340"
     ],
     "code": "Label(L.t(\"Verildi\", \"Granted\"), systemImage: \"checkmark.circle.fill\")"
   },
@@ -508,11 +508,20 @@
     "code": "L.t(\"Yalnızca seçili uygulamalar için değil, tüm uygulamalar için izin ver: Riffle'ın her pencereye ulaşması gerekir.\","
   },
   {
+    "en": "macOS warns that it can't protect your data from an app you allow here, whichever app it is, and lists everything such an app could do. Riffle uses it to catch your shortcut, list your windows, act on the ones you pick and show the Dock's badges. What's in your windows never leaves this Mac.",
+    "tr": "macOS, burada izin verdiğin her uygulama için verilerini ondan koruyamayacağı uyarısını gösterir ve böyle bir uygulamanın yapabileceği her şeyi sıralar. Riffle bu izni kısayolunu yakalamak, pencerelerini listelemek, seçtiğin pencerelerde işlem yapmak ve Dock rozetlerini göstermek için kullanır. Pencerelerinde olanlar bu Mac'ten çıkmaz.",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:78"
+    ],
+    "code": "L.t(\"macOS, burada izin verdiğin her uygulama için verilerini ondan koruyamayacağı uyarısını gösterir ve böyle bir uygulamanın yapabileceği her şeyi sıralar. Riffle bu izni kısayolunu yakalamak, pencerelerini listelemek, seçtiğin pencerelerde işlem yapmak ve Dock rozetlerini göstermek için kullanır. Pencerelerinde olanlar bu Mac'ten çıkmaz.\","
+  },
+  {
     "en": "Allow it for all apps in System Settings",
     "tr": "Sistem Ayarları'nda tüm uygulamalar için izin ver",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:77"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:83"
     ],
     "code": "L.t(\"Sistem Ayarları'nda tüm uygulamalar için izin ver\", \"Allow it for all apps in System Settings\")"
   },
@@ -521,7 +530,7 @@
     "tr": "Riffle Yalnızca Bazı Uygulamalara Ulaşabiliyor",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:81"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:87"
     ],
     "code": "L.t(\"Riffle Yalnızca Bazı Uygulamalara Ulaşabiliyor\", \"Riffle Reaches Only Some Apps\")"
   },
@@ -530,7 +539,7 @@
     "tr": "Riffle'ı Finder'da Göster",
     "format": false,
     "uses": [
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:84"
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:90"
     ],
     "code": "static var showInFinder: String { L.t(\"Riffle'ı Finder'da Göster\", \"Show Riffle in Finder\") }"
   },
@@ -562,13 +571,13 @@
     "code": "static var openAutomation: String { L.t(\"Otomasyon ayarlarını aç\", \"Open Automation Settings\") }"
   },
   {
-    "en": "Background tabs of Safari, Chrome, Edge, Brave and Vivaldi show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.",
-    "tr": "Safari, Chrome, Edge, Brave ve Vivaldi'nin arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.",
+    "en": "Background tabs of Safari, Chrome, Edge, Brave, Vivaldi and other Chromium browsers that allow it show up in search; picking one brings the tab forward. Only tab titles and addresses are read, on this Mac. macOS asks once for each browser.",
+    "tr": "Safari, Chrome, Edge, Brave, Vivaldi ve buna izin veren diğer Chromium tarayıcılarının arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.",
     "format": false,
     "uses": [
       "Sources/Riffle/Platform/BrowserTabs.swift:36"
     ],
-    "code": "L.t(\"Safari, Chrome, Edge, Brave ve Vivaldi'nin arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.\","
+    "code": "L.t(\"Safari, Chrome, Edge, Brave, Vivaldi ve buna izin veren diğer Chromium tarayıcılarının arka plandaki sekmeleri aramada çıkar; seçince sekme öne gelir. Yalnızca sekme başlıkları ve adresleri bu Mac'te okunur. macOS her tarayıcı için bir kez izin ister.\","
   },
   {
     "en": "An app's shortcut brings its last window forward from any desktop; pressed again while the app is in front, it goes through its windows in turn. If the app isn't running, it opens it.",
@@ -640,17 +649,77 @@
     "format": true,
     "uses": [
       "Sources/Riffle/Settings/AppShortcutSettings.swift:89",
-      "Sources/Riffle/Settings/SettingsWindow.swift:380"
+      "Sources/Riffle/Settings/SettingsWindow.swift:394"
     ],
     "code": ": L.f(\"Bu kısayolu başka bir uygulama kullanıyor (%1$@).\", \"Another app already uses this shortcut (%1$@).\", failure),"
+  },
+  {
+    "en": "Wide",
+    "tr": "Geniş",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:10"
+    ],
+    "code": "case .wide: return L.t(\"Geniş\", \"Wide\")"
+  },
+  {
+    "en": "Extra wide",
+    "tr": "Çok geniş",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:11"
+    ],
+    "code": "case .extraWide: return L.t(\"Çok geniş\", \"Extra wide\")"
+  },
+  {
+    "en": "Details",
+    "tr": "Ayrıntılar",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:121",
+      "Sources/Riffle/Settings/SettingsSearch.swift:206"
+    ],
+    "code": "Text(L.t(\"Ayrıntılar\", \"Details\"))"
+  },
+  {
+    "en": "Switcher animations",
+    "tr": "Panel animasyonları",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:126",
+      "Sources/Riffle/Settings/SettingsSearch.swift:217",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:216"
+    ],
+    "code": "Text(L.t(\"Panel animasyonları\", \"Switcher animations\"))"
+  },
+  {
+    "en": "The selection gliding, cards fading and the switcher fading in. While “Reduce motion” is on in System Settings, only the fades remain.",
+    "tr": "Seçimin kayması, kartların solması ve panelin belirmesi. Sistem Ayarları'nda “Hareketi azalt” açıkken hareket durur, yalnızca yumuşak geçişler kalır.",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:127",
+      "Sources/Riffle/Settings/SettingsSearch.swift:218"
+    ],
+    "code": "Text(L.t(\"Seçimin kayması, kartların solması ve panelin belirmesi. Sistem Ayarları'nda “Hareketi azalt” açıkken hareket durur, yalnızca yumuşak geçişler kalır.\","
+  },
+  {
+    "en": "Move the pointer to the middle of the window you switch to",
+    "tr": "İmleci, geçtiğin pencerenin ortasına taşı",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:133",
+      "Sources/Riffle/Settings/SettingsSearch.swift:221",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:214"
+    ],
+    "code": "Toggle(L.t(\"İmleci, geçtiğin pencerenin ortasına taşı\", \"Move the pointer to the middle of the window you switch to\"),"
   },
   {
     "en": "Motion",
     "tr": "Hareket",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:106",
-      "Sources/Riffle/Settings/SettingsSearch.swift:214"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:140",
+      "Sources/Riffle/Settings/SettingsSearch.swift:216"
     ],
     "code": "Text(L.t(\"Hareket\", \"Motion\"))"
   },
@@ -659,8 +728,8 @@
     "tr": "Paneli Önizle",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:109",
-      "Sources/Riffle/Settings/SettingsSearch.swift:221"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:143",
+      "Sources/Riffle/Settings/SettingsSearch.swift:223"
     ],
     "code": "Button(L.t(\"Paneli Önizle\", \"Preview the Switcher\")) { SwitcherController.shared.showSticky() }"
   },
@@ -669,7 +738,7 @@
     "tr": "Deste",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:124",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:158",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:53"
     ],
     "code": "case .deck: return L.t(\"Deste\", \"Deck\")"
@@ -679,7 +748,7 @@
     "tr": "Sahne",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:125",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:159",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:54"
     ],
     "code": "case .stage: return L.t(\"Sahne\", \"Stage\")"
@@ -689,7 +758,7 @@
     "tr": "Simgeler",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:126",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:160",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:55"
     ],
     "code": "case .appIcons: return L.t(\"Simgeler\", \"Icons\")"
@@ -699,7 +768,7 @@
     "tr": "Başlıklar",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:127",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:161",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:56"
     ],
     "code": "case .titles: return L.t(\"Başlıklar\", \"Titles\")"
@@ -709,17 +778,35 @@
     "tr": "Liste",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:128",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:162",
       "Sources/Riffle/Settings/ShortcutOptionsView.swift:57"
     ],
     "code": "case .list: return L.t(\"Liste\", \"List\")"
+  },
+  {
+    "en": "Keep previews ready in the background",
+    "tr": "Önizlemeleri arka planda hazır tut",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:17"
+    ],
+    "code": "static var title: String { L.t(\"Önizlemeleri arka planda hazır tut\", \"Keep previews ready in the background\") }"
+  },
+  {
+    "en": "Takes a new picture of a window when you leave it, so previews are there the moment the switcher opens. When off, pictures are only taken while the switcher is open, which uses less battery.",
+    "tr": "Bir pencereden ayrıldığında resmi yenilenir, böylece panel açılır açılmaz önizlemeler hazır olur. Kapalıyken resimler yalnızca panel açıkken çekilir ve daha az pil harcanır.",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:19"
+    ],
+    "code": "L.t(\"Bir pencereden ayrıldığında resmi yenilenir, böylece panel açılır açılmaz önizlemeler hazır olur. Kapalıyken resimler yalnızca panel açıkken çekilir ve daha az pil harcanır.\","
   },
   {
     "en": "Size",
     "tr": "Boyut",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:18",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:40",
       "Sources/Riffle/Settings/SettingsSearch.swift:189",
       "Sources/Riffle/Settings/SettingsTransfer.swift:203"
     ],
@@ -730,7 +817,7 @@
     "tr": "Otomatik",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:19",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:41",
       "Sources/Riffle/Settings/SettingsSearch.swift:190"
     ],
     "code": "Text(L.t(\"Otomatik\", \"Automatic\")).tag(SwitcherSize.auto)"
@@ -740,7 +827,7 @@
     "tr": "Çok küçük",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:21",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:43",
       "Sources/Riffle/Settings/SettingsSearch.swift:191"
     ],
     "code": "Text(L.t(\"Çok küçük\", \"Extra small\")).tag(SwitcherSize.extraSmall)"
@@ -750,7 +837,7 @@
     "tr": "Küçük",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:22",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:44",
       "Sources/Riffle/Settings/SettingsSearch.swift:190"
     ],
     "code": "Text(L.t(\"Küçük\", \"Small\")).tag(SwitcherSize.small)"
@@ -760,7 +847,7 @@
     "tr": "Orta",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:23",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:45",
       "Sources/Riffle/Settings/SettingsSearch.swift:190"
     ],
     "code": "Text(L.t(\"Orta\", \"Medium\")).tag(SwitcherSize.medium)"
@@ -770,7 +857,7 @@
     "tr": "Büyük",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:24",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:46",
       "Sources/Riffle/Settings/SettingsSearch.swift:190"
     ],
     "code": "Text(L.t(\"Büyük\", \"Large\")).tag(SwitcherSize.large)"
@@ -780,7 +867,7 @@
     "tr": "Çok büyük",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:25",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:47",
       "Sources/Riffle/Settings/SettingsSearch.swift:191"
     ],
     "code": "Text(L.t(\"Çok büyük\", \"Extra large\")).tag(SwitcherSize.extraLarge)"
@@ -790,18 +877,27 @@
     "tr": "Desteyi pencere sayısına göre boyutlandırır: birkaç pencere büyük görünür, çok sayıda pencere hepsi sığacak kadar küçülür.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:29",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:51",
       "Sources/Riffle/Settings/SettingsSearch.swift:192"
     ],
     "code": "Text(L.t(\"Desteyi pencere sayısına göre boyutlandırır: birkaç pencere büyük görünür, çok sayıda pencere hepsi sığacak kadar küçülür.\","
+  },
+  {
+    "en": "List width",
+    "tr": "Liste genişliği",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:6"
+    ],
+    "code": "static var title: String { L.t(\"Liste genişliği\", \"List width\") }"
   },
   {
     "en": "Title",
     "tr": "Başlık",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:33",
-      "Sources/Riffle/Settings/SettingsSearch.swift:195",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:60",
+      "Sources/Riffle/Settings/SettingsSearch.swift:196",
       "Sources/Riffle/Settings/SettingsTransfer.swift:212"
     ],
     "code": "Picker(L.t(\"Başlık\", \"Title\"), selection: $prefs.titleContent) {"
@@ -811,8 +907,8 @@
     "tr": "Pencere başlığı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:34",
-      "Sources/Riffle/Settings/SettingsSearch.swift:196"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:61",
+      "Sources/Riffle/Settings/SettingsSearch.swift:197"
     ],
     "code": "Text(L.t(\"Pencere başlığı\", \"Window title\")).tag(TitleContent.windowTitle)"
   },
@@ -821,8 +917,8 @@
     "tr": "Uygulama adı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:35",
-      "Sources/Riffle/Settings/SettingsSearch.swift:196"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:62",
+      "Sources/Riffle/Settings/SettingsSearch.swift:197"
     ],
     "code": "Text(L.t(\"Uygulama adı\", \"App name\")).tag(TitleContent.appName)"
   },
@@ -831,8 +927,8 @@
     "tr": "Uygulama adı — pencere başlığı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:36",
-      "Sources/Riffle/Settings/SettingsSearch.swift:196"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:63",
+      "Sources/Riffle/Settings/SettingsSearch.swift:197"
     ],
     "code": "Text(L.t(\"Uygulama adı — pencere başlığı\", \"App name — window title\")).tag(TitleContent.appAndWindowTitle)"
   },
@@ -841,8 +937,8 @@
     "tr": "Uzun başlıkları kısalt",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:39",
-      "Sources/Riffle/Settings/SettingsSearch.swift:198",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:66",
+      "Sources/Riffle/Settings/SettingsSearch.swift:199",
       "Sources/Riffle/Settings/SettingsTransfer.swift:213"
     ],
     "code": "Picker(L.t(\"Uzun başlıkları kısalt\", \"Truncate long titles\"), selection: $prefs.titleTruncation) {"
@@ -852,8 +948,8 @@
     "tr": "Sondan",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:40",
-      "Sources/Riffle/Settings/SettingsSearch.swift:199"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:67",
+      "Sources/Riffle/Settings/SettingsSearch.swift:200"
     ],
     "code": "Text(L.t(\"Sondan\", \"At the end\")).tag(TitleTruncation.end)"
   },
@@ -862,8 +958,8 @@
     "tr": "Ortadan",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:41",
-      "Sources/Riffle/Settings/SettingsSearch.swift:199"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:68",
+      "Sources/Riffle/Settings/SettingsSearch.swift:200"
     ],
     "code": "Text(L.t(\"Ortadan\", \"In the middle\")).tag(TitleTruncation.middle)"
   },
@@ -872,8 +968,8 @@
     "tr": "Baştan",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:42",
-      "Sources/Riffle/Settings/SettingsSearch.swift:199"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:69",
+      "Sources/Riffle/Settings/SettingsSearch.swift:200"
     ],
     "code": "Text(L.t(\"Baştan\", \"At the start\")).tag(TitleTruncation.start)"
   },
@@ -882,7 +978,7 @@
     "tr": "Stil",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:46",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:73",
       "Sources/Riffle/Settings/SettingsSearch.swift:152",
       "Sources/Riffle/Settings/SettingsSearch.swift:188",
       "Sources/Riffle/Settings/SettingsTransfer.swift:202",
@@ -895,9 +991,9 @@
     "tr": "Tema",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:49",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:76",
       "Sources/Riffle/Settings/SettingsAudit.swift:29",
-      "Sources/Riffle/Settings/SettingsSearch.swift:201",
+      "Sources/Riffle/Settings/SettingsSearch.swift:202",
       "Sources/Riffle/Settings/SettingsTransfer.swift:204"
     ],
     "code": "Picker(L.t(\"Tema\", \"Theme\"), selection: $prefs.theme) {"
@@ -907,8 +1003,8 @@
     "tr": "Sistem",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:50",
-      "Sources/Riffle/Settings/SettingsSearch.swift:202"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:77",
+      "Sources/Riffle/Settings/SettingsSearch.swift:203"
     ],
     "code": "Text(L.t(\"Sistem\", \"System\")).tag(ThemeMode.system)"
   },
@@ -917,8 +1013,8 @@
     "tr": "Koyu",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:51",
-      "Sources/Riffle/Settings/SettingsSearch.swift:202"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:78",
+      "Sources/Riffle/Settings/SettingsSearch.swift:203"
     ],
     "code": "Text(L.t(\"Koyu\", \"Dark\")).tag(ThemeMode.dark)"
   },
@@ -927,8 +1023,8 @@
     "tr": "Açık",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:52",
-      "Sources/Riffle/Settings/SettingsSearch.swift:202"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:79",
+      "Sources/Riffle/Settings/SettingsSearch.swift:203"
     ],
     "code": "Text(L.t(\"Açık\", \"Light\")).tag(ThemeMode.light)"
   },
@@ -937,8 +1033,8 @@
     "tr": "Cam",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:55",
-      "Sources/Riffle/Settings/SettingsSearch.swift:204",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:82",
+      "Sources/Riffle/Settings/SettingsSearch.swift:205",
       "Sources/Riffle/Settings/SettingsTransfer.swift:205"
     ],
     "code": "Picker(L.t(\"Cam\", \"Glass\"), selection: $prefs.glass) {"
@@ -948,8 +1044,8 @@
     "tr": "Normal",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:56",
-      "Sources/Riffle/Settings/SettingsSearch.swift:204"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:83",
+      "Sources/Riffle/Settings/SettingsSearch.swift:205"
     ],
     "code": "Text(L.t(\"Normal\", \"Regular\")).tag(GlassStyle.regular)"
   },
@@ -958,18 +1054,27 @@
     "tr": "Şeffaf",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:57",
-      "Sources/Riffle/Settings/SettingsSearch.swift:204"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:84",
+      "Sources/Riffle/Settings/SettingsSearch.swift:205"
     ],
     "code": "Text(L.t(\"Şeffaf\", \"Clear\")).tag(GlassStyle.clear)"
+  },
+  {
+    "en": "Standard",
+    "tr": "Standart",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:9"
+    ],
+    "code": "case .regular: return L.t(\"Standart\", \"Standard\")"
   },
   {
     "en": "Show status badges (minimized, hidden, full screen)",
     "tr": "Durum rozetlerini göster (küçültülmüş, gizli, tam ekran)",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:64",
-      "Sources/Riffle/Settings/SettingsSearch.swift:206",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:91",
+      "Sources/Riffle/Settings/SettingsSearch.swift:207",
       "Sources/Riffle/Settings/SettingsTransfer.swift:209"
     ],
     "code": "Toggle(L.t(\"Durum rozetlerini göster (küçültülmüş, gizli, tam ekran)\", \"Show status badges (minimized, hidden, full screen)\"), isOn: $prefs.showBadges)"
@@ -979,8 +1084,8 @@
     "tr": "Başka masaüstündeki pencerelerde masaüstü numarasını göster",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:66",
-      "Sources/Riffle/Settings/SettingsSearch.swift:208",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:93",
+      "Sources/Riffle/Settings/SettingsSearch.swift:209",
       "Sources/Riffle/Settings/SettingsTransfer.swift:210"
     ],
     "code": "Toggle(L.t(\"Başka masaüstündeki pencerelerde masaüstü numarasını göster\", \"Show the desktop number for windows on other desktops\"), isOn: $prefs.showSpaceNumbers)"
@@ -990,8 +1095,8 @@
     "tr": "Seçili pencereyi yerinde önizle",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:70",
-      "Sources/Riffle/Settings/SettingsSearch.swift:210",
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:97",
+      "Sources/Riffle/Settings/SettingsSearch.swift:211",
       "Sources/Riffle/Settings/SettingsTransfer.swift:211"
     ],
     "code": "Text(L.t(\"Seçili pencereyi yerinde önizle\", \"Preview the selected window in place\"))"
@@ -1001,52 +1106,10 @@
     "tr": "Seçtiğin pencere, ekrandaki gerçek yerinde ve gerçek boyutunda belirir.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:71",
-      "Sources/Riffle/Settings/SettingsSearch.swift:211"
+      "Sources/Riffle/Settings/AppearanceSettingsView.swift:98",
+      "Sources/Riffle/Settings/SettingsSearch.swift:212"
     ],
     "code": "Text(L.t(\"Seçtiğin pencere, ekrandaki gerçek yerinde ve gerçek boyutunda belirir.\","
-  },
-  {
-    "en": "Details",
-    "tr": "Ayrıntılar",
-    "format": false,
-    "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:87",
-      "Sources/Riffle/Settings/SettingsSearch.swift:205"
-    ],
-    "code": "Text(L.t(\"Ayrıntılar\", \"Details\"))"
-  },
-  {
-    "en": "Switcher animations",
-    "tr": "Panel animasyonları",
-    "format": false,
-    "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:92",
-      "Sources/Riffle/Settings/SettingsSearch.swift:215",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:216"
-    ],
-    "code": "Text(L.t(\"Panel animasyonları\", \"Switcher animations\"))"
-  },
-  {
-    "en": "The selection gliding, cards fading and the switcher fading in. While “Reduce motion” is on in System Settings, only the fades remain.",
-    "tr": "Seçimin kayması, kartların solması ve panelin belirmesi. Sistem Ayarları'nda “Hareketi azalt” açıkken hareket durur, yalnızca yumuşak geçişler kalır.",
-    "format": false,
-    "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:93",
-      "Sources/Riffle/Settings/SettingsSearch.swift:216"
-    ],
-    "code": "Text(L.t(\"Seçimin kayması, kartların solması ve panelin belirmesi. Sistem Ayarları'nda “Hareketi azalt” açıkken hareket durur, yalnızca yumuşak geçişler kalır.\","
-  },
-  {
-    "en": "Move the pointer to the middle of the window you switch to",
-    "tr": "İmleci, geçtiğin pencerenin ortasına taşı",
-    "format": false,
-    "uses": [
-      "Sources/Riffle/Settings/AppearanceSettingsView.swift:99",
-      "Sources/Riffle/Settings/SettingsSearch.swift:219",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:214"
-    ],
-    "code": "Toggle(L.t(\"İmleci, geçtiğin pencerenin ortasına taşı\", \"Move the pointer to the middle of the window you switch to\"),"
   },
   {
     "en": "Bundle ID",
@@ -1054,7 +1117,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:107",
-      "Sources/Riffle/Settings/SettingsSearch.swift:242"
+      "Sources/Riffle/Settings/SettingsSearch.swift:244"
     ],
     "code": "LabeledContent(L.t(\"Paket kimliği\", \"Bundle ID\")) {"
   },
@@ -1064,7 +1127,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:115",
-      "Sources/Riffle/Settings/SettingsSearch.swift:242"
+      "Sources/Riffle/Settings/SettingsSearch.swift:244"
     ],
     "code": "Text(L.t(\"Tam\", \"Exact\")).tag(false)"
   },
@@ -1074,7 +1137,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:116",
-      "Sources/Riffle/Settings/SettingsSearch.swift:242"
+      "Sources/Riffle/Settings/SettingsSearch.swift:244"
     ],
     "code": "Text(L.t(\"Önek\", \"Prefix\")).tag(true)"
   },
@@ -1084,7 +1147,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:124",
-      "Sources/Riffle/Settings/SettingsSearch.swift:243"
+      "Sources/Riffle/Settings/SettingsSearch.swift:245"
     ],
     "code": "Picker(L.t(\"Panelde gizle\", \"Hide from the switcher\"), selection: $exception.hiding) {"
   },
@@ -1094,7 +1157,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:125",
-      "Sources/Riffle/Settings/SettingsSearch.swift:244"
+      "Sources/Riffle/Settings/SettingsSearch.swift:246"
     ],
     "code": "Text(L.t(\"Hiçbir şeyi\", \"Nothing\")).tag(AppException.Hiding.nothing)"
   },
@@ -1104,7 +1167,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:126",
-      "Sources/Riffle/Settings/SettingsSearch.swift:244"
+      "Sources/Riffle/Settings/SettingsSearch.swift:246"
     ],
     "code": "Text(L.t(\"Tüm pencerelerini\", \"All its windows\")).tag(AppException.Hiding.allWindows)"
   },
@@ -1114,7 +1177,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:127",
-      "Sources/Riffle/Settings/SettingsSearch.swift:245"
+      "Sources/Riffle/Settings/SettingsSearch.swift:247"
     ],
     "code": "Text(L.t(\"Penceresi yokken uygulamayı\", \"The app while it has no windows\")).tag(AppException.Hiding.whenWindowless)"
   },
@@ -1124,7 +1187,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:128",
-      "Sources/Riffle/Settings/SettingsSearch.swift:246"
+      "Sources/Riffle/Settings/SettingsSearch.swift:248"
     ],
     "code": "Text(L.t(\"Başlığında şu geçen pencereleri…\", \"Windows whose title contains…\")).tag(AppException.Hiding.titleContains)"
   },
@@ -1134,7 +1197,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:129",
-      "Sources/Riffle/Settings/SettingsSearch.swift:247"
+      "Sources/Riffle/Settings/SettingsSearch.swift:249"
     ],
     "code": "Text(L.t(\"Başlığında şu geçmeyen pencereleri…\", \"Windows whose title doesn't contain…\")).tag(AppException.Hiding.titleLacks)"
   },
@@ -1144,7 +1207,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:133",
-      "Sources/Riffle/Settings/SettingsSearch.swift:246"
+      "Sources/Riffle/Settings/SettingsSearch.swift:248"
     ],
     "code": "TextField(L.t(\"Başlıkta geçen metin\", \"Text in the title\"), text: $exception.titleText)"
   },
@@ -1154,7 +1217,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:135",
-      "Sources/Riffle/Settings/SettingsSearch.swift:249"
+      "Sources/Riffle/Settings/SettingsSearch.swift:251"
     ],
     "code": "Picker(L.t(\"Öndeyken Riffle'ın kısayollarını yok say\", \"Ignore Riffle's shortcuts while this app is in front\"),"
   },
@@ -1164,7 +1227,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:137",
-      "Sources/Riffle/Settings/SettingsSearch.swift:250"
+      "Sources/Riffle/Settings/SettingsSearch.swift:252"
     ],
     "code": "Text(L.t(\"Hiçbir zaman\", \"Never\")).tag(AppException.ShortcutRule.never)"
   },
@@ -1174,7 +1237,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:138",
-      "Sources/Riffle/Settings/SettingsSearch.swift:250"
+      "Sources/Riffle/Settings/SettingsSearch.swift:252"
     ],
     "code": "Text(L.t(\"Her zaman\", \"Always\")).tag(AppException.ShortcutRule.always)"
   },
@@ -1184,7 +1247,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:139",
-      "Sources/Riffle/Settings/SettingsSearch.swift:250"
+      "Sources/Riffle/Settings/SettingsSearch.swift:252"
     ],
     "code": "Text(L.t(\"Yalnızca tam ekrandayken\", \"Only in full screen\")).tag(AppException.ShortcutRule.whileFullscreen)"
   },
@@ -1195,7 +1258,7 @@
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:153",
       "Sources/Riffle/Settings/ExceptionSettings.swift:154",
-      "Sources/Riffle/Settings/SettingsSearch.swift:240"
+      "Sources/Riffle/Settings/SettingsSearch.swift:242"
     ],
     "code": ".help(L.t(\"İstisnayı Sil\", \"Delete Exception\"))"
   },
@@ -1205,7 +1268,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:175",
-      "Sources/Riffle/Settings/SettingsSearch.swift:296"
+      "Sources/Riffle/Settings/SettingsSearch.swift:299"
     ],
     "code": "return id.isEmpty ? L.t(\"Yeni istisna\", \"New exception\") : id"
   },
@@ -1215,7 +1278,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:25",
-      "Sources/Riffle/Settings/SettingsSearch.swift:225"
+      "Sources/Riffle/Settings/SettingsSearch.swift:227"
     ],
     "code": "Text(L.t(\"Henüz istisna yok. Bir istisna, bir uygulamanın pencerelerini panelde gizleyebilir ya da sanal makine gibi bir uygulama öndeyken Riffle'ın kısayollarını ona bırakabilir.\","
   },
@@ -1225,7 +1288,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:37",
-      "Sources/Riffle/Settings/SettingsSearch.swift:224"
+      "Sources/Riffle/Settings/SettingsSearch.swift:226"
     ],
     "code": "Menu(L.t(\"Çalışan Uygulamalardan Ekle\", \"Add a Running App\")) {"
   },
@@ -1235,7 +1298,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:45",
-      "Sources/Riffle/Settings/SettingsSearch.swift:228"
+      "Sources/Riffle/Settings/SettingsSearch.swift:230"
     ],
     "code": "Button(L.t(\"Diğer…\", \"Other…\")) { chooseApp() }"
   },
@@ -1245,7 +1308,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:46",
-      "Sources/Riffle/Settings/SettingsSearch.swift:229"
+      "Sources/Riffle/Settings/SettingsSearch.swift:231"
     ],
     "code": "Menu(L.t(\"Hazır Ayar Ekle\", \"Add Preset\")) {"
   },
@@ -1255,7 +1318,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:47",
-      "Sources/Riffle/Settings/SettingsSearch.swift:230"
+      "Sources/Riffle/Settings/SettingsSearch.swift:232"
     ],
     "code": "Section(L.t(\"Sanal makineler ve uzak masaüstleri\", \"Virtual machines and remote desktops\")) {"
   },
@@ -1265,7 +1328,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:48",
-      "Sources/Riffle/Settings/SettingsSearch.swift:230"
+      "Sources/Riffle/Settings/SettingsSearch.swift:232"
     ],
     "code": "Button(L.t(\"Bu Mac'te Olanların Hepsi\", \"All Installed on This Mac\")) {"
   },
@@ -1275,7 +1338,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/ExceptionSettings.swift:62",
-      "Sources/Riffle/Settings/SettingsSearch.swift:232"
+      "Sources/Riffle/Settings/SettingsSearch.swift:234"
     ],
     "code": "Text(L.t(\"Önek, altındaki uygulamaları da kapsar: “com.microsoft”, “com.microsoft.Word” ile de eşleşir. Kısayollar bir uygulamaya bırakıldığında ⌘⇥ dahil hepsi doğrudan ona gider.\","
   },
@@ -1536,7 +1599,7 @@
     "tr": "Riffle Ayarları",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsAudit.swift:123",
+      "Sources/Riffle/Settings/SettingsAudit.swift:153",
       "Sources/Riffle/Settings/SettingsTransfer.swift:14",
       "Sources/Riffle/Settings/SettingsWindow.swift:123"
     ],
@@ -1549,7 +1612,7 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:100",
       "Sources/Riffle/Settings/SettingsTransfer.swift:208",
-      "Sources/Riffle/Settings/SettingsWindow.swift:239"
+      "Sources/Riffle/Settings/SettingsWindow.swift:253"
     ],
     "code": "add(.general, L.t(\"Görünme gecikmesi\", \"Appearance delay\"), SettingsAnchor.delay, [AppearanceDelay.caption(for: Prefs.shared.profiles)])"
   },
@@ -1560,7 +1623,7 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:101",
       "Sources/Riffle/Settings/SettingsTransfer.swift:206",
-      "Sources/Riffle/Settings/SettingsWindow.swift:250"
+      "Sources/Riffle/Settings/SettingsWindow.swift:264"
     ],
     "code": "add(.general, L.t(\"Panelin gösterileceği ekran\", \"Show the switcher on\"), SettingsAnchor.screen, ["
   },
@@ -1570,7 +1633,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:102",
-      "Sources/Riffle/Settings/SettingsWindow.swift:252"
+      "Sources/Riffle/Settings/SettingsWindow.swift:266"
     ],
     "code": "L.t(\"Farenin olduğu ekran\", \"Screen with the mouse\"), L.t(\"Aktif pencerenin ekranı\", \"Screen with the active window\"),"
   },
@@ -1580,7 +1643,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:102",
-      "Sources/Riffle/Settings/SettingsWindow.swift:251"
+      "Sources/Riffle/Settings/SettingsWindow.swift:265"
     ],
     "code": "L.t(\"Farenin olduğu ekran\", \"Screen with the mouse\"), L.t(\"Aktif pencerenin ekranı\", \"Screen with the active window\"),"
   },
@@ -1590,7 +1653,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:103",
-      "Sources/Riffle/Settings/SettingsWindow.swift:254"
+      "Sources/Riffle/Settings/SettingsWindow.swift:268"
     ],
     "code": "L.t(\"Ana ekran\", \"Main screen\"), L.t(\"Her ekran\", \"Every screen\"),"
   },
@@ -1600,7 +1663,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:103",
-      "Sources/Riffle/Settings/SettingsWindow.swift:253"
+      "Sources/Riffle/Settings/SettingsWindow.swift:267"
     ],
     "code": "L.t(\"Ana ekran\", \"Main screen\"), L.t(\"Her ekran\", \"Every screen\"),"
   },
@@ -1610,7 +1673,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:105",
-      "Sources/Riffle/Settings/SettingsWindow.swift:278"
+      "Sources/Riffle/Settings/SettingsWindow.swift:292"
     ],
     "code": "add(.general, L.t(\"Etkileşim\", \"Interaction\"), SettingsAnchor.hover)"
   },
@@ -1621,7 +1684,7 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:106",
       "Sources/Riffle/Settings/SettingsTransfer.swift:217",
-      "Sources/Riffle/Settings/SettingsWindow.swift:261"
+      "Sources/Riffle/Settings/SettingsWindow.swift:275"
     ],
     "code": "add(.general, L.t(\"Fareyle üzerine gelince seç\", \"Select on mouse hover\"), SettingsAnchor.hover)"
   },
@@ -1631,7 +1694,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:109",
-      "Sources/Riffle/Settings/SettingsWindow.swift:269"
+      "Sources/Riffle/Settings/SettingsWindow.swift:283"
     ],
     "code": "SwipeText.caption, L.t(\"Kapalı\", \"Off\"), L.t(\"Üç parmak\", \"Three fingers\"), L.t(\"Dört parmak\", \"Four fingers\"),"
   },
@@ -1641,7 +1704,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:109",
-      "Sources/Riffle/Settings/SettingsWindow.swift:267"
+      "Sources/Riffle/Settings/SettingsWindow.swift:281"
     ],
     "code": "SwipeText.caption, L.t(\"Kapalı\", \"Off\"), L.t(\"Üç parmak\", \"Three fingers\"), L.t(\"Dört parmak\", \"Four fingers\"),"
   },
@@ -1651,7 +1714,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:109",
-      "Sources/Riffle/Settings/SettingsWindow.swift:268"
+      "Sources/Riffle/Settings/SettingsWindow.swift:282"
     ],
     "code": "SwipeText.caption, L.t(\"Kapalı\", \"Off\"), L.t(\"Üç parmak\", \"Three fingers\"), L.t(\"Dört parmak\", \"Four fingers\"),"
   },
@@ -1662,7 +1725,7 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:111",
       "Sources/Riffle/Settings/SettingsTransfer.swift:218",
-      "Sources/Riffle/Settings/SettingsWindow.swift:263"
+      "Sources/Riffle/Settings/SettingsWindow.swift:277"
     ],
     "code": "add(.general, L.t(\"Seçim değişince hafif dokunsal geri bildirim\", \"Subtle haptic feedback on selection\"), SettingsAnchor.haptics)"
   },
@@ -1672,7 +1735,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:112",
-      "Sources/Riffle/Settings/SettingsWindow.swift:282"
+      "Sources/Riffle/Settings/SettingsWindow.swift:296"
     ],
     "code": "add(.general, L.t(\"Paneli Şimdi Göster\", \"Show Switcher Now\"), SettingsAnchor.showNow)"
   },
@@ -1682,7 +1745,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:113",
-      "Sources/Riffle/Settings/SettingsWindow.swift:299"
+      "Sources/Riffle/Settings/SettingsWindow.swift:313"
     ],
     "code": "let allSettings = L.t(\"Tüm Ayarlar\", \"All Settings\")"
   },
@@ -1692,7 +1755,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:114",
-      "Sources/Riffle/Settings/SettingsWindow.swift:295"
+      "Sources/Riffle/Settings/SettingsWindow.swift:309"
     ],
     "code": "let fileCaption = L.t(\"Ayar dosyası kısayolları, panel tuşlarını, istisnaları, görünümü ve dili taşır: saklamak ya da başka bir Mac'e geçirmek için.\","
   },
@@ -1702,7 +1765,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:117",
-      "Sources/Riffle/Settings/SettingsWindow.swift:289"
+      "Sources/Riffle/Settings/SettingsWindow.swift:303"
     ],
     "code": "add(.general, L.t(\"Dışa Aktar…\", \"Export…\"), SettingsAnchor.allSettings, [allSettings, fileCaption])"
   },
@@ -1712,7 +1775,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:118",
-      "Sources/Riffle/Settings/SettingsWindow.swift:290"
+      "Sources/Riffle/Settings/SettingsWindow.swift:304"
     ],
     "code": "add(.general, L.t(\"İçe Aktar…\", \"Import…\"), SettingsAnchor.allSettings, [allSettings, fileCaption])"
   },
@@ -1732,7 +1795,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:119",
-      "Sources/Riffle/Settings/SettingsWindow.swift:292"
+      "Sources/Riffle/Settings/SettingsWindow.swift:306"
     ],
     "code": "add(.general, L.t(\"Sıfırla…\", \"Reset…\"), SettingsAnchor.allSettings, [allSettings, L.t(\"Tüm ayarlar sıfırlansın mı?\", \"Reset all settings?\")])"
   },
@@ -1772,8 +1835,8 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:128",
-      "Sources/Riffle/Settings/SettingsWindow.swift:413",
-      "Sources/Riffle/Settings/SettingsWindow.swift:414"
+      "Sources/Riffle/Settings/SettingsWindow.swift:427",
+      "Sources/Riffle/Settings/SettingsWindow.swift:428"
     ],
     "code": "row(\"keys\", ShortcutOptionsView.title(for: profile), [L.t(\"Kısayolu Sil\", \"Delete Shortcut\")])"
   },
@@ -1792,7 +1855,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:131",
-      "Sources/Riffle/Settings/SettingsWindow.swift:385"
+      "Sources/Riffle/Settings/SettingsWindow.swift:399"
     ],
     "code": "L.t(\"⌘⇥ seçildiğinde macOS'un kendi uygulama değiştiricisi kapatılır; Riffle kapanınca geri açılır.\","
   },
@@ -2032,7 +2095,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:161",
-      "Sources/Riffle/Settings/SettingsWindow.swift:334"
+      "Sources/Riffle/Settings/SettingsWindow.swift:348"
     ],
     "code": "add(.shortcuts, L.t(\"Kısayol Ekle\", \"Add Shortcut\"), SettingsAnchor.addShortcut, ["
   },
@@ -2042,7 +2105,7 @@
     "format": true,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:162",
-      "Sources/Riffle/Settings/SettingsWindow.swift:343"
+      "Sources/Riffle/Settings/SettingsWindow.swift:357"
     ],
     "code": "L.f(\"En fazla %1$@ kısayol: her birinin kendi tuşları ve gösterdiği pencereler olur. Yeni kısayol kapalı başlar; tuşlarını seçip aç.\","
   },
@@ -2051,7 +2114,7 @@
     "tr": "Erişilebilirlik",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:257",
+      "Sources/Riffle/Settings/SettingsSearch.swift:259",
       "Sources/Riffle/Onboarding/OnboardingWindow.swift:61"
     ],
     "code": "L.t(\"Erişilebilirlik\", \"Accessibility\"),"
@@ -2061,8 +2124,8 @@
     "tr": "Pencereleri bulmak, öne getirmek ve ⌥'nin bırakılmasını algılamak için gerekli.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:258",
-      "Sources/Riffle/Settings/SettingsWindow.swift:451"
+      "Sources/Riffle/Settings/SettingsSearch.swift:260",
+      "Sources/Riffle/Settings/SettingsWindow.swift:465"
     ],
     "code": "L.t(\"Pencereleri bulmak, öne getirmek ve ⌥'nin bırakılmasını algılamak için gerekli.\","
   },
@@ -2071,10 +2134,10 @@
     "tr": "İzin Ver…",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:260",
-      "Sources/Riffle/Settings/SettingsSearch.swift:266",
-      "Sources/Riffle/Settings/SettingsWindow.swift:518",
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:333"
+      "Sources/Riffle/Settings/SettingsSearch.swift:262",
+      "Sources/Riffle/Settings/SettingsSearch.swift:269",
+      "Sources/Riffle/Settings/SettingsWindow.swift:532",
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:346"
     ],
     "code": "L.t(\"İzin Ver…\", \"Grant…\"), PermissionText.addByHand, PermissionText.allowAllApps,"
   },
@@ -2083,7 +2146,7 @@
     "tr": "Ekran ve Sistem Sesi Kaydı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:263",
+      "Sources/Riffle/Settings/SettingsSearch.swift:266",
       "Sources/Riffle/Onboarding/OnboardingWindow.swift:62"
     ],
     "code": "L.t(\"Ekran ve Sistem Sesi Kaydı\", \"Screen & System Audio Recording\"),"
@@ -2093,8 +2156,8 @@
     "tr": "Canlı önizlemeler için. Görüntüler yalnızca bellekte tutulur; hiçbir şey kaydedilmez ya da gönderilmez.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:264",
-      "Sources/Riffle/Settings/SettingsWindow.swift:466"
+      "Sources/Riffle/Settings/SettingsSearch.swift:267",
+      "Sources/Riffle/Settings/SettingsWindow.swift:480"
     ],
     "code": "L.t(\"Canlı önizlemeler için. Görüntüler yalnızca bellekte tutulur; hiçbir şey kaydedilmez ya da gönderilmez.\","
   },
@@ -2103,11 +2166,11 @@
     "tr": "Riffle'ı Yeniden Başlat",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:268",
-      "Sources/Riffle/Settings/SettingsWindow.swift:487",
-      "Sources/Riffle/Settings/SettingsWindow.swift:490",
-      "Sources/Riffle/App/AppDelegate.swift:450",
-      "Sources/Riffle/Onboarding/OnboardingWindow.swift:269"
+      "Sources/Riffle/Settings/SettingsSearch.swift:271",
+      "Sources/Riffle/Settings/SettingsWindow.swift:501",
+      "Sources/Riffle/Settings/SettingsWindow.swift:504",
+      "Sources/Riffle/App/AppDelegate.swift:468",
+      "Sources/Riffle/Onboarding/OnboardingWindow.swift:275"
     ],
     "code": "add(.permissions, L.t(\"Riffle'ı Yeniden Başlat\", \"Restart Riffle\"), SettingsAnchor.screenRecording, [PermissionText.restartForPreviews])"
   },
@@ -2116,8 +2179,8 @@
     "tr": "Sürüm %1$@ (%2$@)",
     "format": true,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:271",
-      "Sources/Riffle/Settings/SettingsWindow.swift:539"
+      "Sources/Riffle/Settings/SettingsSearch.swift:274",
+      "Sources/Riffle/Settings/SettingsWindow.swift:553"
     ],
     "code": "add(.about, L.f(\"Sürüm %1$@ (%2$@)\", \"Version %1$@ (%2$@)\", AppInfo.version, AppInfo.build), SettingsAnchor.version, ["
   },
@@ -2126,8 +2189,8 @@
     "tr": "macOS için hızlı bir pencere değiştirici. Her pencere, her masaüstü, tek kısayol.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:272",
-      "Sources/Riffle/Settings/SettingsWindow.swift:542"
+      "Sources/Riffle/Settings/SettingsSearch.swift:275",
+      "Sources/Riffle/Settings/SettingsWindow.swift:556"
     ],
     "code": "\"Riffle\", L.t(\"macOS için hızlı bir pencere değiştirici. Her pencere, her masaüstü, tek kısayol.\","
   },
@@ -2136,8 +2199,8 @@
     "tr": "uygulama",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:276",
-      "Sources/Riffle/Settings/SettingsWindow.swift:548"
+      "Sources/Riffle/Settings/SettingsSearch.swift:279",
+      "Sources/Riffle/Settings/SettingsWindow.swift:562"
     ],
     "code": "for label in [L.t(\"pencere\", \"windows\"), L.t(\"uygulama\", \"apps\"), L.t(\"masaüstü\", \"desktops\"), L.t(\"son tarama\", \"last scan\")] {"
   },
@@ -2146,8 +2209,8 @@
     "tr": "masaüstü",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:276",
-      "Sources/Riffle/Settings/SettingsWindow.swift:549"
+      "Sources/Riffle/Settings/SettingsSearch.swift:279",
+      "Sources/Riffle/Settings/SettingsWindow.swift:563"
     ],
     "code": "for label in [L.t(\"pencere\", \"windows\"), L.t(\"uygulama\", \"apps\"), L.t(\"masaüstü\", \"desktops\"), L.t(\"son tarama\", \"last scan\")] {"
   },
@@ -2156,8 +2219,8 @@
     "tr": "son tarama",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:276",
-      "Sources/Riffle/Settings/SettingsWindow.swift:550"
+      "Sources/Riffle/Settings/SettingsSearch.swift:279",
+      "Sources/Riffle/Settings/SettingsWindow.swift:564"
     ],
     "code": "for label in [L.t(\"pencere\", \"windows\"), L.t(\"uygulama\", \"apps\"), L.t(\"masaüstü\", \"desktops\"), L.t(\"son tarama\", \"last scan\")] {"
   },
@@ -2166,8 +2229,8 @@
     "tr": "pencere",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:276",
-      "Sources/Riffle/Settings/SettingsWindow.swift:547"
+      "Sources/Riffle/Settings/SettingsSearch.swift:279",
+      "Sources/Riffle/Settings/SettingsWindow.swift:561"
     ],
     "code": "for label in [L.t(\"pencere\", \"windows\"), L.t(\"uygulama\", \"apps\"), L.t(\"masaüstü\", \"desktops\"), L.t(\"son tarama\", \"last scan\")] {"
   },
@@ -2176,7 +2239,7 @@
     "tr": "güncelleme",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:279"
+      "Sources/Riffle/Settings/SettingsSearch.swift:282"
     ],
     "code": "add(.about, UpdateText.check, SettingsAnchor.updates, [L.t(\"güncelleme\", \"update\")])"
   },
@@ -2185,8 +2248,8 @@
     "tr": "Güncellemeleri otomatik olarak denetle",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:280",
-      "Sources/Riffle/Settings/SettingsWindow.swift:562"
+      "Sources/Riffle/Settings/SettingsSearch.swift:283",
+      "Sources/Riffle/Settings/SettingsWindow.swift:576"
     ],
     "code": "add(.about, L.t(\"Güncellemeleri otomatik olarak denetle\", \"Check for updates automatically\"), SettingsAnchor.automaticUpdates, ["
   },
@@ -2195,8 +2258,8 @@
     "tr": "Riffle günde bir kez appriffle.com'da daha yeni bir sürüm olup olmadığına bakar ve yüklemeden önce sana sorar. Pencerelerinle ilgili hiçbir şey gönderilmez.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:281",
-      "Sources/Riffle/Settings/SettingsWindow.swift:565"
+      "Sources/Riffle/Settings/SettingsSearch.swift:284",
+      "Sources/Riffle/Settings/SettingsWindow.swift:579"
     ],
     "code": "L.t(\"Riffle günde bir kez appriffle.com'da daha yeni bir sürüm olup olmadığına bakar ve yüklemeden önce sana sorar. Pencerelerinle ilgili hiçbir şey gönderilmez.\","
   },
@@ -2205,8 +2268,8 @@
     "tr": "Günlüğü Finder'da Göster",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:284",
-      "Sources/Riffle/Settings/SettingsWindow.swift:558"
+      "Sources/Riffle/Settings/SettingsSearch.swift:287",
+      "Sources/Riffle/Settings/SettingsWindow.swift:572"
     ],
     "code": "add(.about, L.t(\"Günlüğü Finder'da Göster\", \"Show Log in Finder\"), SettingsAnchor.log)"
   },
@@ -2215,8 +2278,8 @@
     "tr": "Soru ya da sorun için %1$@ adresine yaz.",
     "format": true,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:285",
-      "Sources/Riffle/Settings/SettingsWindow.swift:589"
+      "Sources/Riffle/Settings/SettingsSearch.swift:288",
+      "Sources/Riffle/Settings/SettingsWindow.swift:603"
     ],
     "code": "add(.about, L.f(\"Soru ya da sorun için %1$@ adresine yaz.\", \"Questions or problems? Write to %1$@.\", Support.address), SettingsAnchor.support, ["
   },
@@ -2225,7 +2288,7 @@
     "tr": "e-posta",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:286"
+      "Sources/Riffle/Settings/SettingsSearch.swift:289"
     ],
     "code": "L.t(\"destek\", \"support\"), L.t(\"yardım\", \"help\"), L.t(\"e-posta\", \"email\"),"
   },
@@ -2234,7 +2297,7 @@
     "tr": "yardım",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:286"
+      "Sources/Riffle/Settings/SettingsSearch.swift:289"
     ],
     "code": "L.t(\"destek\", \"support\"), L.t(\"yardım\", \"help\"), L.t(\"e-posta\", \"email\"),"
   },
@@ -2243,7 +2306,7 @@
     "tr": "destek",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsSearch.swift:286"
+      "Sources/Riffle/Settings/SettingsSearch.swift:289"
     ],
     "code": "L.t(\"destek\", \"support\"), L.t(\"yardım\", \"help\"), L.t(\"e-posta\", \"email\"),"
   },
@@ -2253,7 +2316,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:96",
-      "Sources/Riffle/Settings/SettingsWindow.swift:223"
+      "Sources/Riffle/Settings/SettingsWindow.swift:231"
     ],
     "code": "add(.general, L.t(\"Girişte başlat\", \"Launch at login\"), SettingsAnchor.launchAtLogin)"
   },
@@ -2264,9 +2327,9 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:97",
       "Sources/Riffle/Settings/SettingsTransfer.swift:219",
-      "Sources/Riffle/Settings/SettingsWindow.swift:227"
+      "Sources/Riffle/Settings/SettingsWindow.swift:236"
     ],
-    "code": "add(.general, L.t(\"Menü çubuğunda göster\", \"Show in menu bar\"), SettingsAnchor.menuBar)"
+    "code": "add(.general, L.t(\"Menü çubuğunda göster\", \"Show in menu bar\"), SettingsAnchor.menuBar, [MenuBarText.wayBack])"
   },
   {
     "en": "Language",
@@ -2275,7 +2338,7 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:98",
       "Sources/Riffle/Settings/SettingsTransfer.swift:207",
-      "Sources/Riffle/Settings/SettingsWindow.swift:229"
+      "Sources/Riffle/Settings/SettingsWindow.swift:243"
     ],
     "code": "add(.general, L.t(\"Dil\", \"Language\"), SettingsAnchor.language, AppLanguage.pickerOrder.map(\\.nativeName))"
   },
@@ -2285,7 +2348,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Settings/SettingsSearch.swift:99",
-      "Sources/Riffle/Settings/SettingsWindow.swift:258"
+      "Sources/Riffle/Settings/SettingsWindow.swift:272"
     ],
     "code": "add(.general, L.t(\"Davranış\", \"Behavior\"), SettingsAnchor.delay)"
   },
@@ -2370,8 +2433,8 @@
     "uses": [
       "Sources/Riffle/Settings/SettingsTransfer.swift:129",
       "Sources/Riffle/Settings/SettingsTransfer.swift:138",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:271",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:301"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:273",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:303"
     ],
     "code": "alert.addButton(withTitle: L.t(\"Tamam\", \"OK\"))"
   },
@@ -2580,8 +2643,8 @@
     "tr": "Kısayolları Duraklat",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:226",
-      "Sources/Riffle/App/AppDelegate.swift:471"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:228",
+      "Sources/Riffle/App/AppDelegate.swift:489"
     ],
     "code": "case \"shortcutsPaused\": return L.t(\"Kısayolları Duraklat\", \"Pause Shortcuts\")"
   },
@@ -2590,7 +2653,7 @@
     "tr": "Bazı ayarlar okunamadı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:262"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:264"
     ],
     "code": "title: L.t(\"Bazı ayarlar okunamadı\", \"Some settings couldn't be read\"),"
   },
@@ -2599,7 +2662,7 @@
     "tr": "Varsayılana dönen ayarlar: %1$@. Okunamayan değerler, Recovered klasöründe saklandı.",
     "format": true,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:263"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:265"
     ],
     "code": "detail: L.f(\"Varsayılana dönen ayarlar: %1$@. Okunamayan değerler, Recovered klasöründe saklandı.\","
   },
@@ -2608,8 +2671,8 @@
     "tr": "Finder'da Göster",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:268",
-      "Sources/Riffle/Settings/SettingsTransfer.swift:297"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:270",
+      "Sources/Riffle/Settings/SettingsTransfer.swift:299"
     ],
     "code": "Button(L.t(\"Finder'da Göster\", \"Show in Finder\")) {"
   },
@@ -2618,7 +2681,7 @@
     "tr": "Tüm ayarlar sıfırlandı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:291"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:293"
     ],
     "code": "title: previous.reason == .reset ? L.t(\"Tüm ayarlar sıfırlandı\", \"All settings were reset\")"
   },
@@ -2627,7 +2690,7 @@
     "tr": "Ayarlar içe aktarıldı",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:292"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:294"
     ],
     "code": ": L.t(\"Ayarlar içe aktarıldı\", \"Settings were imported\"),"
   },
@@ -2636,7 +2699,7 @@
     "tr": "Önceki ayarların bir yedeğe kaydedildi; istersen geri yükleyebilirsin.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:293"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:295"
     ],
     "code": "detail: L.t(\"Önceki ayarların bir yedeğe kaydedildi; istersen geri yükleyebilirsin.\","
   },
@@ -2645,7 +2708,7 @@
     "tr": "Önceki Ayarları Geri Yükle",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsTransfer.swift:298"
+      "Sources/Riffle/Settings/SettingsTransfer.swift:300"
     ],
     "code": "Button(L.t(\"Önceki Ayarları Geri Yükle\", \"Restore Previous Settings\")) {"
   },
@@ -2731,11 +2794,20 @@
     "code": ".searchable(text: $navigation.query, placement: .sidebar, prompt: Text(L.t(\"Ayarlarda Ara\", \"Search Settings\")))"
   },
   {
+    "en": "Without the icon, open Riffle again from Applications or Spotlight to get back to Settings.",
+    "tr": "Simge yokken Ayarlar'a dönmek için Riffle'ı Uygulamalar'dan ya da Spotlight'tan yeniden aç.",
+    "format": false,
+    "uses": [
+      "Sources/Riffle/Settings/SettingsWindow.swift:217"
+    ],
+    "code": "L.t(\"Simge yokken Ayarlar'a dönmek için Riffle'ı Uygulamalar'dan ya da Spotlight'tan yeniden aç.\","
+  },
+  {
     "en": "A quick %1$@ tap switches to the previous window without ever showing the switcher. This sets when the switcher appears.",
     "tr": "Hızlı bir %1$@ dokunuşunda panel hiç görünmeden önceki pencereye geçilir. Bu süre, panelin ne zaman belireceğini belirler.",
     "format": true,
     "uses": [
-      "Sources/Riffle/Settings/SettingsWindow.swift:311"
+      "Sources/Riffle/Settings/SettingsWindow.swift:325"
     ],
     "code": "L.f(\"Hızlı bir %1$@ dokunuşunda panel hiç görünmeden önceki pencereye geçilir. Bu süre, panelin ne zaman belireceğini belirler.\","
   },
@@ -2744,7 +2816,7 @@
     "tr": "%1$@ / %2$@",
     "format": true,
     "uses": [
-      "Sources/Riffle/Settings/SettingsWindow.swift:338"
+      "Sources/Riffle/Settings/SettingsWindow.swift:352"
     ],
     "code": "Text(L.f(\"%1$@ / %2$@\", \"%1$@ of %2$@\", prefs.profiles.count, ShortcutProfile.maximum))"
   },
@@ -2753,7 +2825,7 @@
     "tr": "Bu tuşları başka bir Riffle kısayolu kullanıyor, bu kısayol çalışmıyor. Başka tuşlar seç.",
     "format": false,
     "uses": [
-      "Sources/Riffle/Settings/SettingsWindow.swift:375"
+      "Sources/Riffle/Settings/SettingsWindow.swift:389"
     ],
     "code": "Label(L.t(\"Bu tuşları başka bir Riffle kısayolu kullanıyor, bu kısayol çalışmıyor. Başka tuşlar seç.\","
   },
@@ -2955,7 +3027,7 @@
     "format": false,
     "uses": [
       "Sources/Riffle/Switcher/SelectionChip.swift:25",
-      "Sources/Riffle/Switcher/SwitcherUI.swift:682",
+      "Sources/Riffle/Switcher/SwitcherUI.swift:681",
       "Sources/Riffle/Switcher/TileView.swift:582",
       "Sources/Riffle/Switcher/TileView.swift:767",
       "Sources/Riffle/Switcher/TitleFormat.swift:53",
@@ -2989,7 +3061,7 @@
     "tr": "Pencerelerde ara",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/SwitcherUI.swift:674"
+      "Sources/Riffle/Switcher/SwitcherUI.swift:673"
     ],
     "code": "searchBar.field.setAccessibilityLabel(L.t(\"Pencerelerde ara\", \"Search windows\"))"
   },
@@ -2998,7 +3070,7 @@
     "tr": "%1$@ / %2$@ pencere",
     "format": true,
     "uses": [
-      "Sources/Riffle/Switcher/SwitcherUI.swift:680"
+      "Sources/Riffle/Switcher/SwitcherUI.swift:679"
     ],
     "code": "? L.f(\"%1$@ / %2$@ pencere\", \"%1$@ of %2$@ windows\", items.count, max(total ?? items.count, items.count)) : \"\""
   },
@@ -3007,7 +3079,7 @@
     "tr": "Eşleşen pencere yok",
     "format": false,
     "uses": [
-      "Sources/Riffle/Switcher/SwitcherUI.swift:682"
+      "Sources/Riffle/Switcher/SwitcherUI.swift:681"
     ],
     "code": "emptyLabel.stringValue = searching ? L.t(\"Eşleşen pencere yok\", \"No matching windows\") : L.t(\"Açık pencere yok\", \"No open windows\")"
   },

@@ -57,6 +57,7 @@ final class TileKeeper<Tile: AnyObject> {
     private var build = 0
 
     var count: Int { entries.count }
+    var tiles: [Tile] { entries.values.map(\.tile) }
 
     /// Starts a build: from now on `take` hands each tile out once.
     func beginBuild() {

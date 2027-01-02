@@ -55,6 +55,20 @@ enum LanguageAudit {
                     if let image = ui.captureOffscreen() { MockRender.write(image, folder.appendingPathComponent("switcher-\(name).png")) }
                 }
             }
+            // The list at each of its widths.
+            for width in ListWidth.allCases {
+                steps.append {
+                    prefs.style = .list
+                    prefs.listWidth = width
+                    let (items, badges) = MockRender.items(MockRender.samples, language: language)
+                    ui.prepareOffscreen(items: items, selected: 1, searching: false, query: "", screen: screen,
+                                        appearance: NSAppearance(named: .darkAqua)!, badges: badges, total: items.count)
+                }
+                steps.append {
+                    if let image = ui.captureOffscreen() { MockRender.write(image, folder.appendingPathComponent("switcher-list-\(width.rawValue).png")) }
+                    prefs.listWidth = .regular
+                }
+            }
             // "Only the preview": the chip that stands in for the panel, on a minimized window on another desktop.
             let chip = SelectionChip()
             steps.append {
