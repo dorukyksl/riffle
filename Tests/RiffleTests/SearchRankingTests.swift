@@ -221,14 +221,16 @@ final class SearchRankingTests: XCTestCase {
     func testPinyinStaysFast() {
         let words = "项目文档中心季度报告会议记录银行账户音乐播放列表重要通知设计草稿软件开发计划预算审批流程客户名单"
         let characters = Array(words)
-        let items = (0..<300).map { index in
-            item("微信", String((0..<40).map { characters[(index * 7 + $0 * 3) % characters.count] }) + " \(index)", wid: CGWindowID(index))
+        let items = (0..<300).map { index -> SwitcherItem in
+            let title = String((0..<40).map { position -> Character in characters[(index * 7 + position * 3) % characters.count] })
+            return item("微信", "\(title) \(index)", wid: CGWindowID(index))
         }
         _ = FuzzySearch.rank(items, query: "wendang")
         for query in ["w", "wd", "wendang", "xiangmuwendang", "zzzzzzzzzzzz", "shshshshshsh"] {
             let clock = ContinuousClock()
-            let fastest = (0..<3).map { _ in clock.measure { _ = FuzzySearch.rank(items, query: query) } }.min()!
-            XCTAssertLessThan(fastest, .milliseconds(60), query)
+            let times: [Duration] = (0..<3).map { _ in clock.measure { _ = FuzzySearch.rank(items, query: query) } }
+            let fastest = times.min()!
+            XCTAssertLessThan(fastest, Duration.milliseconds(60), query)
             print("pinyin \(query): \(fastest)")
         }
     }
