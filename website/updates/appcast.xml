@@ -6,23 +6,31 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Riffle</title>
         <item>
-            <title>1.1.1</title>
-            <pubDate>Tue, 22 Dec 2026 13:43:16 +0100</pubDate>
+            <title>1.2.0</title>
+            <pubDate>Sat, 02 Jan 2027 20:19:15 +0100</pubDate>
             <link>https://appriffle.com/</link>
-            <sparkle:version>202612221341</sparkle:version>
-            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <sparkle:version>202701022017</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[- When you quit an app or close a window from the switcher and it stays open, its card now says "Still open". The app may be asking whether to save something: let go on that card to see it. Before, Riffle said nothing and it looked like the key hadn't worked.
-- Closing works on more windows: ones whose app has rebuilt them since, and dialogs that have a Cancel button instead of a close button.
-- Holding a key down a moment too long no longer closes the next window too, or hides an app and brings it right back.
-- An app without windows that doesn't quit is back in the list after 4 seconds instead of 10.
-- On macOS 27.3, Riffle's permission button opens System & App Protection Override directly.
+            <description sparkle:format="markdown"><![CDATA[- Small windows that belong to another window no longer get a card of their own: Chrome's and Brave's Find bar (⌘F), and in Chrome the "Bookmark added" bubble and the messages pages put up.
+- A dialog that holds up its whole app, like Word's Grant File Access, no longer gets its own card either. Pick the app's window and the dialog comes along, ready for the keyboard. When the dialog is all the app has open, its card goes by the app's name.
+- Quit works on an app that's waiting on a dialog: if the app ignores it, Riffle cancels the dialog that was already open and asks once more. Dialogs that show progress are left alone. Close works on dialogs whose close button is switched off.
+- A window that closes without macOS saying so leaves the list the next time you open Riffle, not up to a minute and a half later.
+- Chinese titles can be found in pinyin, without switching input methods: "wendang", "wend" and "wd" all find 文档.
+- The List layout does far less work when it opens: it takes new previews of the selected window and the ones next to it instead of every window.
+- Previews still waiting to be taken are dropped the moment you switch.
+- Riffle lets go of older previews when your Mac runs low on memory.
+- New in Settings → Appearance: keep previews ready in the background. Turn it off to use less battery; previews are then taken only while the switcher is open.
+- The list can be wider, for large and ultrawide displays: Standard, Wide or Extra wide in Settings → Appearance.
+- Browser tabs in search are no longer limited to a fixed list: any browser that offers its tabs to scripts the way Chrome does is found on its own.
+- On macOS 27.3, Riffle explains the warning macOS shows when you give it permission, and what Riffle uses that permission for.
+- When you hide the menu bar icon, Settings tells you how to get back.
 ]]></description>
-            <enclosure url="https://appriffle.com/updates/Riffle-1.1.1-202612221341.dmg" length="6118346" type="application/octet-stream" sparkle:edSignature="tBzURfV9D75XZP/HXcMTM/SuVg7ey/qGW9htTsRW52+0HnxbfgwdTyh9feDKUypgKeNRd5OMkUID4y+f4mWEAw=="/>
+            <enclosure url="https://appriffle.com/updates/Riffle-1.2.0-202701022017.dmg" length="6242647" type="application/octet-stream" sparkle:edSignature="u0BhxIXoTCZe9rzL/cHmt6fUPAZzQcJe9ZFCXLEB/w7A8eqDFeXhDBqXUe5aAlRsE8qmEOXQA8WpENbhEN1CAw=="/>
         </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: R5Hr7OMbMRScnWLSDOG+DGSIk6wmY0SPXRDyeqqHBfNJ9cUheobVLXBL2pzoE3kcg9uA/dWKpDP1VWuh6HUtCQ==
-length: 1850
+edSignature: A8ZtXsV6j5gXu9ak0way5O0eNcNAu5+0gSwTtqF2VD4rVAtiVyxBlI81IwfAKjeHtLbVb6L6Ka9vzRoHzCXEDg==
+length: 3001
 -->
